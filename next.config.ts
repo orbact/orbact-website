@@ -16,6 +16,8 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Nonce CSP needs per-request rendering; Cache Components/PPR prerender a shell without the nonce.
   cacheComponents: false,
+  // Lets parallel local builds use separate output dirs (NEXT_DIST_DIR=.next-home npm run build).
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   reactStrictMode: true,
   images: {
