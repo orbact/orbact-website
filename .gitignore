@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+studio/node_modules/
+
+# next / build output
+.next/
+out/
+build/
+dist/
+studio/dist/
+studio/.sanity/
+*.tsbuildinfo
+next-env.d.ts
+
+# env (only the example is committed)
+.env
+.env.*
+!.env.example
+
+# vercel / supabase local state
+.vercel/
+supabase/.temp/
+supabase/.branches/
+
+# test + audit artefacts
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+coverage/
+reports/
+
+# tool state
+.gstack/
+.impeccable/live/
+.impeccable/config.local.json
+
+# inputs: reference images are third-party; company doc and logo are copied into the app where needed
+Resources/Design Ideas/
+Resources/*.md
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+.idea/
