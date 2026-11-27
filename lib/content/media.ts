@@ -13,22 +13,95 @@ const placeholder = (alt: string, w = 2400, h = 1600): ImageRef => ({
   credit: "Placeholder: replace via media pipeline",
 });
 
+const photo = (key: string, alt: string, credit: string): ImageRef => ({
+  src: `/images/${key}.jpg`,
+  alt,
+  width: 2400,
+  height: 1500,
+  credit,
+});
+
+const loop = (key: string, label: string, posterAlt: string, credit: string): VideoRef => ({
+  sources: [
+    { src: `/media/${key}.webm`, type: "video/webm" },
+    { src: `/media/${key}.mp4`, type: "video/mp4" },
+  ],
+  poster: { src: `/media/${key}-poster.avif`, alt: posterAlt, width: 1280, height: 720, credit },
+  label,
+  credit,
+});
+
 export const images = {
   heroStill: placeholder("Soft-lit open ring in rose and mint, the Orbact mark rendered in light", 2400, 1500),
-  roboticsBackdrop: placeholder("Macro view of a circuit board under rose-tinted light"),
-  roboticsArm: placeholder("Industrial robot arm in a dim lab, lit from the side"),
-  serviceRobotics: placeholder("Robotic arm picking a part under a machine-vision camera"),
-  serviceAgents: placeholder("Close-up of a workstation screen showing an agent's step-by-step task log"),
-  serviceAutomation: placeholder("Fibre-optic light trails suggesting data moving between systems"),
-  serviceEngineering: placeholder("Microcontroller and sensor board on an engineering bench"),
-  aboutLab: placeholder("Engineering workbench with oscilloscope, soldering station and prototype boards"),
-  workVision: placeholder("Machine-vision inspection cell checking parts on a conveyor"),
-  workAgent: placeholder("Lead qualification agent interface handing a booked call to a human"),
-  workAutomation: placeholder("Connected workflow dashboard linking orders, inventory and reporting"),
+  roboticsBackdrop: photo(
+    "roboticsBackdrop",
+    "Macro of a dark navy circuit board, gold pads and fine traces fading into shadow",
+    "Photo: Vishnu Mohanan / Unsplash",
+  ),
+  roboticsArm: photo(
+    "roboticsArm",
+    "Black and silver collaborative robot arm with an open two-finger gripper against a black backdrop",
+    "Photo: Pavel Danilyuk / Pexels",
+  ),
+  serviceRobotics: photo(
+    "serviceRobotics",
+    "Cobot wrist with a mounted vision camera above a parallel gripper, shallow focus on grey",
+    "Photo: Pavel Danilyuk / Pexels",
+  ),
+  serviceAgents: photo(
+    "serviceAgents",
+    "Two glass rings on black, light splitting into thin rainbow edges across their curves",
+    "Photo: Veli Batuhan Aytaç / Unsplash",
+  ),
+  serviceAutomation: photo(
+    "serviceAutomation",
+    "Bundle of red fibre-optic strands fanning across the frame, amber light glowing at each tip",
+    "Photo: Compare Fibre / Unsplash",
+  ),
+  serviceEngineering: photo(
+    "serviceEngineering",
+    "Tweezers placing a microcontroller chip onto a green development board on a dark bench mat",
+    "Photo: Vishnu Mohanan / Unsplash",
+  ),
+  aboutLab: photo(
+    "aboutLab",
+    "Warm-lit electronics bench with a bench power supply, cutting mat, ultrasonic sensors, magnifier and a drone frame",
+    "Photo: ThisIsEngineering / Pexels",
+  ),
+  workVision: photo(
+    "workVision",
+    "Low view along black circuit boards in an assembly machine, a red placement head poised above them",
+    "Photo: Louis Reed / Unsplash",
+  ),
+  workAgent: photo(
+    "workAgent",
+    "Half-open laptop glowing coral and blue in a dark room, its light spilling across the desk",
+    "Photo: Ales Nesetril / Unsplash",
+  ),
+  workAutomation: photo(
+    "workAutomation",
+    "Curving roller conveyors carrying parcels through a multi-level automated sorting centre",
+    "Photo: Hyundai Motor Group / Unsplash",
+  ),
 } satisfies Record<string, ImageRef>;
 
 export const videos: Record<"roboticsLoop" | "servicesHero" | "automationLoop", VideoRef | undefined> = {
-  roboticsLoop: undefined,
-  servicesHero: undefined,
-  automationLoop: undefined,
+  roboticsLoop: loop(
+    "roboticsLoop",
+    "Slow macro move across a circuit board: amber copper traces and rows of solder joints drifting in and out of focus",
+    "Macro of amber copper traces and solder joints on a circuit board",
+    "Video: Tima Miroshnichenko / Pexels",
+  ),
+  servicesHero: loop(
+    "servicesHero",
+    "Slowly turning bundle of optical fibres on a dark ground, rose and blue points of light travelling along each strand",
+    "Fibre strands radiating from a central point, rose and blue light at their tips on a dark ground",
+    "Video: Nicola Narracci / Pexels",
+  ),
+  automationLoop: loop(
+    "automationLoop",
+    "Dense field of fibre-optic strands swaying, amber light pulsing through blue-violet fibres",
+    "Field of blue-violet fibre-optic strands with amber light at their tips",
+    "Video: Pachon in Motion / Pexels",
+  ),
 };
