@@ -30,9 +30,9 @@ Versions were checked against the npm registry on 2026-11-27. Pin exact versions
 | Scroll / motion | GSAP + ScrollTrigger (lazy), Lenis, Motion (`motion/react`, LazyMotion) | gsap 3.15, lenis 1.3, motion 14.14 |
 | 3D | **Raw WebGL2 fragment shader**, no three.js/R3F (see decisions) | — |
 | Validation | Zod | 4.6.x |
-| AI | Vercel AI SDK + Anthropic provider (direct Claude API) | ai 7.0, @ai-sdk/anthropic 4.0, @ai-sdk/react 4.0 |
-| CMS | Sanity (hosted Studio) + next-sanity | sanity 6.25, next-sanity 13.5 |
-| Backend | Supabase Postgres + pgvector, Edge Function for embeddings | @supabase/supabase-js 2.119 |
+| AI | Vercel AI SDK + Google provider (Gemini API, free-tier key from Google AI Studio on the company account) | ai 7.0, @ai-sdk/google, @ai-sdk/react 4.0 |
+| CMS | Sanity (Studio hosted separately in `/studio`); site uses `@sanity/client` + `@sanity/preview-url-secret` + `@sanity/visual-editing` (lazy, draft mode only). `next-sanity` was dropped: it pulls the whole Studio + CLI (with high-severity audit findings) into the site's prod deps | @sanity/client 8.17 |
+| Backend | Supabase Postgres + pgvector (embeddings from Gemini `gemini-embedding-001`, 768 dims) | @supabase/supabase-js 2.119 |
 | Automations | n8n (local, v2.46.4) | — |
 | Bot defence | Cloudflare Turnstile | @marsidev/react-turnstile 1.6 (or the plain script) |
 | Command palette | cmdk | 1.1 |
@@ -143,15 +143,19 @@ Resources/                # inputs (company doc, logo, design refs). Gitignored:
 | `SUPABASE_SECRET_KEY` | server | Server-only secret key (service role). Never `NEXT_PUBLIC_` |
 | `POSTGRES_URL_NON_POOLING` | local/CI | Migrations only (`db:push`) |
 | `SUPABASE_ACCESS_TOKEN` | local | CLI auth for Edge Function deploy and type gen. Never in Vercel |
-| `ANTHROPIC_API_KEY` | server | Claude API (separate dev/prod keys) |
-| `CHAT_MODEL` | server | Default `claude-opus-5-5`; the user may switch to `claude-haiku-5-5` |
-| `CHAT_DAILY_BUDGET_USD` | server | Daily spend cap for the chatbot (default 5) |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | server | Gemini API (chat + embeddings + image generation scripts) |
+| `CHAT_MODEL` | server | Gemini chat model ID (pick a current Flash model available on the key's free tier) |
+| `EMBEDDING_MODEL` | server | Default `gemini-embedding-001` with output dimensionality 768 |
+| `CHAT_DAILY_BUDGET_USD` | server | Daily spend cap for the chatbot, computed from token usage (default 2) |
+| `NOTIFY_EMAIL` | n8n | `orbactco@gmail.com`: where notifications and digests go (not public) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | public | Turnstile widget (dev uses Cloudflare test keys) |
 | `TURNSTILE_SECRET_KEY` | server | Turnstile verification |
 | `AUTOMATION_HMAC_SECRET` | server + n8n | Signs n8n → site calls (and site → n8n if a tunnel is ever added) |
 | `IP_HASH_SALT` | server | Salt for hashing IPs in rate limits (no raw IPs stored) |
-| `N8N_API_KEY` | local | Importing/exporting workflows. Never in Vercel |
-| `N8N_BASE_URL` | local | `http://localhost:5678` |
+| `N8N_API_KEY` | local (`.env.tools.local`) | Importing/exporting workflows. Never in Vercel |
+| `N8N_BASE_URL` | local (`.env.tools.local`) | `http://127.0.0.1:5680` (the user's instance; also reachable through a temporary trycloudflare tunnel whose URL changes on restart, so never depend on it) |
+
+Local-only tool secrets live in `.env.tools.local` (gitignored), loaded by scripts with `node --env-file=.env.tools.local`. `.env.local` is owned by `vercel env pull` and gets overwritten, so put nothing hand-written there.
 
 Marketplace integrations may inject differently named variables. Map them in `lib/env.ts` (Zod-validated at boot) rather than renaming throughout the code.
 
@@ -189,14 +193,26 @@ Marketplace integrations may inject differently named variables. Map them in `li
 3. **Nonce CSP means per-request rendering.** Next.js cannot attach nonces to statically prerendered HTML. We keep the requested nonce CSP and render pages per request, while all CMS data is cached (tagged) and revalidated on publish, so the render cost stays small. The alternative (hash/SRI CSP with static pages) is recorded in `docs/decisions.md` if TTFB becomes a problem.
 4. **No three.js/R3F.** The single WebGL scene is a full-screen fragment shader. Raw WebGL2 is about 6KB versus about 190KB gzip for three + R3F, which protects the 170KB budget and LCP.
 5. **Motion is used narrowly:** springs and presence in lazy islands only. GSAP handles scroll; CSS handles most UI. Page transitions use the native View Transitions API (0KB).
-6. **Direct Claude API via the AI SDK's Anthropic provider** (not AI Gateway), because the user asked for the Claude API and hosting portability. Moving to AI Gateway is a one-line provider swap. The model is `claude-opus-5-5` by default (per the claude-api skill), with effort `low` for chat; `CHAT_MODEL` can switch to Haiku 5.5 for cost.
-7. **Embeddings via a Supabase Edge Function using the built-in `gte-small`** (384 dims): free, no extra vendor, data stays in Supabase. Anthropic offers no embedding model.
+6. **Chatbot on Gemini via `@ai-sdk/google`** (user decision 2026-11-27: no Anthropic key; use Gemini and free services). AI Gateway was tested first, but it requires a credit card on file to unlock its free credits, so the free Google AI Studio key is used instead. The privacy policy discloses that chat text is processed by Google's Gemini API. Moving to AI Gateway later is a one-line provider swap.
+7. **Embeddings via Gemini `gemini-embedding-001`** (768 dims, same key). No Edge Function to deploy, so no Supabase CLI login is needed.
+14. **`cacheComponents` is off.** Partial Prerendering is incompatible with nonce CSP (Next 16.4 CSP guide). CMS reads use `fetch` caching with tags (`cache: 'force-cache'`, `next.tags`) and are revalidated on publish.
+15. **CSP `style-src` allows `'unsafe-inline'`.** `next/image`, Radix and React style props emit style attributes. `script-src` stays strictly nonce + `'strict-dynamic'`.
+16. **Media-rich design** (user requirement 2026-11-27): real imagery, looping video, scroll scenes and interactive elements on every page, never dull stock. Sources, in order: AI-generated (Gemini image) for project visuals, free-licence stock (Unsplash/Pexels/Mixkit) for hardware and tech, and in-code visuals (WebGL, SVG, synthetic UI). Every raster and video is logged in `public/images/PROVENANCE.md` / `public/media/PROVENANCE.md`.
 8. **n8n connection: outbound polling, nothing exposed.** n8n on the local PC polls Supabase through a least-privilege Postgres role that can only execute queue RPCs (`claim_jobs`, `complete_job`, `fail_job`, `lead_digest`, …). Rows are claimed with `FOR UPDATE SKIP LOCKED`, so processing is idempotent; failures retry with backoff and land in a dead-letter state plus `automation_logs` after 5 attempts. The form always succeeds without n8n. Sanity publishes hit the site's `/api/revalidate` directly, and n8n runs a backstop sweep that calls it with HMAC. An optional Cloudflare Tunnel (instant processing) needs the user's approval because it exposes the local service.
 9. **Rate limiting and spend tracking live in Postgres** (no Redis vendor), using a `rate_limits` table plus an atomic function. IPs are stored only as salted hashes.
 10. **Analytics:** Vercel Web Analytics (cookieless, first-party script). Plausible or Umami are the portable alternatives (see `docs/migration.md`).
 11. **i18n-ready without a `[locale]` segment yet.** Config and a UI dictionary live in `lib/i18n`, CMS schemas carry a `language` field compatible with Sanity's document-internationalization plugin, and `<html lang>` comes from config. Moving to `app/[locale]` is documented.
 12. **Supabase and Sanity are provisioned through the Vercel Marketplace** (native integrations inject env vars), on the free plans, with the Supabase region in the EU (Frankfurt) for GDPR. This needs the user's sign-in to the company account first.
 13. **Fonts:** Mona Sans (variable width + weight) and Martian Mono, both OFL and self-hosted via `next/font`. Overused template faces were deliberately avoided.
+
+## Company facts (from the user, 2026-11-27)
+
+- **Founder:** Saad Toor (handle `saadtoorx`), named on the About page.
+- **Public contact email:** `contact.orbact@gmail.com`. **Notifications/digests go to:** `orbactco@gmail.com`.
+- **Socials:** LinkedIn `orbact` (https://www.linkedin.com/company/orbact), GitHub `orbact` (https://github.com/orbact), Instagram `orbactai`, Facebook `orbactai`, X `orbactai`.
+- **Domain:** `orbact.com` is owned but not used yet. Hosting is the free Vercel domain for now.
+- **Works:** the user will supply real project names and details. Visuals for them are AI-generated. Until then, Works shows labelled concept entries.
+- **n8n:** the user's instance runs at `http://127.0.0.1:5680`. 41 older workflows were backed up to `D:\Work\Orbact\n8n-backup-2026-11-27` before any change. 12 of them are active (Scheduler, Vapi Receptionist, WhatsApp Bot, Intake Agent) and must not be touched without asking. Existing n8n credentials can be reused: Gmail OAuth2, Google Gemini, Telegram.
 
 ## Content and claims rules
 
