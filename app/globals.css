@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/* Hover only on fine pointers (DESIGN.md §6.5), so touch never gets sticky hover states. */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
 /* ── Design tokens (DESIGN.md §3). Components use these, never raw values. ── */
 @theme {
   /* colour */

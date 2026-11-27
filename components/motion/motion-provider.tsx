@@ -1,0 +1,78 @@
+"use client";
+
+import { useEffect, useLayoutEffect } from "react";
+import "lenis/dist/lenis.css";
+import { gsapReady } from "@/lib/motion/gsap";
+import { useHeavyMotion, useMediaQuery } from "@/lib/motion/hooks";
+import { applyMotionAttrs } from "@/lib/motion/level";
+import { getLenis, scrollToTarget, setLenis } from "@/lib/motion/scroll";
+
+/** Smooth scroll (Lenis) on full motion + fine pointer; native scroll everywhere else. Renders nothing. */
+export function MotionProvider() {
+  const heavy = useHeavyMotion();
+  const finePointer = useMediaQuery("(pointer: fine)");
+
+  // Dev Strict Mode resets <html> attributes on remount; re-apply them before paint (no-op in production).
+  useLayoutEffect(() => applyMotionAttrs(), []);
+
+  useEffect(() => {
+    if (!heavy || !finePointer) return;
+    let dead = false;
+    let raf = 0;
+    let offTicker: (() => void) | undefined;
+    let instance: import("lenis").default | undefined;
+
+    import("lenis").then(({ default: Lenis }) => {
+      if (dead) return;
+      const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+      instance = lenis;
+      setLenis(lenis);
+      const loop = (t: number) => {
+        lenis.raf(t);
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+      // Once any scroll effect loads GSAP, hand the clock to gsap.ticker so ScrollTrigger and Lenis stay in sync.
+      gsapReady.then(({ gsap, ScrollTrigger }) => {
+        if (dead) return;
+        cancelAnimationFrame(raf);
+        const tick = (time: number) => lenis.raf(time * 1000);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
+        lenis.on("scroll", ScrollTrigger.update);
+        offTicker = () => gsap.ticker.remove(tick);
+      });
+    });
+
+    return () => {
+      dead = true;
+      cancelAnimationFrame(raf);
+      offTicker?.();
+      instance?.destroy();
+      setLenis(null);
+    };
+  }, [heavy, finePointer]);
+
+  // Same-page anchors go through Lenis (with the nav offset) and move focus to focusable targets.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (!getLenis() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      if (!a) return;
+      const url = new URL(a.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!target) return;
+      e.preventDefault();
+      // Keyboard-initiated (detail 0) jumps are instant: no animation on keyboard UI.
+      scrollToTarget(target, e.detail === 0);
+      history.pushState(null, "", url.hash);
+      if (target.hasAttribute("tabindex")) target.focus({ preventScroll: true });
+    };
+    // Capture on window so this runs before next/link, which then sees defaultPrevented and stands down.
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, []);
+
+  return null;
+}

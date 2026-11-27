@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Keycap } from "@/components/ui/keycap";
+import { getSiteSettings } from "@/lib/content";
+import { ui } from "@/lib/i18n";
+import { HeaderShell } from "./header-shell";
+import { Logo } from "./logo";
+import { MobileMenu } from "./mobile-menu";
+import { NavLinks } from "./nav-links";
+import { PaletteTrigger } from "./palette-trigger";
+
+/** Floating pill nav (DESIGN.md §5.1). Server-rendered; behaviour lives in small client islands. */
+export async function Header() {
+  const { nav, primaryCta } = await getSiteSettings();
+  return (
+    <HeaderShell>
+      <nav aria-label={ui.nav.label} className="nav-pill">
+        <div className="flex h-14 items-center justify-between gap-2 pr-2 pl-4 md:grid md:grid-cols-[1fr_auto_1fr]">
+          <Link href="/" aria-label={ui.nav.home} className="flex items-center justify-self-start rounded-pill">
+            <Logo size={26} wordmarkClassName="nav-wordmark" />
+          </Link>
+          <NavLinks links={nav} className="hidden md:flex" />
+          <div className="flex items-center justify-self-end gap-1.5">
+            <PaletteTrigger label={ui.palette.open} className="hidden h-10 px-2 md:inline-flex">
+              <Keycap>⌘K</Keycap>
+            </PaletteTrigger>
+            <Button href={primaryCta.href} size="sm" className="hidden md:inline-flex">
+              {primaryCta.label}
+            </Button>
+            <MobileMenu links={nav} cta={primaryCta} />
+          </div>
+        </div>
+      </nav>
+    </HeaderShell>
+  );
+}

@@ -1,0 +1,241 @@
+/*
+ * Shell + primitive styles that are clearer as CSS than as utility soup.
+ * Token-only (app/globals.css). In @layer components so utility classes passed via className still win.
+ * Hover styles only under (hover: hover) and (pointer: fine); transform/opacity only (DESIGN.md §6.1).
+ */
+@layer components {
+  /* ── Type faces for the scale tokens that lack a utility ── */
+  .face-h2 { font-weight: 600; font-variation-settings: "wdth" 108; }
+  .face-h3 { font-weight: 580; font-variation-settings: "wdth" 104; }
+
+  /* ── Buttons (§5.2). `press` (utilities) supplies the transform transition + :active scale. ── */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-small);
+    line-height: 1;
+    font-weight: 560;
+    white-space: nowrap;
+    user-select: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-md { height: 44px; padding-inline: 22px; }
+  .btn-sm { height: 40px; padding-inline: 16px; }
+  @media (min-width: 768px) { .btn-md { height: 48px; } }
+
+  .btn-primary { background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-btn-ink); }
+  /* Rose glow, pre-rendered and faded in with opacity. */
+  .btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(120% 100% at 50% 130%, color-mix(in srgb, var(--color-rose) 60%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity var(--dur-hover) var(--ease-out);
+  }
+  [data-surface="ink"] .btn-primary { background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-1); }
+
+  .btn-secondary { background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-1); }
+
+  .btn-ghost { gap: 0.375rem; color: var(--color-rose-ink); border-radius: 4px; }
+  [data-surface="ink"] .btn-ghost { color: var(--color-paper); }
+  .btn-ghost .btn-label { position: relative; }
+  .btn-ghost .btn-label::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-hover) var(--ease-out);
+  }
+
+  .btn-icon { width: 40px; height: 40px; padding: 0; background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-1); }
+  [data-surface="ink"] .btn-icon { background: var(--color-ink-raised); color: var(--color-paper); box-shadow: var(--shadow-ink-card); }
+  @media (pointer: coarse) { .btn-icon { width: 44px; height: 44px; } }
+
+  .btn-arrow { transition: transform var(--dur-hover) var(--ease-out); }
+  .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+  .btn[data-loading] { opacity: 1; }
+  .btn[data-loading] .btn-label, .btn[data-loading] .btn-arrow { opacity: 0; }
+  .btn-spinner { position: absolute; inset: 0; margin: auto; width: 14px; height: 14px; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover::before { opacity: 1; }
+    .btn:hover .btn-arrow { transform: translateX(2px); }
+    .btn-secondary:hover, .btn-icon:hover { transform: translateY(-1px); }
+    .btn-ghost:hover .btn-label::after { transform: scaleX(1); }
+  }
+
+  /* ── Header (§5.1) ── */
+  .site-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 12px 12px 0;
+    pointer-events: none;
+    transition: transform var(--dur-panel) var(--ease-drawer);
+  }
+  @media (min-width: 768px) { .site-header { padding-top: 16px; } }
+  .site-header[data-hidden]:not(:focus-within) { transform: translateY(-120%); }
+
+  /* No isolation here: it would make the pill the backdrop root and the blur would sample nothing. */
+  .nav-pill {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    border-radius: var(--radius-pill);
+    pointer-events: auto;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  /* Surface layer (the one backdrop-filter on screen) and a pre-rendered shadow-3 layer that fades in. */
+  .nav-pill::before, .nav-pill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .nav-pill::before {
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+    backdrop-filter: blur(16px); /* prefixes come from the build's browser targets */
+    box-shadow: var(--shadow-1);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .nav-pill::before { background: var(--color-surface); }
+  }
+  .nav-pill::after { z-index: -2; box-shadow: var(--shadow-3); opacity: 0; transition: opacity var(--dur-ui) var(--ease-out); }
+  [data-scrolled] .nav-pill { transform: translateY(-4px); }
+  [data-scrolled] .nav-pill::after { opacity: 1; }
+  .nav-wordmark { transform-origin: left center; transition: opacity var(--dur-ui) var(--ease-out), transform var(--dur-ui) var(--ease-out); }
+  [data-scrolled] .nav-wordmark { opacity: 0; transform: scale(0.92); }
+
+  /* Mobile sheet: entrance via @starting-style (transitions, interruptible); exit is instant. */
+  .mobile-sheet { transition: opacity var(--dur-panel) var(--ease-drawer), transform var(--dur-panel) var(--ease-drawer); }
+  @starting-style { .mobile-sheet { opacity: 0; transform: translateY(12px); } }
+
+  /* ── Scroll progress (§5.17) ── */
+  .scroll-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 60;
+    height: 2px;
+    background: var(--color-rose);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .scroll-progress { animation: scroll-progress linear both; animation-timeline: scroll(root); }
+  }
+  /* It tracks the user's own scroll, so it keeps running when other motion is reduced. */
+  html[data-motion="reduced"] .scroll-progress { animation-play-state: running !important; }
+
+  /* ── Marquee (§5.13) ── */
+  .marquee {
+    --marquee-gap: 3rem;
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+  .marquee-track {
+    flex: none;
+    display: flex;
+    min-width: 100%;
+    justify-content: space-around;
+    gap: var(--marquee-gap);
+    padding-inline-end: var(--marquee-gap);
+    animation: marquee var(--marquee-dur, 40s) linear infinite;
+  }
+  .marquee[data-reverse] .marquee-track { animation-direction: reverse; }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee[data-offscreen] .marquee-track { animation-play-state: paused; }
+  html[data-motion="reduced"] .marquee { mask-image: none; }
+  html[data-motion="reduced"] .marquee-track { animation: none; flex-wrap: wrap; justify-content: flex-start; min-width: 0; row-gap: 0.75rem; padding: 0; }
+  html[data-motion="reduced"] .marquee-track[aria-hidden] { display: none; }
+
+  /* ── FAQ rows (§5.9): pill ↔ card radius as an opacity cross-fade; content via grid-rows. ── */
+  .faq-item { position: relative; isolation: isolate; }
+  .faq-item::before, .faq-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-1);
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+  .faq-item::before { border-radius: var(--radius-pill); }
+  .faq-item::after { border-radius: var(--radius-card-sm); opacity: 0; }
+  .faq-item[data-state="open"]::before { opacity: 0; }
+  .faq-item[data-state="open"]::after { opacity: 1; }
+  .faq-content { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-ui) var(--ease-out); }
+  @starting-style { .faq-content { grid-template-rows: 0fr; } }
+
+  /* ── Cursor glow (§5.4) ── */
+  [data-cursor-glow] { position: relative; isolation: isolate; overflow: hidden; }
+  [data-cursor-glow]::before {
+    content: "";
+    position: absolute;
+    left: -210px;
+    top: -210px;
+    z-index: -1;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-rose) 14%, transparent), transparent);
+    transform: translate(var(--mx, 0), var(--my, 0));
+    opacity: 0;
+    transition: opacity var(--dur-hover) var(--ease-out);
+  }
+  [data-cursor-glow][data-surface="ink"]::before {
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--color-mint) 10%, transparent), transparent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    [data-cursor-glow][data-glow-on]::before { opacity: 1; }
+  }
+
+  /* ── Footer ghost wordmark (§5.15): paper at 6%, clipped at the baseline by the slab edge. ── */
+  .ghost-wordmark {
+    height: 0.7em;
+    margin-top: clamp(40px, 6vw, 80px);
+    overflow: hidden;
+    /* Capped at 20vw: six letters at wdth 125/800 overflow the slab at the token's 24vw. */
+    font-size: min(var(--text-wordmark), 20vw);
+    line-height: var(--text-wordmark--line-height);
+    letter-spacing: var(--text-wordmark--letter-spacing);
+    font-weight: 800;
+    font-variation-settings: "wdth" 125;
+    text-align: center;
+    white-space: nowrap;
+    color: color-mix(in srgb, var(--color-paper) 6%, transparent);
+    user-select: none;
+    pointer-events: none;
+  }
+}
+
+/* Reveal variants (Reveal handles fade-up in globals.css). Hidden only with JS + full motion. */
+html[data-motion="full"].js [data-clip] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--dur-reveal) var(--ease-editorial);
+}
+html[data-motion="full"].js [data-clip] > * {
+  transform: scale(1.06);
+  transition: transform var(--dur-reveal) var(--ease-editorial);
+}
+html[data-motion="full"].js [data-clip][data-revealed] { clip-path: inset(0); }
+html[data-motion="full"].js [data-clip][data-revealed] > * { transform: none; }
+
+@keyframes marquee { to { transform: translateX(-100%); } }
+@keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }

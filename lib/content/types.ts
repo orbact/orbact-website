@@ -154,6 +154,15 @@ export type ContactPage = {
   seo: Seo;
 };
 
+/** Plain-text source for the chatbot index (maps to kb_chunks.source_type / source_id). */
+export type KnowledgeDoc = {
+  sourceType: "company" | "settings" | "page" | "service" | "process" | "faq" | "work" | "legal" | "kb";
+  sourceId: string;
+  title: string;
+  url?: string;
+  text: string;
+};
+
 export type LegalPage = {
   slug: "privacy" | "terms";
   title: string;
