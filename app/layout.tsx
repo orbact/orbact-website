@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { themeColor: "#faf9f6", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#f2f2f2", colorScheme: "light" };
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // proxy.ts sets a per-request nonce; the pre-paint motion script must carry it under the strict CSP.

@@ -7,7 +7,7 @@ const EMAIL = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/;
 // "Newsletter: your email address…" → the short label before the colon reads as a lead-in.
 const LEAD = /^([^.:]{2,64}):\s/;
 
-const link = "text-rose-ink underline decoration-1 underline-offset-4 hover:decoration-2";
+const link = "text-accent-ink underline decoration-1 underline-offset-4 hover:decoration-2";
 
 /** Plain CMS strings with email addresses turned into mailto links. */
 function withLinks(text: string): ReactNode[] {
@@ -77,7 +77,7 @@ export function LegalDocument({ page }: { page: LegalPage }) {
         {!page.approved && (
           <div role="note" data-surface="ink" className="mt-10 flex flex-col gap-2 rounded-card-sm bg-ink p-6 text-paper shadow-ink-card md:p-7">
             <p className="flex items-center gap-2.5 text-small font-[600]">
-              <span aria-hidden className="size-2 shrink-0 rounded-full bg-rose" />
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-accent" />
               {ui.legal.draftTitle}
             </p>
             <p className="text-small text-fog">{ui.legal.draftBody}</p>

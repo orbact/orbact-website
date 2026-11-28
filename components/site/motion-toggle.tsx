@@ -20,7 +20,7 @@ export function MotionToggle() {
         aria-disabled={forced || undefined}
         aria-describedby={forced ? hintId : undefined}
         onClick={() => !forced && setMotionPreference(reduced ? "full" : "reduced")}
-        className="group relative inline-flex h-6 w-10 shrink-0 items-center rounded-pill bg-ink-raised p-0.5 shadow-ink-card transition-colors duration-(--dur-ui) aria-checked:bg-mint aria-disabled:opacity-60"
+        className="group relative inline-flex h-6 w-10 shrink-0 items-center rounded-pill bg-ink-raised p-0.5 shadow-ink-card transition-colors duration-(--dur-ui) aria-checked:bg-steel aria-disabled:opacity-60"
       >
         <span className="size-5 rounded-full bg-paper transition-transform duration-(--dur-ui) ease-out group-aria-checked:translate-x-4 group-aria-checked:bg-ink" />
       </button>

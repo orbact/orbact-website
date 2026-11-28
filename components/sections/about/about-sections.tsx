@@ -62,12 +62,12 @@ export function MissionVision({ mission, vision }: { mission: string; vision: st
           <svg
             aria-hidden="true"
             viewBox="0 0 200 200"
-            className={cn("absolute -right-16 -bottom-16 size-72", c.dark ? "text-rose/25" : "text-rose/10")}
+            className={cn("absolute -right-16 -bottom-16 size-72", c.dark ? "text-accent/25" : "text-accent/10")}
           >
             <path d={RING_PATH} fill="currentColor" />
           </svg>
           <h2 id={`${c.id}-title`} className="relative flex items-center gap-2 text-small font-[560]">
-            <span aria-hidden className="size-1.5 rounded-full bg-rose" />
+            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             {c.label}
           </h2>
           <p className="face-h3 relative max-w-[30ch] text-h3">{c.text}</p>
@@ -112,10 +112,10 @@ export function FounderCard({ name, role, note, image }: { name: string; role: s
         ) : (
           <>
             <div aria-hidden className="absolute inset-0 bg-(image:--grad-hero) opacity-40 blur-[40px]" />
-            <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-[12%] text-rose">
+            <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-[12%] text-accent">
               <path d={RING_PATH} fill="currentColor" />
               {/* The gap is where the person sits (DESIGN.md §1). */}
-              <circle cx="47" cy="47" r="9" className="fill-mint" />
+              <circle cx="47" cy="47" r="9" className="fill-steel" />
             </svg>
             <span aria-hidden className="display-face-xl absolute inset-0 grid place-items-center text-display leading-none text-paper">
               {initials}
@@ -149,7 +149,7 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
           <span className="rounded-pill bg-ink-raised px-2 py-0.5 font-mono text-caption text-fog tabular">{agents.length}</span>
         </h3>
         <span className="flex items-center gap-2 font-mono text-caption text-fog tabular">
-          <span aria-hidden className={cn("size-1.5 rounded-full", assisting ? "bg-mint" : "bg-mute")} />
+          <span aria-hidden className={cn("size-1.5 rounded-full", assisting ? "bg-steel" : "bg-mute")} />
           {summary}
         </span>
       </div>
@@ -169,7 +169,7 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
             <span
               className={cn(
                 "shrink-0 rounded-pill px-2.5 py-1 text-caption font-[560] whitespace-nowrap",
-                a.status === "assisting" ? "bg-mint text-ink" : "border border-ink-line text-fog",
+                a.status === "assisting" ? "bg-steel text-ink" : "border border-ink-line text-fog",
               )}
             >
               {t.agentStatus[a.status]}
@@ -235,7 +235,7 @@ export function Roadmap({ stages }: { stages: AboutPage["roadmap"] }) {
                   aria-hidden
                   className={cn(
                     "absolute top-1 -left-8 size-4 rounded-full border-2 lg:-top-12 lg:left-0",
-                    s.current ? "now-dot border-rose bg-rose" : "border-ink bg-paper-sunk",
+                    s.current ? "now-dot border-accent bg-accent" : "border-ink bg-paper-sunk",
                   )}
                 />
                 <span className="flex items-center gap-3 text-caption text-graphite">

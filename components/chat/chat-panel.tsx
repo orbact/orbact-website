@@ -170,7 +170,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             <h2 id="orbact-chat-title" className="text-body font-[560]">
               {t.title}
             </h2>
-            <span className="rounded-pill bg-mint px-2 py-0.5 text-caption font-[560] text-mint-ink">{t.ai}</span>
+            <span className="rounded-pill bg-steel px-2 py-0.5 text-caption font-[560] text-steel-ink">{t.ai}</span>
           </div>
           <p className="mt-1 font-mono text-caption text-graphite">{t.disclosure}</p>
         </div>
@@ -211,7 +211,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                   className={cn(
                     "text-small",
                     m.role === "user" ? "max-w-[88%] self-end rounded-card-sm bg-ink px-4 py-2.5 text-paper" : "max-w-full self-start",
-                    m.error && "text-rose-ink",
+                    m.error && "text-accent-ink",
                   )}
                 >
                   <span className="sr-only">{m.role === "user" ? t.you : t.assistant}</span>
@@ -244,7 +244,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             rows={1}
             maxLength={CHAT_MAX_INPUT}
             placeholder={t.placeholder}
-            className="max-h-32 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-small caret-rose outline-none placeholder:text-graphite"
+            className="max-h-32 min-h-10 flex-1 resize-none bg-transparent px-2 py-2 text-small caret-accent outline-none placeholder:text-graphite"
           />
           {busy ? (
             <button type="button" onClick={() => abort.current?.abort()} aria-label={t.stop} className="grid size-10 shrink-0 place-items-center rounded-pill bg-ink text-paper">

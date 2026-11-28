@@ -28,7 +28,7 @@ const prefillZone = (el: HTMLInputElement | null) => {
 
 const selectCls = cn(
   "h-12 w-full appearance-none rounded-field border border-line bg-paper-sunk pr-10 pl-4 text-body text-ink transition-colors duration-(--dur-hover)",
-  "focus:bg-surface aria-invalid:border-rose-ink",
+  "focus:bg-surface aria-invalid:border-accent-ink",
 );
 
 function Field({ id, label, optional, error, hint, children }: { id: string; label: string; optional?: boolean; error?: string; hint?: string; children: ReactNode }) {
@@ -166,7 +166,7 @@ export function ContactForm({
   if (status === "success") {
     return (
       <div className="flex flex-col items-start gap-6 py-4" role="status">
-        <span className="grid size-12 place-items-center rounded-full bg-mint text-mint-ink">
+        <span className="grid size-12 place-items-center rounded-full bg-steel text-steel-ink">
           <CircleCheck aria-hidden className="size-6" strokeWidth={1.75} />
         </span>
         <h2 ref={heading} tabIndex={-1} className="face-h2 text-h2 outline-none">
@@ -276,7 +276,7 @@ export function ContactForm({
                     className={cn(
                       "press flex h-10 cursor-pointer items-center rounded-pill bg-surface px-4 text-small font-[560] text-ink shadow-1 transition-colors duration-(--dur-hover) select-none",
                       "peer-checked:bg-ink peer-checked:text-paper peer-checked:shadow-btn-ink",
-                      "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rose",
+                      "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
                     )}
                   >
                     {d}
@@ -316,7 +316,7 @@ export function ContactForm({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-caption text-graphite">
           {t.privacy}{" "}
-          <Link href="/privacy" className="text-rose-ink underline underline-offset-4">
+          <Link href="/privacy" className="text-accent-ink underline underline-offset-4">
             {t.privacyLink}
           </Link>
         </p>

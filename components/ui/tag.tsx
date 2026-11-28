@@ -11,7 +11,7 @@ export function Tag({ children, tone = "light", className }: { children: ReactNo
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-rose" />
+      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
       {children}
     </span>
   );

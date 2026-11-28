@@ -12,21 +12,24 @@
 /* ── Design tokens (DESIGN.md §3). Components use these, never raw values. ── */
 @theme {
   /* colour */
-  --color-ink: #111111;
-  --color-ink-raised: #1a1a1a;
-  --color-ink-line: rgb(255 255 255 / 0.08);
-  --color-paper: #faf9f6;
-  --color-paper-sunk: #f1efe9;
+  /* White, black, one neon orange, greys (user brief 2026-11-28). Orange is a signal, never a surface wash,
+     except the one drenched marquee band. */
+  --color-ink: #000000;
+  --color-ink-raised: #0e0e0e;
+  --color-ink-line: #262626;
+  --color-paper: #f2f2f2;
+  --color-paper-sunk: #e8e8e8;
   --color-surface: #ffffff;
-  --color-line: #e6e3dc;
-  --color-graphite: #5c5c58;
-  --color-mute: #8a8984;
-  --color-fog: #a3a29c;
-  --color-rose: #f43f5e;
-  --color-rose-ink: #be123c;
-  --color-coral: #ff8a73;
-  --color-mint: #b8ead9;
-  --color-mint-ink: #1f6b55;
+  --color-line: #e2e2e2;
+  --color-graphite: #555555;
+  --color-mute: #8c8c8c;
+  --color-fog: #a3a3a3;
+  --color-accent: #ff5c00;
+  /* Orange for small text on light grounds: #ff5c00 is 3.1:1 there; this is ~5:1. On black, #ff5c00 itself is 6.8:1. */
+  --color-accent-ink: #b84100;
+  --color-accent-soft: #ff8a3d;
+  --color-steel: #e4e4e4;
+  --color-steel-ink: #000000;
 
   /* type */
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
@@ -105,9 +108,8 @@
   --nav-h: 72px;
 
   --grad-hero:
-    radial-gradient(60% 55% at 72% 28%, rgb(244 63 94 / 0.55), transparent 70%),
-    radial-gradient(45% 45% at 18% 78%, rgb(255 138 115 / 0.35), transparent 70%),
-    radial-gradient(50% 40% at 50% 100%, rgb(184 234 217 / 0.4), transparent 70%);
+    radial-gradient(55% 50% at 50% 0%, rgb(255 92 0 / 0.1), transparent 70%),
+    radial-gradient(40% 40% at 85% 70%, rgb(0 0 0 / 0.05), transparent 70%);
   --grad-ink-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%);
 
   color-scheme: light;
@@ -135,14 +137,14 @@
     font-weight: 600;
   }
   p { text-wrap: pretty; }
-  ::selection { background: var(--color-rose); color: var(--color-paper); }
+  ::selection { background: var(--color-accent); color: var(--color-paper); }
 
   :focus-visible {
-    outline: 2px solid var(--color-rose);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     border-radius: 4px;
   }
-  [data-surface="ink"] :focus-visible { outline-color: var(--color-mint); }
+  [data-surface="ink"] :focus-visible { outline-color: var(--color-steel); }
 
   img, video, canvas, svg { display: block; max-width: 100%; }
 }

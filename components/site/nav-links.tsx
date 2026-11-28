@@ -24,7 +24,7 @@ export function NavLinks({ links, className }: { links: NavLink[]; className?: s
               className="relative flex h-10 items-center rounded-pill px-3 text-small font-[520] text-graphite transition-colors duration-(--dur-hover) hover:text-ink aria-[current=page]:text-ink"
             >
               {l.label}
-              {active && <span aria-hidden className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-rose" />}
+              {active && <span aria-hidden className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-accent" />}
             </Link>
           </li>
         );

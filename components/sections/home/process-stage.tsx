@@ -207,14 +207,14 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
                   d={a.d}
                   pathLength={1}
                   fill="none"
-                  className="arc-fill stroke-rose"
+                  className="arc-fill stroke-accent"
                   strokeWidth={16}
                   style={{ strokeDashoffset: i === 0 ? 0 : 1 }}
                 />
                 <path
                   d={a.d}
                   fill="none"
-                  className="arc-done stroke-mint"
+                  className="arc-done stroke-steel"
                   strokeWidth={16}
                   data-on={i < active || undefined}
                 />
@@ -238,17 +238,17 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
               cy={gy}
               r={22}
               fill="none"
-              className="stroke-mint"
+              className="stroke-steel"
               strokeOpacity={0.35}
               strokeWidth={1.5}
             />
-            <circle cx={gx} cy={gy} r={9} className="fill-mint" />
+            <circle cx={gx} cy={gy} r={9} className="fill-steel" />
             <text
               x={lx}
               y={ly}
               textAnchor="end"
               dominantBaseline="middle"
-              className="fill-mint text-[15px] font-[560]"
+              className="fill-steel text-[15px] font-[560]"
             >
               {homeUi.process.checkpoint}
             </text>

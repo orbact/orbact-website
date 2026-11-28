@@ -68,8 +68,8 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               ) : null}
             </ClipReveal>
             {/* The callout's name pinned on the picture: the human checkpoint stays visible (PRODUCT.md principle 2). */}
-            <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-pill bg-mint px-3 py-1.5 text-caption font-[560] text-ink shadow-1">
-              <span aria-hidden className="size-1.5 rounded-full bg-mint-ink" />
+            <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-pill bg-steel px-3 py-1.5 text-caption font-[560] text-ink shadow-1">
+              <span aria-hidden className="size-1.5 rounded-full bg-steel-ink" />
               {service.callout.title}
             </span>
           </div>
@@ -99,7 +99,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
                     aria-hidden
                     className={cn(
                       "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full",
-                      ink ? "bg-mint text-ink" : "bg-mint/60 text-mint-ink",
+                      ink ? "bg-steel text-ink" : "bg-steel/60 text-steel-ink",
                     )}
                   >
                     <Check className="size-3.5" strokeWidth={2.25} />
@@ -134,13 +134,13 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               data-surface={ink ? undefined : "ink"}
               className={cn(
                 "relative overflow-hidden rounded-card p-6 md:p-8",
-                ink ? "bg-mint text-ink" : "bg-ink bg-(image:--grad-ink-sheen) text-paper shadow-ink-card",
+                ink ? "bg-steel text-ink" : "bg-ink bg-(image:--grad-ink-sheen) text-paper shadow-ink-card",
               )}
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 200 200"
-                className={cn("absolute -top-10 -right-10 size-40", ink ? "text-ink/10" : "text-mint/15")}
+                className={cn("absolute -top-10 -right-10 size-40", ink ? "text-ink/10" : "text-steel/15")}
               >
                 <path d={RING_PATH} fill="currentColor" />
               </svg>

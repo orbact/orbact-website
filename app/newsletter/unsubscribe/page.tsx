@@ -22,7 +22,7 @@ export default async function UnsubscribePage({ searchParams }: { searchParams: 
       <StatusPanel Icon={Link2Off} title={t.states.invalid.heading}>
         <p className="text-lead text-graphite">
           {t.unsubscribeInvalid}{" "}
-          <a href={`mailto:${contactEmail}`} className="text-rose-ink underline decoration-1 underline-offset-4 hover:decoration-2">
+          <a href={`mailto:${contactEmail}`} className="text-accent-ink underline decoration-1 underline-offset-4 hover:decoration-2">
             {contactEmail}
           </a>
         </p>

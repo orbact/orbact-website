@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 
 const fieldBase = cn(
   "w-full border border-line bg-paper-sunk text-body text-ink transition-colors duration-(--dur-hover) placeholder:text-graphite",
-  "focus:bg-surface aria-invalid:border-rose-ink",
-  "in-data-[surface=ink]:border-ink-line in-data-[surface=ink]:bg-ink-raised in-data-[surface=ink]:text-paper in-data-[surface=ink]:placeholder:text-fog in-data-[surface=ink]:aria-invalid:border-rose",
+  "focus:bg-surface aria-invalid:border-accent-ink",
+  "in-data-[surface=ink]:border-ink-line in-data-[surface=ink]:bg-ink-raised in-data-[surface=ink]:text-paper in-data-[surface=ink]:placeholder:text-fog in-data-[surface=ink]:aria-invalid:border-accent",
 );
 
 export function Label({ className, ...rest }: LabelHTMLAttributes<HTMLLabelElement>) {
@@ -29,7 +29,7 @@ export function Textarea({ className, ...rest }: ComponentProps<"textarea">) {
 export function FieldError({ id, children, className }: { id: string; children?: ReactNode; className?: string }) {
   if (!children) return null;
   return (
-    <p id={id} className={cn("flex items-center gap-1.5 text-small text-rose-ink in-data-[surface=ink]:text-rose", className)}>
+    <p id={id} className={cn("flex items-center gap-1.5 text-small text-accent-ink in-data-[surface=ink]:text-accent", className)}>
       <CircleAlert aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
       {children}
     </p>
@@ -77,7 +77,7 @@ export function SegmentedControl({
             className={cn(
               "flex h-10 cursor-pointer items-center rounded-pill px-4 text-small font-[560] text-graphite transition-colors duration-(--dur-hover) select-none",
               "hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-checked:shadow-btn-ink",
-              "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-rose",
+              "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
               "in-data-[surface=ink]:text-fog in-data-[surface=ink]:peer-checked:bg-paper in-data-[surface=ink]:peer-checked:text-ink",
             )}
           >

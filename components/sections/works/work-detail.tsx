@@ -72,7 +72,7 @@ export function WorkMeta({ work, serviceLabels }: { work: Work; serviceLabels: R
         <ul className="flex flex-col gap-1">
           {work.services.map((s) => (
             <li key={s}>
-              <Link href={`/services#${s}`} className="text-rose-ink underline-offset-4 hover:underline">
+              <Link href={`/services#${s}`} className="text-accent-ink underline-offset-4 hover:underline">
                 {serviceLabels[s] ?? s}
               </Link>
             </li>
@@ -166,7 +166,7 @@ export function WorkStory({ work }: { work: Work }) {
           {/* Track = the rail's height, so the dot covers the whole rail. overflow-clip, not hidden: hidden would become view()'s scroller. */}
           <span aria-hidden className="absolute top-4 bottom-4 left-[7px] w-2.5 overflow-clip">
             <span className="rail-pulse absolute inset-0 opacity-0">
-              <span className="absolute bottom-0 size-2.5 rounded-full bg-rose" />
+              <span className="absolute bottom-0 size-2.5 rounded-full bg-accent" />
             </span>
           </span>
           {work.system.map((p, i) => (
@@ -175,7 +175,7 @@ export function WorkStory({ work }: { work: Work }) {
                 aria-hidden
                 className={cn(
                   "absolute top-6 -left-[34px] size-3 rounded-full border-2 border-paper",
-                  i === 0 ? "bg-rose" : "bg-ink",
+                  i === 0 ? "bg-accent" : "bg-ink",
                 )}
               />
               <span className="text-body">{p}</span>
@@ -188,7 +188,7 @@ export function WorkStory({ work }: { work: Work }) {
         <ul className="flex flex-col gap-3">
           {work.checkpoints.map((p) => (
             <li key={p} className="flex items-start gap-4 rounded-card-sm bg-ink-raised p-5 shadow-ink-card">
-              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-mint text-ink">
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-steel text-ink">
                 <Check className="size-4" strokeWidth={2.25} />
               </span>
               <span className="text-body">{p}</span>

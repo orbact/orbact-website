@@ -56,7 +56,7 @@ export function NewsletterForm() {
   if (status === "success") {
     return (
       <p ref={done} tabIndex={-1} role="status" className="flex items-center gap-2 text-small text-paper outline-none">
-        <CircleCheck aria-hidden className="size-5 shrink-0 text-mint" strokeWidth={1.75} />
+        <CircleCheck aria-hidden className="size-5 shrink-0 text-steel" strokeWidth={1.75} />
         {ui.newsletter.success}
       </p>
     );

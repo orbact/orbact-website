@@ -10,7 +10,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 function Connector({ id, className }: { id: string; className?: string }) {
   return (
     <span aria-hidden className={cn("relative mx-auto block h-10 w-0.5 rounded-full bg-line", className)}>
-      <span data-connector={id} className="layer-connector absolute inset-0 rounded-full bg-rose" />
+      <span data-connector={id} className="layer-connector absolute inset-0 rounded-full bg-accent" />
     </span>
   );
 }
@@ -29,7 +29,7 @@ function LayerCard({ service, step, layer, dark }: { service: Service; step: num
         <span className="face-h3 text-lead">{service.shortTitle}</span>
         <span className={cn("text-small", dark ? "text-fog" : "text-graphite")}>{t.layers[service.layer]}</span>
       </span>
-      <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full", dark ? "bg-rose" : "bg-ink")} />
+      <span aria-hidden className={cn("size-2.5 shrink-0 rounded-full", dark ? "bg-accent" : "bg-ink")} />
     </div>
   );
 }
@@ -71,8 +71,8 @@ export function ConnectSection({ connect, services }: { connect: ServicesPage["c
             <Connector id="2b" />
             {/* The gap in the line: the node sits on the axis, its label hangs to the right. */}
             <div data-checkpoint className="relative h-10">
-              <span className="checkpoint-node absolute top-1/2 left-1/2 size-3 -translate-1/2 rounded-full bg-mint" />
-              <span className="absolute top-1/2 left-[calc(50%+1.25rem)] -translate-y-1/2 rounded-pill bg-mint px-3 py-1 text-caption font-[560] whitespace-nowrap text-ink">
+              <span className="checkpoint-node absolute top-1/2 left-1/2 size-3 -translate-1/2 rounded-full bg-steel" />
+              <span className="absolute top-1/2 left-[calc(50%+1.25rem)] -translate-y-1/2 rounded-pill bg-steel px-3 py-1 text-caption font-[560] whitespace-nowrap text-ink">
                 {t.checkpoint}
               </span>
             </div>

@@ -52,7 +52,7 @@ Software and hardware under one roof. AI Automation keeps information moving bet
 
 - Name **Orbact**. Primary tagline *Intelligence. Engineered.* Positioning line *From Artificial Intelligence to Real-World Impact.*
 - Logo: open-ring mark, `Resources/Logo/BonW.png` (black on white) and `WonB.png` (white on transparent).
-- Colors: #111111 primary, #F43F5E secondary/accent, #B8EAD9 tertiary, #FAF9F6 neutral. Theme: Premium Editorial Tech Minimalism. Inspiration: Apple (typography, spacing, polish), Clay (editorial art direction), Raycast (technical UI, micro-interactions).
+- Colors (user decision 2026-11-28, replacing the rose/mint palette): White #FFFFFF, Black #000000, Neon Orange #FF5C00 as the single accent, plus greys. Theme: techy robotics and AI, light base with black instrument panels. Inspiration: Apple (typography, spacing, polish), Clay (editorial art direction), Raycast (technical UI, micro-interactions).
 - Voice: clear rather than jargon-heavy, confident without exaggeration, technical enough for engineers and plain enough for owners, always tied to practical outcomes.
 - Imagery: real hardware, circuit detail, sensor views, clean product-style renders. Never humanoid-robot stock, glowing brains or sci-fi tropes.
 - Tools are listed as "tools we work with", never as certifications or partnerships.

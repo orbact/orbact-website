@@ -1,12 +1,12 @@
 /* 404 broken ring: a slow drift, transform only. The global reduced-motion rules leave it still. */
 .broken-ring-arc {
   fill: none;
-  stroke: var(--color-rose);
+  stroke: var(--color-accent);
   stroke-width: 41.2;
 }
 .broken-ring { animation: broken-ring-drift 14s var(--ease-in-out) infinite alternate; }
 .broken-ring-node {
-  fill: var(--color-mint);
+  fill: var(--color-steel);
   transform-box: fill-box;
   transform-origin: center;
   animation: broken-ring-node 7s var(--ease-in-out) infinite alternate;

@@ -46,7 +46,7 @@ html[data-motion="full"].js .media-enter > * {
 
 /* ── How they connect: connectors and the human-checkpoint gap ── */
 .layer-connector { transform-origin: 50% 100%; }
-.checkpoint-node { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-mint) 35%, transparent); }
+.checkpoint-node { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-steel) 35%, transparent); }
 
 /* ── Linked media: zoom inside its frame (fine pointer) ── */
 .zoom-media img { transition: transform 600ms var(--ease-out); }
@@ -59,7 +59,7 @@ html[data-motion="full"].js .media-enter > * {
 /* Whole-card links: the stretched ::after carries the click; focus ring draws on the card frame. */
 .stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .stretched-link:focus-visible { outline: none; }
-.stretched-host:has(.stretched-link:focus-visible) { outline: 2px solid var(--color-rose); outline-offset: 4px; }
+.stretched-host:has(.stretched-link:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 
 /* ── Pulse travels the system rail, input to output, as the outline scrolls through view (heavy tier only) ── */
 @supports (animation-timeline: view()) {
@@ -81,7 +81,7 @@ html[data-motion="full"] .now-dot::after {
   position: absolute;
   inset: -6px;
   border-radius: 9999px;
-  border: 2px solid var(--color-rose);
+  border: 2px solid var(--color-accent);
   animation: now-ring 2.8s var(--ease-out) 3;
 }
 @keyframes now-ring {

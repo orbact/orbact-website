@@ -19,7 +19,7 @@ export function SensorBoxes({ boxes, label, className }: { boxes: Box[]; label: 
         {boxes.map((b, n) => (
           <g key={b.label} style={i(n)}>
             <rect
-              className="det-box stroke-rose"
+              className="det-box stroke-accent"
               x={b.x}
               y={b.y}
               width={b.w}
@@ -59,7 +59,7 @@ export function AgentLog() {
       </div>
       {t.rows.map((row, n) => (
         <div key={row.tool} aria-hidden className="log-row" style={i(n)}>
-          <Check className="size-4 text-mint-ink" strokeWidth={2} />
+          <Check className="size-4 text-steel-ink" strokeWidth={2} />
           <span className="truncate text-graphite">{row.tool}</span>
           <span className="truncate text-ink">{row.result}</span>
         </div>
@@ -67,7 +67,7 @@ export function AgentLog() {
       <div aria-hidden className="log-wait mt-1 rounded-pill bg-surface py-2 pr-2 pl-1 shadow-1" style={i(t.rows.length)}>
         <span className="wait-dot" />
         <span className="truncate font-sans text-[0.8125rem] font-[560] text-ink">{t.awaiting}</span>
-        <span className="rounded-pill bg-mint px-2.5 py-1 font-sans text-[0.75rem] font-[560] text-ink">{t.chip}</span>
+        <span className="rounded-pill bg-steel px-2.5 py-1 font-sans text-[0.75rem] font-[560] text-ink">{t.chip}</span>
       </div>
     </Play>
   );
@@ -96,13 +96,13 @@ export function FlowGraph() {
           <path d="M320 92l4 7 4-7z" />
           <path d="M142 112l-7 4 7 4z" />
         </g>
-        <circle className="flow-pulse fill-rose" r={5} cx={0} cy={0} />
+        <circle className="flow-pulse fill-accent" r={5} cx={0} cy={0} />
         {NODES.map((n, k) => {
           const review = k === 2;
           return (
             <g key={t.nodes[k]}>
               {review && (
-                <rect className="flow-review-glow fill-none stroke-mint-ink" x={n.x - 5} y={n.y - 5} width={130} height={46} rx={23} strokeWidth={1.5} />
+                <rect className="flow-review-glow fill-none stroke-steel-ink" x={n.x - 5} y={n.y - 5} width={130} height={46} rx={23} strokeWidth={1.5} />
               )}
               <rect
                 x={n.x}
@@ -111,7 +111,7 @@ export function FlowGraph() {
                 height={36}
                 rx={18}
                 strokeWidth={1}
-                className={review ? "fill-mint stroke-mint" : "fill-surface stroke-line"}
+                className={review ? "fill-steel stroke-steel" : "fill-surface stroke-line"}
               />
               <text x={n.x + 60} y={n.y + 23} textAnchor="middle" className="fill-ink text-[13px] font-[560]">
                 {t.nodes[k]}

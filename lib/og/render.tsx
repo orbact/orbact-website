@@ -15,12 +15,11 @@ export const OG_CONTENT_TYPE = "image/png";
 
 // Satori cannot read CSS variables, so these mirror the @theme tokens in app/globals.css.
 const c = {
-  paper: "#faf9f6",
-  ink: "#111111",
-  graphite: "#5c5c58",
-  rose: "#f43f5e",
-  coral: "#ff8a73",
-  mint: "#b8ead9",
+  paper: "#f2f2f2",
+  ink: "#000000",
+  graphite: "#555555",
+  accent: "#ff5c00",
+  steel: "#e4e4e4",
 };
 
 let fonts: Promise<{ name: string; data: Buffer; weight: 400 | 600; style: "normal" }[]> | undefined;
@@ -55,12 +54,12 @@ export async function renderOgImage({ title, subtitle }: { title: string; subtit
             position: "absolute",
             inset: 0,
             display: "flex",
-            backgroundImage: `radial-gradient(circle at 92% 30%, ${c.rose}40, transparent 45%), radial-gradient(circle at 70% 100%, ${c.mint}80, transparent 40%), radial-gradient(circle at 100% 85%, ${c.coral}33, transparent 35%)`,
+            backgroundImage: `radial-gradient(circle at 92% 30%, ${c.accent}33, transparent 45%)`,
           }}
         />
         {/* The open ring bleeds off the right edge; its gap (where the person sits) faces the copy. */}
         <div style={{ position: "absolute", left: 700, top: -65, display: "flex" }}>
-          <Ring size={ring} color={c.rose} />
+          <Ring size={ring} color={c.accent} />
         </div>
         <div
           style={{
@@ -70,7 +69,7 @@ export async function renderOgImage({ title, subtitle }: { title: string; subtit
             width: 44,
             height: 44,
             borderRadius: 9999,
-            background: c.mint,
+            background: c.steel,
             display: "flex",
           }}
         />

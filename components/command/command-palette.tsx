@@ -86,7 +86,7 @@ export default function CommandPalette({
               <Search aria-hidden className="size-5 shrink-0 text-graphite" strokeWidth={1.75} />
               <Command.Input
                 placeholder={ui.palette.placeholder}
-                className="h-full min-w-0 flex-1 bg-transparent text-body text-ink caret-rose outline-none placeholder:text-graphite"
+                className="h-full min-w-0 flex-1 bg-transparent text-body text-ink caret-accent outline-none placeholder:text-graphite"
               />
             </div>
             <Command.List

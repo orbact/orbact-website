@@ -23,7 +23,7 @@ html[data-loader] .site-loader {
 }
 
 .site-loader-node {
-  fill: var(--color-mint);
+  fill: var(--color-steel);
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;

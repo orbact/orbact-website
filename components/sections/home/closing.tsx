@@ -66,7 +66,7 @@ export function HomeCta({ copy }: { copy: HomePage["cta"] }) {
   return (
     <section aria-label={copy.title} className="px-3 md:px-4">
       <div className="cta-field relative isolate overflow-hidden rounded-panel">
-        <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-24 -bottom-40 -z-1 w-[min(720px,120vw)] text-rose/15 md:-right-16">
+        <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-24 -bottom-40 -z-1 w-[min(720px,120vw)] text-accent/15 md:-right-16">
           <path d={RING_PATH} fill="currentColor" />
         </svg>
         <div className="container-site flex flex-col items-center gap-6 py-24 text-center md:py-32">

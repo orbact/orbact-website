@@ -91,7 +91,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--color-rose);
+    background: var(--color-accent);
     transform: translateY(-100%);
   }
 
@@ -145,13 +145,13 @@
   /* Agent run log: rows tick in, ending on the approval row. */
   .log-row, .log-wait { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
   .log-wait { grid-template-columns: 16px minmax(0, 1fr) auto; }
-  .wait-dot { position: relative; width: 8px; height: 8px; margin-inline: 4px; border-radius: 50%; background: var(--color-mint-ink); }
+  .wait-dot { position: relative; width: 8px; height: 8px; margin-inline: 4px; border-radius: 50%; background: var(--color-steel-ink); }
   .wait-dot::after {
     content: "";
     position: absolute;
     inset: -4px;
     border-radius: 50%;
-    border: 1.5px solid var(--color-mint-ink);
+    border: 1.5px solid var(--color-steel-ink);
     opacity: 0;
   }
 
@@ -182,7 +182,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: var(--color-rose);
+    background: var(--color-accent);
     transform-origin: top;
     transform: scaleY(var(--p, 0.1667));
     transition: transform var(--dur-reveal) var(--ease-editorial);
@@ -197,8 +197,8 @@
     box-shadow: 0 0 0 1px var(--color-ink-line);
     transition: background-color var(--dur-ui) var(--ease-out);
   }
-  .rail-dot[data-on] { background: var(--color-rose); }
-  .rail-dot[data-done] { background: var(--color-mint); }
+  .rail-dot[data-on] { background: var(--color-accent); }
+  .rail-dot[data-done] { background: var(--color-steel); }
 
   /* Pinned mode (≥1024, full motion): one viewport, phases stacked in one cell and cross-faded. */
   .proc[data-mode="pin"] {
@@ -262,9 +262,9 @@
   /* ── CTA card ── */
   .cta-field {
     background:
-      radial-gradient(60% 70% at 78% 18%, color-mix(in srgb, var(--color-rose) 48%, transparent), transparent 70%),
-      radial-gradient(50% 60% at 12% 88%, color-mix(in srgb, var(--color-coral) 34%, transparent), transparent 70%),
-      radial-gradient(55% 45% at 50% 105%, color-mix(in srgb, var(--color-mint) 55%, transparent), transparent 70%),
+      radial-gradient(60% 70% at 78% 18%, color-mix(in srgb, var(--color-accent) 48%, transparent), transparent 70%),
+      radial-gradient(50% 60% at 12% 88%, color-mix(in srgb, var(--color-accent-soft) 34%, transparent), transparent 70%),
+      radial-gradient(55% 45% at 50% 105%, color-mix(in srgb, var(--color-steel) 55%, transparent), transparent 70%),
       var(--color-paper-sunk);
   }
 }

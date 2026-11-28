@@ -17,13 +17,13 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
   return (
     <section id="robotics" data-surface="ink" className="slab mt-(--section-y)">
       <span className="notch-tab">
-        <span aria-hidden className="size-1.5 rounded-full bg-rose" />
+        <span aria-hidden className="size-1.5 rounded-full bg-accent" />
         {copy.tag}
       </span>
       {/* Committed rose field, at section scale. */}
       <div
         aria-hidden
-        className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(55%_65%_at_78%_52%,color-mix(in_srgb,var(--color-rose)_38%,transparent),transparent_72%),radial-gradient(40%_40%_at_10%_100%,color-mix(in_srgb,var(--color-coral)_16%,transparent),transparent_70%)]"
+        className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(55%_65%_at_78%_52%,color-mix(in_srgb,var(--color-accent)_38%,transparent),transparent_72%),radial-gradient(40%_40%_at_10%_100%,color-mix(in_srgb,var(--color-accent-soft)_16%,transparent),transparent_70%)]"
       />
 
       <div className="container-site relative grid gap-12 py-(--section-y) lg:grid-cols-12 lg:items-center lg:gap-6">
@@ -33,7 +33,7 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
           <ul className="mt-2 flex w-full flex-col">
             {copy.points.map((p) => (
               <li key={p.title} className="grid grid-cols-[14px_1fr] gap-x-3 border-t border-ink-line py-4 last:border-b">
-                <span aria-hidden className="mt-2 size-1.5 rounded-full bg-rose" />
+                <span aria-hidden className="mt-2 size-1.5 rounded-full bg-accent" />
                 <div>
                   <h3 className="text-small font-[560] text-paper">{p.title}</h3>
                   <p className="mt-1 text-small text-fog">{p.body}</p>
@@ -56,7 +56,7 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
                 ) : (
                   <Img image={images.roboticsBackdrop} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
                 )}
-                <div aria-hidden className="absolute inset-0 bg-linear-to-br from-rose/45 via-ink/30 to-ink/80" />
+                <div aria-hidden className="absolute inset-0 bg-linear-to-br from-accent/45 via-ink/30 to-ink/80" />
               </Parallax>
               {/* Subject: the hardware, edges dissolved into the field, with its detection boxes. */}
               <div className="absolute inset-[6%_4%_10%_14%] [mask-image:radial-gradient(70%_70%_at_55%_50%,black_55%,transparent_100%)]">
@@ -90,8 +90,8 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
                   </div>
                 ))}
               </dl>
-              <span className="inline-flex items-center gap-2 self-start rounded-pill bg-mint px-3 py-1.5 text-caption font-[560] text-ink">
-                <span className="size-1.5 rounded-full bg-mint-ink" />
+              <span className="inline-flex items-center gap-2 self-start rounded-pill bg-steel px-3 py-1.5 text-caption font-[560] text-ink">
+                <span className="size-1.5 rounded-full bg-steel-ink" />
                 {t.override}
               </span>
             </div>

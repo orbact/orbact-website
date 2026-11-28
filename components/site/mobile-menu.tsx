@@ -48,7 +48,7 @@ export function MobileMenu({ links, cta }: { links: NavLink[]; cta: NavLink }) {
                         className="face-h2 flex items-center gap-3 py-1 text-h2 text-ink"
                       >
                         {l.label}
-                        {active && <span aria-hidden className="size-2 rounded-full bg-rose" />}
+                        {active && <span aria-hidden className="size-2 rounded-full bg-accent" />}
                       </Link>
                     </Dialog.Close>
                   </li>
