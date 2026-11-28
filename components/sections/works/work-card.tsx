@@ -31,7 +31,7 @@ export function WorkCard({
   // Wrapper takes the reveal scale; the img inside takes the hover zoom.
   const media = (priority: boolean) => (
     <div className="absolute inset-0">
-      <SmartImage image={work.hero} fill priority={priority} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+      <SmartImage image={work.hero} fill priority={priority} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover grayscale contrast-[1.06]" />
     </div>
   );
   return (

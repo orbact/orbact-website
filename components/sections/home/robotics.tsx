@@ -1,19 +1,18 @@
 import { ClipReveal } from "@/components/motion/reveal";
 import { Parallax } from "@/components/motion/parallax";
 import { Button } from "@/components/ui/button";
-import { VideoLoop } from "@/components/ui/video-loop";
-import { videos } from "@/lib/content/media";
 import type { HomePage } from "@/lib/content/types";
 import { Img } from "./img";
 import { homeUi } from "./strings";
+import { SensorBoxes } from "./synthetic";
 
 /**
- * Robotics: the ink slab with the page's orange field. Two layers: one full-bleed loop (or the CMS photo when no
- * loop exists) at parallax 0.85, graded to monochrome so orange stays the only colour, and the sensor UI card at 1.12.
+ * Robotics: the ink slab with the page's orange field. Two layers: the CMS hardware photo, full bleed at parallax
+ * 0.85 and graded to monochrome, with its detection boxes; and the sensor UI card at 1.12. The section's loop plays
+ * in the media reel instead, so this frame always shows the robot the sensor card reports on.
  */
 export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
   const t = homeUi.sensor;
-  const video = copy.video ?? videos.roboticsLoop;
   return (
     <section id="robotics" data-surface="ink" className="slab mt-(--section-y)">
       {/* The orange field, at section scale. */}
@@ -43,16 +42,19 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
         </div>
 
         <div className="relative lg:col-span-7">
-          <ClipReveal className="relative aspect-[4/5] rounded-card sm:aspect-[5/4]">
+          <ClipReveal className="relative aspect-[4/3] rounded-card sm:aspect-[5/4]">
             <div className="absolute inset-0">
-              {/* One full-bleed layer, oversized so the parallax never shows an edge. */}
-              <Parallax speed={0.85} className="media-mono absolute -inset-y-20 inset-x-0">
-                {video ? (
-                  <VideoLoop video={video} className="size-full" />
-                ) : (
-                  <Img image={copy.image} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
-                )}
-                <div aria-hidden className="absolute inset-0 bg-linear-to-br from-accent/40 via-ink/25 to-ink/80" />
+              {/* One full-bleed layer; oversized only where the parallax runs (Parallax: ≥1024, ±75px), so phones keep the whole arm. */}
+              <Parallax speed={0.85} className="media-mono absolute inset-0 lg:-inset-y-20">
+                <Img image={copy.image} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+                <div aria-hidden className="absolute inset-0 bg-linear-to-br from-accent/20 via-transparent to-ink/70" />
+                <SensorBoxes
+                  label={t.stageLabel}
+                  boxes={[
+                    { x: 1400, y: 880, w: 440, h: 430, label: t.stageBoxes[0] },
+                    { x: 1480, y: 560, w: 220, h: 320, label: t.stageBoxes[1] },
+                  ]}
+                />
               </Parallax>
             </div>
           </ClipReveal>
@@ -60,7 +62,7 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
           {/* Overlay: the sensor UI card, nearest layer. */}
           <Parallax
             speed={1.12}
-            className="relative z-10 mx-4 -mt-24 sm:absolute sm:bottom-6 sm:left-6 sm:mx-0 sm:mt-0 sm:w-[min(320px,60%)]"
+            className="relative z-10 mx-4 -mt-10 sm:absolute sm:bottom-6 sm:left-6 sm:mx-0 sm:mt-0 sm:w-[min(320px,60%)]"
           >
             <div aria-hidden className="flex flex-col gap-3 rounded-card-sm bg-ink-raised bg-(image:--grad-ink-sheen) p-5 shadow-ink-card">
               <div className="flex items-center justify-between">

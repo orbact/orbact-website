@@ -29,6 +29,9 @@ export const homeUi = {
   sensor: {
     label: "Illustrative sensor view: detection boxes around the robot's camera and gripper, with confidence scores.",
     boxes: ["camera 0.94", "gripper 0.97"],
+    stageLabel:
+      "Illustrative sensor overlay on a collaborative robot arm: the gripper and wrist are detected, and the human override is armed.",
+    stageBoxes: ["gripper · open", "wrist joint"],
     title: "Sensor view",
     readout: [
       ["Mode", "Simulation-tested"],
@@ -36,7 +39,20 @@ export const homeUi = {
     ],
     override: "Human override: armed",
   },
-  process: { checkpoint: "Human checkpoint", phaseOf: (i: number, n: number) => `Phase ${i} of ${n}` },
+  process: {
+    checkpoint: "Human checkpoint",
+    phaseOf: (i: number, n: number) => `Phase ${i} of ${n}`,
+    listLabel: "Engineering phases",
+  },
+  // The statement deck's code card (decorative).
+  deckCode: [
+    ["cmd", "plan A-14"],
+    ["out", "✓ 3 steps"],
+    ["cmd", "arm.pick"],
+    ["out", "✓ grip 18 N"],
+    ["cmd", "approve"],
+    ["out", "… a person"],
+  ],
   works: {
     all: "View all work",
     service: "Service",

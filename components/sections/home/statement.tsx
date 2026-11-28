@@ -3,9 +3,10 @@ import { Bot, BrainCircuit } from "lucide-react";
 import { images } from "@/lib/content/media";
 import type { HomePage } from "@/lib/content/types";
 import { Img } from "./img";
+import { homeUi } from "./strings";
 
-// The reference's card deck, with hardware the rest of the page does not show: circuit, bench work, lab.
-const DECK = [images.roboticsBackdrop, images.serviceEngineering, images.aboutLab];
+// The reference's card deck: code, then hardware the rest of the page does not show (bench work, the lab).
+const PHOTOS = [images.serviceEngineering, images.aboutLab];
 
 /**
  * Big statement: centred, words pre-split on the server and scrubbed from half strength to full by a CSS
@@ -21,8 +22,15 @@ export function Statement({ copy, id }: { copy: HomePage["statement"]; id: strin
     <section id={id} tabIndex={-1} className="pt-12 pb-(--section-y) focus:outline-none md:pt-16">
       <div className="container-site flex flex-col items-center gap-10 text-center md:gap-12">
         <div aria-hidden className="statement-deck">
-          {DECK.map((image, k) => (
-            <div key={image.src} className="statement-card media-mono" style={{ "--k": k - 1, "--a": Math.abs(k - 1) } as CSSProperties}>
+          <div className="statement-card statement-code" style={{ "--k": -1, "--a": 1 } as CSSProperties}>
+            {homeUi.deckCode.map(([kind, text]) => (
+              <p key={text} data-kind={kind}>
+                {text}
+              </p>
+            ))}
+          </div>
+          {PHOTOS.map((image, k) => (
+            <div key={image.src} className="statement-card media-mono" style={{ "--k": k, "--a": k } as CSSProperties}>
               <Img image={image} alt="" sizes="184px" className="object-cover" />
             </div>
           ))}

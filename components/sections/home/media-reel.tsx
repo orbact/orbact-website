@@ -5,8 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { VideoLoop } from "@/components/ui/video-loop";
-import { images } from "@/lib/content/media";
-import type { ImageRef, Service, ServiceSlug } from "@/lib/content/types";
+import type { Service, VideoRef } from "@/lib/content/types";
 import { homeUi } from "./strings";
 
 /**
@@ -14,24 +13,23 @@ import { homeUi } from "./strings";
  * enters (CSS view timeline, full motion only), with service tabs, the service's own tagline as the caption, and
  * arrows. Content comes from the CMS; the video keeps its own pause control.
  */
-// Stills for services without a loop whose own photo the bento above already shows.
-const REEL_STILL: Partial<Record<ServiceSlug, ImageRef>> = { robotics: images.roboticsArm };
-
-export function MediaReel({ services }: { services: Service[] }) {
+export function MediaReel({ services, roboticsVideo }: { services: Service[]; roboticsVideo?: VideoRef }) {
   const items = services.filter((s) => s.slug !== "custom-ai-engineering" && (s.video || s.image)).slice(0, 3);
   const [index, setIndex] = useState(0);
   const item = items[index];
   if (!item) return null;
+  // The robotics service has no loop of its own; it plays the home robotics loop, not the bento's photo again.
+  const video = item.video ?? (item.slug === "robotics" ? roboticsVideo : undefined);
   const go = (d: number) => setIndex((i) => (i + d + items.length) % items.length);
 
   return (
     <section aria-label={items.map((s) => s.shortTitle).join(", ")} className="px-3 md:px-4">
       <div className="reel reel-grow mx-auto max-w-[1600px]">
         <div className="media-mono absolute inset-0">
-          {item.video ? (
-            <VideoLoop key={item.slug} video={item.video} control sizes="100vw" className="size-full" />
+          {video ? (
+            <VideoLoop key={item.slug} video={video} control sizes="100vw" className="size-full" />
           ) : item.image ? (
-            <SmartImage key={item.slug} image={REEL_STILL[item.slug] ?? item.image} fill sizes="100vw" className="object-cover" />
+            <SmartImage key={item.slug} image={item.image} fill sizes="100vw" className="object-cover" />
           ) : null}
         </div>
         <div aria-hidden className="reel-shade" />

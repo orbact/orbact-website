@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import type { ProcessPhase } from "@/lib/content/types";
 import {
   useGsapEffect,
@@ -24,8 +24,8 @@ const pt = (deg: number, r = R) => {
 
 /**
  * "How we work" (DESIGN.md §6.4). ≥1024 with heavy motion: GSAP pins the stage for 6 × 70vh; scroll progress
- * drives the arc fills, the active phase cross-fades, and it snaps to phases. Otherwise: stacked cards with a
- * sticky progress rail (mobile) or a sticky ring (desktop), the active phase taken from the viewport centre.
+ * drives the arc fills, the active phase cross-fades, and it snaps to phases. Otherwise all six phases show at
+ * once: a swipeable row on phones and tablets, a 3x2 grid on desktop.
  */
 export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
   const heavy = useHeavyMotion();
@@ -35,30 +35,6 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const fills = useRef<(SVGPathElement | null)[]>([]);
-
-  // Stacked: the phase crossing the middle of the viewport is active; arcs up to it are full.
-  useEffect(() => {
-    if (pin) return;
-    const items = root.current?.querySelectorAll<HTMLElement>("[data-phase]");
-    if (!items?.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries)
-          if (e.isIntersecting)
-            setActive(Number((e.target as HTMLElement).dataset.phase));
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    items.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [pin]);
-
-  useEffect(() => {
-    if (pin) return;
-    fills.current.forEach((p, i) =>
-      p?.style.setProperty("stroke-dashoffset", i <= active ? "0" : "1"),
-    );
-  }, [active, pin]);
 
   useGsapEffect(root, pin, ({ ScrollTrigger }, el) => {
     const steps = n - 1;
@@ -125,28 +101,8 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
   return (
     <div ref={root}>
       <div className="proc" data-mode={pin ? "pin" : "stack"}>
-        <div
-          aria-hidden
-          className="proc-rail"
-          style={{ "--p": (active + 1) / n } as CSSProperties}
-        >
-          <span className="rail-track">
-            <span className="rail-fill" />
-          </span>
-          {phases.map((p, i) => (
-            <span
-              key={p.title}
-              className="rail-dot"
-              style={{
-                top: `calc(${(i / (n - 1)) * 100}% - ${(i / (n - 1)) * 8}px)`,
-              }}
-              data-on={i === active || undefined}
-              data-done={i < active || undefined}
-            />
-          ))}
-        </div>
-
-        <ol className="proc-list">
+        {/* Focusable: on phones the list scrolls sideways and holds no controls. */}
+        <ol tabIndex={0} aria-label={homeUi.process.listLabel} className="proc-list">
           {phases.map((p, i) => (
             <li
               key={p.title}

@@ -31,7 +31,7 @@ export default async function Home() {
       <Hero hero={home.hero} />
       <Statement copy={home.statement} id="intro" />
       <ServicesBento copy={home.services} services={services} />
-      <MediaReel services={services} />
+      <MediaReel services={services} roboticsVideo={home.robotics.video} />
       <Process copy={home.process} phases={phases} />
       <Robotics copy={home.robotics} />
       <Works copy={home.works} works={works.slice(0, 3)} services={services} />
