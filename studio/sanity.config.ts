@@ -20,7 +20,8 @@ export default defineConfig({
     structureTool({ structure }),
     presentationTool({
       previewUrl: {
-        origin: process.env.SANITY_STUDIO_PREVIEW_URL || "http://localhost:3000",
+        // The live site; set SANITY_STUDIO_PREVIEW_URL=http://localhost:3000 to preview a local dev server instead.
+        origin: process.env.SANITY_STUDIO_PREVIEW_URL || "https://orbact.vercel.app",
         previewMode: { enable: "/api/draft-mode/enable", disable: "/api/draft-mode/disable" },
       },
     }),
