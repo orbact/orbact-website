@@ -47,6 +47,9 @@ export const en = {
     retention: "Chats are kept for 90 days, then deleted.",
     privacy: "Privacy",
     contact: "Use the contact form instead",
+    // Sent by the server when a turn produced no text (e.g. only a tool call, or a filtered answer).
+    replyPassedOn: "I've passed this on. A person will follow up by email, usually within two business days.",
+    replyEmpty: "Sorry, I couldn't answer that one. You can reach a person through the contact form at /contact.",
     errors: {
       offline: "The assistant is offline right now.",
       region: "The assistant isn't available in your region yet.",

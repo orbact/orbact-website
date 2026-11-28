@@ -5,6 +5,7 @@ import { chatModel, embeddingModel, embeddingOptions } from "@/lib/ai/model";
 import { referenceBlock, systemPrompt } from "@/lib/ai/prompt";
 import { getSiteSettings } from "@/lib/content";
 import { serverEnv } from "@/lib/env";
+import { ui } from "@/lib/i18n";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { errorCode, guardMutation, json, logError } from "@/lib/security/request";
 import { getDb } from "@/lib/supabase/server";
@@ -151,9 +152,11 @@ export async function POST(request: NextRequest) {
         },
       }),
     },
-    onFinish: async ({ text, totalUsage }) => {
+    onFinish: async ({ steps, totalUsage }) => {
       const input = totalUsage.inputTokens ?? 0;
       const output = totalUsage.outputTokens ?? 0;
+      // Every step's text, not only the last: a reply can be text → tool call → text, and it becomes history.
+      const text = steps.map((s) => s.text).filter(Boolean).join("\n\n");
       const { error } = await db.from("chat_messages").insert({
         session_id: sessionId,
         role: "assistant",
@@ -166,5 +169,33 @@ export async function POST(request: NextRequest) {
     },
     onError: ({ error }) => logError("chat", `model_${errorCode(error)}`),
   });
-  return result.toTextStreamResponse({ headers: { "Cache-Control": "no-store" } });
+  // Plain text stream, but never empty: a turn with no text (only a tool call, or a filtered answer) gets a fallback.
+  const encoder = new TextEncoder();
+  let open = true;
+  const body = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (s: string) => open && controller.enqueue(encoder.encode(s));
+      let wrote = false;
+      try {
+        for await (const delta of result.textStream) {
+          if (!delta) continue;
+          wrote = true;
+          send(delta);
+        }
+        if (!wrote) {
+          const steps = await result.steps;
+          const passedOn = steps.some((s) => s.toolResults.some((r) => (r.output as { ok?: boolean } | undefined)?.ok));
+          send(passedOn ? ui.chat.replyPassedOn : ui.chat.replyEmpty);
+        }
+      } catch (e) {
+        if ((e as Error)?.name !== "AbortError") logError("chat", `stream_${errorCode(e)}`);
+        if (!wrote) send(ui.chat.replyEmpty);
+      }
+      if (open) controller.close();
+    },
+    cancel() {
+      open = false;
+    },
+  });
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
 }
