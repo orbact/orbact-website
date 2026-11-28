@@ -290,6 +290,10 @@
   .console-approve:not(:disabled) { background: var(--color-accent); color: var(--color-ink); }
   .console-approve:not(:disabled):active { scale: 0.97; }
   .console-approve:disabled { background: var(--color-line); color: var(--color-graphite); cursor: not-allowed; }
+  .console-approve[data-done] { background: var(--color-ink); color: var(--color-surface); cursor: default; }
+  /* Step notes: one line in the phone scroller, two in the desktop column. */
+  .console-note { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+  @media (min-width: 1024px) { .console-note { -webkit-line-clamp: 2; } }
 
   /* Robotics stage */
   .arm-joint { transition: transform 900ms var(--io); }

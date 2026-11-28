@@ -11,18 +11,20 @@ import { cn } from "@/lib/utils";
 import { AskAssistant } from "./ask-assistant";
 import { homeUi } from "./strings";
 
-// Decorative icons drifting around the orange band (position in %, drift period).
+// Decorative icons drifting in the band's empty right-hand corners (centre in %, drift period).
 const BAND_ICONS = [
-  { Icon: Bot, x: 66, y: 10, d: "6.5s" },
-  { Icon: Cpu, x: 82, y: 22, d: "7.5s" },
-  { Icon: Radar, x: 95, y: 8, d: "7s" },
-  { Icon: Workflow, x: 94, y: 74, d: "6s" },
-  { Icon: BrainCircuit, x: 78, y: 88, d: "8s" },
-  { Icon: CircuitBoard, x: 58, y: 92, d: "6.8s" },
+  { Icon: Bot, x: 66, y: 18, d: "6.5s" },
+  { Icon: Cpu, x: 80, y: 26, d: "7.5s" },
+  { Icon: Radar, x: 93, y: 16, d: "7s" },
+  { Icon: Workflow, x: 93, y: 76, d: "6s" },
+  { Icon: BrainCircuit, x: 79, y: 84, d: "8s" },
+  { Icon: CircuitBoard, x: 64, y: 80, d: "6.8s" },
 ];
 
 /** Tools we work with, on the one drenched orange band: text names only, two rows in opposite directions. */
 export function Ecosystem({ copy }: { copy: HomePage["ecosystem"] }) {
+  // The CMS caption opens with the heading again; show only what it adds.
+  const caption = copy.caption.startsWith(copy.title) ? copy.caption.slice(copy.title.length).trim() : copy.caption;
   return (
     <section id="ecosystem" className="section-y px-3 md:px-4">
       <div className="relative isolate overflow-hidden rounded-panel bg-accent text-ink">
@@ -38,7 +40,7 @@ export function Ecosystem({ copy }: { copy: HomePage["ecosystem"] }) {
               <Marquee key={row.join()} items={row} reverse={i % 2 === 1} duration={i % 2 ? 52 : 44} itemClassName="text-ink! xl:text-ink! hover:text-surface!" />
             ))}
           </div>
-          <p className="text-small text-ink">{copy.caption}</p>
+          <p className="text-small text-ink">{caption}</p>
         </div>
       </div>
     </section>

@@ -123,6 +123,7 @@ export function OrbactConsole() {
   const status = current ? (awaiting ? "Waiting for a person to approve" : current.note) : scenario.idle;
   const groups = [...new Set(scenario.steps.map((s) => s.group))] as StepGroup[];
   const groupDone = (g: StepGroup) => scenario.steps.every((s, i) => s.group !== g || i < step || (s.approval && i === step && approved));
+  const humanDone = !awaiting && groupDone("Human");
 
   return (
     <div ref={root} className="console" role="region" aria-label="Orbact Console: an illustrative run of a robotics cell, an AI agent and an automation workflow">
@@ -170,7 +171,7 @@ export function OrbactConsole() {
                   <span className="console-group">{s.group}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-small font-[560]">{s.title}</span>
-                    <span className="block truncate text-caption text-fog">{s.note}</span>
+                    <span className="console-note text-caption text-fog">{s.note}</span>
                   </span>
                   {done ? (
                     <Check aria-label="Done" className="size-4 shrink-0 text-fog" />
@@ -268,8 +269,8 @@ export function OrbactConsole() {
               </li>
             ))}
           </ul>
-          <button type="button" disabled={!awaiting} onClick={() => setApproved(true)} className="console-approve">
-            {awaiting ? "Approve" : "Approval step not reached"}
+          <button type="button" disabled={!awaiting} data-done={humanDone || undefined} onClick={() => setApproved(true)} className="console-approve">
+            {awaiting ? "Approve" : humanDone ? "Approved by a person" : "Approval step not reached"}
           </button>
           <p className="text-caption text-graphite">A person stays in charge of the step that matters.</p>
         </div>

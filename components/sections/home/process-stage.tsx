@@ -152,20 +152,17 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
               key={p.title}
               data-phase={i}
               data-active={i === active || undefined}
-              className="proc-item rounded-card bg-ink-raised bg-(image:--grad-ink-sheen) p-6 shadow-ink-card md:p-8"
+              className="proc-item rounded-card bg-ink-raised bg-(image:--grad-ink-sheen) p-5 shadow-ink-card md:p-6"
             >
               <p className="font-mono text-mono-num leading-none tracking-[-0.02em] tabular">
-                <span aria-hidden>
-                  {pad(p.index)}
-                  <span className="text-mute">/{pad(n)}</span>
-                </span>
+                <span aria-hidden>{pad(p.index)}</span>
                 <span className="sr-only">
                   {homeUi.process.phaseOf(p.index, n)}
                 </span>
               </p>
-              <h3 className="face-h3 mt-6 text-h3 md:mt-8">{p.title}</h3>
+              <h3 className="face-h3 mt-4 text-h3 md:mt-5">{p.title}</h3>
               <p className="mt-3 max-w-[52ch] text-small text-fog">{p.body}</p>
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-4 flex flex-wrap gap-2">
                 {p.deliverables.map((d) => (
                   <li
                     key={d}

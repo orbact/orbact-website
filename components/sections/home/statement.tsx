@@ -1,18 +1,32 @@
 import { Fragment, type CSSProperties } from "react";
 import { Bot, BrainCircuit } from "lucide-react";
+import { images } from "@/lib/content/media";
 import type { HomePage } from "@/lib/content/types";
+import { Img } from "./img";
+
+// The reference's card deck, with hardware the rest of the page does not show: circuit, bench work, lab.
+const DECK = [images.roboticsBackdrop, images.serviceEngineering, images.aboutLab];
 
 /**
  * Big statement: centred, words pre-split on the server and scrubbed from half strength to full by a CSS
  * scroll-driven view timeline (home.css), so it ships no JS. Two decorative icon chips sit inline in the sentence
- * (after the first word, before the last), like the reference's inline glyphs. Reduced motion shows full strength.
+ * (after the first word, before the last), like the reference's inline glyphs. Above it, a fanned deck of three photo
+ * cards opens as it scrolls in (CSS view timeline). Reduced motion shows the final state.
  */
 export function Statement({ copy, id }: { copy: HomePage["statement"]; id: string }) {
   const words = copy.quote.trim().split(/\s+/);
   const last = words.length - 1;
+  // Shorter top padding: the deck itself separates this from the console above.
   return (
-    <section id={id} tabIndex={-1} className="section-y focus:outline-none">
+    <section id={id} tabIndex={-1} className="pt-12 pb-(--section-y) focus:outline-none md:pt-16">
       <div className="container-site flex flex-col items-center gap-10 text-center md:gap-12">
+        <div aria-hidden className="statement-deck">
+          {DECK.map((image, k) => (
+            <div key={image.src} className="statement-card media-mono" style={{ "--k": k - 1, "--a": Math.abs(k - 1) } as CSSProperties}>
+              <Img image={image} alt="" sizes="184px" className="object-cover" />
+            </div>
+          ))}
+        </div>
         <h2 className="scroll-words display-face text-display max-w-[20ch]" style={{ "--n": words.length } as CSSProperties}>
           {words.map((w, i) => (
             <Fragment key={i}>

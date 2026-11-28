@@ -109,7 +109,7 @@
   .bento { display: grid; gap: 16px; }
   @media (min-width: 768px) { .bento { gap: 20px; } }
   @media (min-width: 1024px) {
-    .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(352px, auto); gap: 24px; }
+    .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(352px, auto)); gap: 24px; }
     .tile-agents { grid-column: 8 / span 5; grid-row: 1; }
     .tile-automation { grid-column: 8 / span 5; grid-row: 2; }
     .tile-robotics { grid-column: 1 / span 7; grid-row: 1 / span 2; }
@@ -126,7 +126,8 @@
   [data-surface="ink"] .illus { color: var(--color-fog); }
 
   /* Agent run log: rows tick in, ending on the approval row. */
-  .log-row, .log-wait { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
+  .log-row { display: grid; grid-template-columns: 16px auto minmax(0, 1fr); align-items: center; gap: 10px; }
+  .log-wait { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 10px; }
   .log-wait { grid-template-columns: 16px minmax(0, 1fr) auto; }
   .wait-dot { position: relative; width: 8px; height: 8px; margin-inline: 4px; border-radius: 50%; background: var(--color-steel-ink); }
   .wait-dot::after {
@@ -144,6 +145,7 @@
 
   /* Detection boxes: drawn with stroke-dashoffset (listed exception), labels fade after. */
   .det-box { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  @media (max-width: 639px) { .det-label { scale: 1.8; } }
 
   /* ── Process (§6.4) ── */
   .proc { display: grid; gap: 24px; }
@@ -203,6 +205,10 @@
   }
   .proc[data-mode="pin"] .proc-item[data-active] { opacity: 1; transform: none; }
   .proc[data-mode="pin"] .proc-ring-col { position: static; grid-column: 7 / span 6; }
+  @media (min-width: 1024px) {
+    .proc[data-mode="stack"] .proc-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .proc[data-mode="stack"] .proc-ring-col { display: none; }
+  }
 
   .arc-fill { stroke-dasharray: 1 1; }
   .arc-done { opacity: 0; transition: opacity 320ms var(--ease-out); }
@@ -380,6 +386,10 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
     transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
   }
   .reel-tab[aria-pressed="true"] { background: var(--color-surface); color: var(--color-ink); }
+  /* Position in the reel: one segment per service, filled up to the current one. */
+  .reel-seg { position: relative; height: 3px; flex: 1; overflow: hidden; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.28); }
+  .reel-seg::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); transform-origin: left; transform: scaleX(0); transition: transform 600ms var(--ease-out); }
+  .reel-seg[data-on]::after { transform: scaleX(1); }
 
   .fact-card {
     display: flex;
@@ -393,7 +403,6 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
     transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
   }
   .fact-card[data-lead] { background: var(--color-accent); color: var(--color-ink); }
-  .fact-card[data-lead] .fact-body { color: var(--color-ink); }
   @media (min-width: 1024px) {
     .facts-fan { display: flex; justify-content: center; padding-block: 24px; }
     .fact-card { width: 18rem; margin-inline: -8px; rotate: var(--rot); translate: 0 var(--lift); }
@@ -410,6 +419,7 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
     background: var(--color-surface);
     color: var(--color-ink);
     box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.35);
+    margin: -32px 0 0 -32px; /* left/top place the centre */
   }
   @media (max-width: 767px) { .band-icon { display: none; } }
 }
@@ -423,3 +433,26 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
 @keyframes reel-grow { from { scale: 0.86; border-radius: 56px; } }
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
 @keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }
+
+/* Statement deck: three photo cards fanned above the sentence; under full motion they burst open as it scrolls in. */
+.statement-deck { position: relative; width: 100%; height: clamp(170px, 19vw, 260px); }
+.statement-card {
+  --w: clamp(116px, 13vw, 184px);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: calc(2 - var(--a));
+  width: var(--w);
+  aspect-ratio: 4 / 5;
+  margin-left: calc(var(--w) / -2);
+  overflow: hidden;
+  border-radius: var(--radius-card-sm);
+  background: var(--color-ink);
+  box-shadow: var(--shadow-3);
+  rotate: calc(var(--k) * 10deg);
+  translate: calc(var(--k) * 96%) calc(var(--a) * 18px);
+}
+@supports (animation-timeline: view()) {
+  html[data-motion="full"] .statement-card { animation: deck-burst linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+}
+@keyframes deck-burst { from { rotate: 0deg; translate: 0 32px; scale: 0.92; } }

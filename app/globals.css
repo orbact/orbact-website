@@ -35,9 +35,9 @@
   --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-martian), ui-monospace, monospace;
 
-  --text-display-xl: clamp(3rem, 7.4vw, 7.5rem);
+  --text-display-xl: clamp(3rem, 7.4vw, 6rem);
   --text-display-xl--line-height: 0.94;
-  --text-display-xl--letter-spacing: -0.045em;
+  --text-display-xl--letter-spacing: -0.04em;
   --text-display: clamp(2.5rem, 5.4vw, 5.25rem);
   --text-display--line-height: 0.98;
   --text-display--letter-spacing: -0.04em;

@@ -30,7 +30,8 @@ export function SensorBoxes({ boxes, label, className }: { boxes: Box[]; label: 
               vectorEffect="non-scaling-stroke"
               style={{ strokeWidth: 2 }}
             />
-            <g className="det-label">
+            {/* Scaled up on phones (CSS) from its own corner so it stays legible when the photo shrinks. */}
+            <g className="det-label" style={{ transformOrigin: `${b.x}px ${b.y}px` }}>
               <rect x={b.x} y={b.y - 80} width={b.label.length * 26 + 52} height={64} rx={32} className="fill-ink" />
               <text x={b.x + 26} y={b.y - 37} className="fill-paper font-mono" fontSize={34}>
                 {b.label}
@@ -51,7 +52,7 @@ export function AgentLog() {
       restartOnHover
       role="img"
       aria-label={t.label}
-      className="agent-log flex flex-col gap-2.5 rounded-card-sm bg-paper-sunk p-4 font-mono text-[0.75rem] leading-tight md:p-5"
+      className="agent-log flex flex-col gap-2.5 border-t border-line pt-4 font-mono text-[0.75rem] leading-tight"
     >
       <div aria-hidden className="mb-1 flex items-center justify-between text-graphite">
         <span>{t.title}</span>
@@ -60,13 +61,13 @@ export function AgentLog() {
       {t.rows.map((row, n) => (
         <div key={row.tool} aria-hidden className="log-row" style={i(n)}>
           <Check className="size-4 text-steel-ink" strokeWidth={2} />
-          <span className="truncate text-graphite">{row.tool}</span>
-          <span className="truncate text-ink">{row.result}</span>
+          <span className="text-graphite">{row.tool}</span>
+          <span className="truncate text-right text-ink">{row.result}</span>
         </div>
       ))}
-      <div aria-hidden className="log-wait mt-1 rounded-pill bg-surface py-2 pr-2 pl-1 shadow-1" style={i(t.rows.length)}>
+      <div aria-hidden className="log-wait mt-1 rounded-pill bg-paper py-2 pr-2 pl-1" style={i(t.rows.length)}>
         <span className="wait-dot" />
-        <span className="truncate font-sans text-[0.8125rem] font-[560] text-ink">{t.awaiting}</span>
+        <span className="font-sans text-[0.8125rem] font-[560] text-ink">{t.awaiting}</span>
         <span className="rounded-pill bg-steel px-2.5 py-1 font-sans text-[0.75rem] font-[560] text-ink">{t.chip}</span>
       </div>
     </Play>
@@ -84,7 +85,9 @@ const NODES = [
 export function FlowGraph() {
   const t = homeUi.flow;
   return (
-    <Play className="flow rounded-card-sm bg-paper-sunk p-4 md:p-5">
+    <Play className="flow border-t border-line pt-4">
+      {/* Labels are HTML over the scaled SVG so they keep their size on phones. */}
+      <div className="relative">
       <svg viewBox="0 0 400 150" role="img" aria-label={t.label} className="w-full">
         <g className="stroke-line" strokeWidth={1.5} fill="none">
           <path d="M136 34H264" />
@@ -113,13 +116,21 @@ export function FlowGraph() {
                 strokeWidth={1}
                 className={review ? "fill-steel stroke-steel" : "fill-surface stroke-line"}
               />
-              <text x={n.x + 60} y={n.y + 23} textAnchor="middle" className="fill-ink text-[13px] font-[560]">
-                {t.nodes[k]}
-              </text>
             </g>
           );
         })}
       </svg>
+      {NODES.map((n, k) => (
+        <span
+          key={t.nodes[k]}
+          aria-hidden
+          className="absolute -translate-x-1/2 -translate-y-1/2 text-[0.8125rem] leading-none font-[560] whitespace-nowrap text-ink"
+          style={{ left: `${(n.x + 60) / 4}%`, top: `${(n.y + 18) / 1.5}%` }}
+        >
+          {t.nodes[k]}
+        </span>
+      ))}
+      </div>
       <p aria-hidden className="illus mt-2 text-right">
         {homeUi.illustrative}
       </p>

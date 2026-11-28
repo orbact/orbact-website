@@ -29,9 +29,6 @@ export const homeUi = {
   sensor: {
     label: "Illustrative sensor view: detection boxes around the robot's camera and gripper, with confidence scores.",
     boxes: ["camera 0.94", "gripper 0.97"],
-    stageLabel:
-      "Illustrative sensor overlay on a collaborative robot arm: the gripper and wrist are detected, and the human override is armed.",
-    stageBoxes: ["gripper · open", "wrist joint"],
     title: "Sensor view",
     readout: [
       ["Mode", "Simulation-tested"],

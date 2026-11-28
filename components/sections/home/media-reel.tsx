@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
 import { VideoLoop } from "@/components/ui/video-loop";
-import type { Service } from "@/lib/content/types";
+import { images } from "@/lib/content/media";
+import type { ImageRef, Service, ServiceSlug } from "@/lib/content/types";
 import { homeUi } from "./strings";
 
 /**
@@ -13,6 +14,9 @@ import { homeUi } from "./strings";
  * enters (CSS view timeline, full motion only), with service tabs, the service's own tagline as the caption, and
  * arrows. Content comes from the CMS; the video keeps its own pause control.
  */
+// Stills for services without a loop whose own photo the bento above already shows.
+const REEL_STILL: Partial<Record<ServiceSlug, ImageRef>> = { robotics: images.roboticsArm };
+
 export function MediaReel({ services }: { services: Service[] }) {
   const items = services.filter((s) => s.slug !== "custom-ai-engineering" && (s.video || s.image)).slice(0, 3);
   const [index, setIndex] = useState(0);
@@ -23,11 +27,11 @@ export function MediaReel({ services }: { services: Service[] }) {
   return (
     <section aria-label={items.map((s) => s.shortTitle).join(", ")} className="px-3 md:px-4">
       <div className="reel reel-grow mx-auto max-w-[1600px]">
-        <div className="absolute inset-0">
+        <div className="media-mono absolute inset-0">
           {item.video ? (
             <VideoLoop key={item.slug} video={item.video} control sizes="100vw" className="size-full" />
           ) : item.image ? (
-            <SmartImage key={item.slug} image={item.image} fill sizes="100vw" className="object-cover" />
+            <SmartImage key={item.slug} image={REEL_STILL[item.slug] ?? item.image} fill sizes="100vw" className="object-cover" />
           ) : null}
         </div>
         <div aria-hidden className="reel-shade" />
@@ -55,6 +59,11 @@ export function MediaReel({ services }: { services: Service[] }) {
               {homeUi.explore(item.shortTitle)}
               <ArrowUpRight aria-hidden className="size-4" />
             </Link>
+          </div>
+          <div aria-hidden className="flex w-full max-w-[34rem] gap-1.5">
+            {items.map((s, i) => (
+              <span key={s.slug} className="reel-seg" data-on={i <= index || undefined} />
+            ))}
           </div>
         </div>
       </div>

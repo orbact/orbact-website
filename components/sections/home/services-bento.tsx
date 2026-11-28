@@ -32,7 +32,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
   const foundation = by("custom-ai-engineering");
 
   return (
-    <section id="services" className="section-y mx-3 rounded-panel bg-paper-sunk md:mx-4">
+    <section id="services" className="section-y">
       <div className="container-site flex flex-col gap-12 md:gap-16">
         <SectionHeader tag={copy.tag} title={copy.title} intro={copy.intro} />
 
@@ -78,7 +78,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
               <div className="flex flex-col items-start gap-4 lg:items-end">
                 <ul className="flex flex-wrap gap-2 lg:justify-end">
                   {foundation.technologies.slice(0, 6).map((t) => (
-                    <li key={t} className="rounded-pill bg-paper-sunk px-3 py-1.5 font-mono text-[0.75rem] text-graphite">
+                    <li key={t} className="rounded-pill bg-paper px-3 py-1.5 text-caption font-[560] text-graphite">
                       {t}
                     </li>
                   ))}
