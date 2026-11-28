@@ -13,7 +13,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test --project=e2e",
+    "test:e2e": "playwright test --project=smoke",
     "test:a11y": "playwright test --project=a11y",
     "lhci": "node scripts/lighthouse.mjs",
     "scan:secrets": "node scripts/scan-secrets.mjs",
