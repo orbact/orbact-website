@@ -53,13 +53,19 @@
             {
               "id": "node-5",
               "name": "FROM",
-              "value": "Orbact <onboarding@resend.dev>",
+              "value": "Orbact <orbactco@gmail.com>",
               "type": "string"
             },
             {
               "id": "node-6",
               "name": "FOUNDER",
               "value": "orbactco@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "node-7",
+              "name": "CONTACT",
+              "value": "contact.orbact@gmail.com",
               "type": "string"
             }
           ]
@@ -68,7 +74,7 @@
       }
     },
     {
-      "id": "node-7",
+      "id": "node-8",
       "name": "Render error",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -81,7 +87,7 @@
       }
     },
     {
-      "id": "node-8",
+      "id": "node-9",
       "name": "Queue health",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
@@ -96,7 +102,7 @@
       }
     },
     {
-      "id": "node-9",
+      "id": "node-10",
       "name": "Render health",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -109,7 +115,7 @@
       }
     },
     {
-      "id": "node-10",
+      "id": "node-11",
       "name": "Alert founder",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,

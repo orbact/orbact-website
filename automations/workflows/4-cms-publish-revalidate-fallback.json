@@ -42,7 +42,7 @@
             {
               "id": "node-4",
               "name": "FROM",
-              "value": "Orbact <onboarding@resend.dev>",
+              "value": "Orbact <orbactco@gmail.com>",
               "type": "string"
             },
             {
@@ -53,12 +53,18 @@
             },
             {
               "id": "node-6",
-              "name": "SANITY_PROJECT",
-              "value": "z6h6pzdq",
+              "name": "CONTACT",
+              "value": "contact.orbact@gmail.com",
               "type": "string"
             },
             {
               "id": "node-7",
+              "name": "SANITY_PROJECT",
+              "value": "dfuo0zr3",
+              "type": "string"
+            },
+            {
+              "id": "node-8",
               "name": "HMAC_SECRET",
               "value": "REPLACE_WITH_N8N_HMAC_SECRET",
               "type": "string"
@@ -69,7 +75,7 @@
       }
     },
     {
-      "id": "node-8",
+      "id": "node-9",
       "name": "Since",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -82,7 +88,7 @@
       }
     },
     {
-      "id": "node-9",
+      "id": "node-10",
       "name": "Changed docs",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -109,7 +115,7 @@
       }
     },
     {
-      "id": "node-10",
+      "id": "node-11",
       "name": "Sign",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -122,7 +128,7 @@
       }
     },
     {
-      "id": "node-11",
+      "id": "node-12",
       "name": "HMAC",
       "type": "n8n-nodes-base.crypto",
       "typeVersion": 1,
@@ -140,7 +146,7 @@
       }
     },
     {
-      "id": "node-12",
+      "id": "node-13",
       "name": "Revalidate site",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,

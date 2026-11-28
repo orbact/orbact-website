@@ -42,13 +42,19 @@
             {
               "id": "node-4",
               "name": "FROM",
-              "value": "Orbact <onboarding@resend.dev>",
+              "value": "Orbact <orbactco@gmail.com>",
               "type": "string"
             },
             {
               "id": "node-5",
               "name": "FOUNDER",
               "value": "orbactco@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "node-6",
+              "name": "CONTACT",
+              "value": "contact.orbact@gmail.com",
               "type": "string"
             }
           ]
@@ -57,7 +63,7 @@
       }
     },
     {
-      "id": "node-6",
+      "id": "node-7",
       "name": "Claim jobs",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
@@ -72,7 +78,7 @@
       }
     },
     {
-      "id": "node-7",
+      "id": "node-8",
       "name": "Render",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -85,7 +91,7 @@
       }
     },
     {
-      "id": "node-8",
+      "id": "node-9",
       "name": "Has data",
       "type": "n8n-nodes-base.if",
       "typeVersion": 1,
@@ -105,7 +111,7 @@
       }
     },
     {
-      "id": "node-9",
+      "id": "node-10",
       "name": "Notify founder",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
@@ -128,7 +134,7 @@
       }
     },
     {
-      "id": "node-10",
+      "id": "node-11",
       "name": "Auto-reply",
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
@@ -145,12 +151,13 @@
         "html": "={{ $('Render').item.json.reply }}",
         "text": "={{ $('Render').item.json.replyText }}",
         "options": {
-          "appendAttribution": false
+          "appendAttribution": false,
+          "replyTo": "={{ $('Config').first().json.CONTACT }}"
         }
       }
     },
     {
-      "id": "node-11",
+      "id": "node-12",
       "name": "Complete: ok",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
@@ -167,7 +174,7 @@
       }
     },
     {
-      "id": "node-12",
+      "id": "node-13",
       "name": "Complete: failed",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
@@ -184,7 +191,7 @@
       }
     },
     {
-      "id": "node-13",
+      "id": "node-14",
       "name": "Complete: skipped",
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.5,
