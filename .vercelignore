@@ -1,0 +1,15 @@
+# The Vercel CLI uploads the working tree, not git: keep secrets, third-party inputs and local artefacts out.
+# Vercel builds use the project's environment variables, never these files.
+.env*
+!.env.example
+Resources/
+.gstack/
+.lighthouseci/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+node_modules/
+.next/
+studio/node_modules/
+studio/dist/
