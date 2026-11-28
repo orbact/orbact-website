@@ -34,7 +34,13 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    ".next/global/types/**/*.ts",
+    ".next/global/dev/types/**/*.ts",
+    ".next/pages/types/**/*.ts",
+    ".next/pages/dev/types/**/*.ts",
+    ".next/home/types/**/*.ts",
+    ".next/home/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

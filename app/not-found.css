@@ -1,0 +1,22 @@
+/* 404 broken ring: a slow drift, transform only. The global reduced-motion rules leave it still. */
+.broken-ring-arc {
+  fill: none;
+  stroke: var(--color-rose);
+  stroke-width: 41.2;
+}
+.broken-ring { animation: broken-ring-drift 14s var(--ease-in-out) infinite alternate; }
+.broken-ring-node {
+  fill: var(--color-mint);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: broken-ring-node 7s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes broken-ring-drift {
+  from { transform: rotate(-5deg) translateY(4px); }
+  to { transform: rotate(5deg) translateY(-4px); }
+}
+@keyframes broken-ring-node {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-7px, -9px); }
+}

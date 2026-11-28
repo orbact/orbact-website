@@ -1,0 +1,210 @@
+{
+  "name": "Orbact · 6 Error alerting",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "On workflow error",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "node-2",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-3",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "node-4",
+              "name": "SITE_URL",
+              "value": "https://orbact.vercel.app",
+              "type": "string"
+            },
+            {
+              "id": "node-5",
+              "name": "FROM",
+              "value": "Orbact <onboarding@resend.dev>",
+              "type": "string"
+            },
+            {
+              "id": "node-6",
+              "name": "FOUNDER",
+              "value": "orbactco@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-7",
+      "name": "Render error",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        200
+      ],
+      "parameters": {
+        "jsCode": "const esc = (s) => String(s ?? \"\").replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\nconst wrap = (title, body) => `<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111\"><p style=\"font-size:20px;font-weight:700;margin:0 0 16px\">${title}</p>${body}<p style=\"color:#6b6a66;font-size:12px;margin-top:32px\">Orbact · Intelligence. Engineered.</p></div>`;\nconst row = (k, v) => v ? `<tr><td style=\"padding:4px 12px 4px 0;color:#6b6a66;vertical-align:top\">${esc(k)}</td><td style=\"padding:4px 0\">${esc(v).replace(/\\n/g, \"<br>\")}</td></tr>` : \"\";\nconst e = $('On workflow error').first().json;\nreturn [{ json: { subject: \"n8n error: \" + (e.workflow?.name || \"workflow\"), html: wrap(\"Automation error\", \"<table>\" + row(\"Workflow\", e.workflow?.name) + row(\"Node\", e.execution?.lastNodeExecuted) + row(\"Error\", String(e.execution?.error?.message || \"\").slice(0, 500)) + row(\"Execution\", e.execution?.url) + \"</table>\") } }];"
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "Queue health",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        420
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from public.queue_health(now() - interval '1 hour')",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Render health",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        420
+      ],
+      "parameters": {
+        "jsCode": "const esc = (s) => String(s ?? \"\").replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\nconst wrap = (title, body) => `<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111\"><p style=\"font-size:20px;font-weight:700;margin:0 0 16px\">${title}</p>${body}<p style=\"color:#6b6a66;font-size:12px;margin-top:32px\">Orbact · Intelligence. Engineered.</p></div>`;\nconst row = (k, v) => v ? `<tr><td style=\"padding:4px 12px 4px 0;color:#6b6a66;vertical-align:top\">${esc(k)}</td><td style=\"padding:4px 0\">${esc(v).replace(/\\n/g, \"<br>\")}</td></tr>` : \"\";\nconst rows = $input.all().map((i) => i.json).filter((r) => r.job_id);\nif (!rows.length) return [];\nreturn [{ json: { subject: \"Orbact queue: \" + rows.length + \" job(s) need attention\", html: wrap(\"Queue needs attention\", \"<table>\" + rows.map((r) => row(r.kind + \" · \" + r.status, \"attempts \" + r.attempts + (r.last_error ? \" · \" + r.last_error : \"\"))).join(\"\") + \"</table>\") } }];"
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Alert founder",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        880,
+        300
+      ],
+      "onError": "stopWorkflow",
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.FROM }}",
+        "toEmail": "={{ $('Config').first().json.FOUNDER }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "both",
+        "html": "={{ $json.html }}",
+        "text": "={{ $json.subject }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "On workflow error": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Render error",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Queue health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render error": {
+      "main": [
+        [
+          {
+            "node": "Alert founder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue health": {
+      "main": [
+        [
+          {
+            "node": "Render health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render health": {
+      "main": [
+        [
+          {
+            "node": "Alert founder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

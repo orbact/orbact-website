@@ -1,0 +1,43 @@
+/* First-visit loader (DESIGN.md §5.16). Shown only when the pre-paint script sets html[data-loader]. */
+.site-loader { display: none; }
+
+html[data-loader] .site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  background: var(--color-paper);
+  pointer-events: none;
+  animation: site-loader-out 300ms var(--ease-out) 700ms forwards;
+}
+
+.site-loader-ring {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 41.2;
+  /* One dash the length of the path: offset 100 hides it, 0 closes the ring, -14 opens the gap at its start. */
+  stroke-dasharray: 100 100;
+  stroke-dashoffset: 100;
+  animation: site-loader-ring 700ms forwards;
+}
+
+.site-loader-node {
+  fill: var(--color-mint);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.4);
+  animation: site-loader-node 220ms var(--ease-out) 520ms forwards;
+}
+
+@keyframes site-loader-ring {
+  0% { stroke-dashoffset: 100; animation-timing-function: var(--ease-in-out); }
+  66% { stroke-dashoffset: 0; animation-timing-function: var(--ease-out); }
+  100% { stroke-dashoffset: -14; }
+}
+@keyframes site-loader-node { to { opacity: 1; transform: none; } }
+@keyframes site-loader-out { to { opacity: 0; visibility: hidden; } }
+
+/* If motion is reduced mid-run, the global pause would freeze the overlay on screen: drop it instead. */
+html[data-motion="reduced"] .site-loader { display: none !important; }

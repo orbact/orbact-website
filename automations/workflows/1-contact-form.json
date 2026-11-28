@@ -1,0 +1,309 @@
+{
+  "name": "Orbact · 1 Contact form",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "node-3",
+              "name": "SITE_URL",
+              "value": "https://orbact.vercel.app",
+              "type": "string"
+            },
+            {
+              "id": "node-4",
+              "name": "FROM",
+              "value": "Orbact <onboarding@resend.dev>",
+              "type": "string"
+            },
+            {
+              "id": "node-5",
+              "name": "FOUNDER",
+              "value": "orbactco@gmail.com",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-6",
+      "name": "Claim jobs",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select * from public.claim_jobs(10, array['contact.created'])",
+        "options": {}
+      }
+    },
+    {
+      "id": "node-7",
+      "name": "Render",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const esc = (s) => String(s ?? \"\").replace(/[&<>\"']/g, (c) => ({ \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\" })[c]);\nconst wrap = (title, body) => `<div style=\"font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;color:#111\"><p style=\"font-size:20px;font-weight:700;margin:0 0 16px\">${title}</p>${body}<p style=\"color:#6b6a66;font-size:12px;margin-top:32px\">Orbact · Intelligence. Engineered.</p></div>`;\nconst row = (k, v) => v ? `<tr><td style=\"padding:4px 12px 4px 0;color:#6b6a66;vertical-align:top\">${esc(k)}</td><td style=\"padding:4px 0\">${esc(v).replace(/\\n/g, \"<br>\")}</td></tr>` : \"\";\nconst cfg = $('Config').first().json;\nreturn $input.all().filter((i) => i.json.job_id).map((i) => {\n  const job = i.json; const e = job.entity || {};\n  // Record deleted since it was queued (e.g. GDPR erasure): finish the job without sending anything.\n  if (!job.entity) return { json: { job_id: job.job_id, skip: true } };\n  if (!e.email) return { json: { job_id: job.job_id, skip: true } };\n  const notify = wrap(\"New enquiry\" + (e.discovery_call ? \" · discovery call requested\" : \"\"), \"<table>\" + row(\"Name\", e.name) + row(\"Email\", e.email) + row(\"Company\", e.company) + row(\"Service\", e.service) + row(\"Budget\", e.budget) + row(\"Preferred times\", e.preferred_times) + row(\"Message\", e.message) + \"</table>\");\n  const reply = wrap(\"Thanks, \" + esc(e.name.split(\" \")[0]) + \".\", \"<p>We received your message and will reply personally\" + (e.discovery_call ? \" to arrange your discovery call\" : \"\") + \", usually within two business days.</p><p>— Saad, Orbact</p>\");\n  return { json: { job_id: job.job_id, to: e.email, name: e.name, notifySubject: \"New enquiry: \" + e.name + (e.company ? \" (\" + e.company + \")\" : \"\"), notify, reply, replyText: \"Thanks for contacting Orbact. We'll reply personally, usually within two business days.\" } };\n});"
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "Has data",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.skip !== true }}",
+              "value2": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Notify founder",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1100,
+        200
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.FROM }}",
+        "toEmail": "={{ $('Config').first().json.FOUNDER }}",
+        "subject": "={{ $json.notifySubject }}",
+        "emailFormat": "both",
+        "html": "={{ $json.notify }}",
+        "text": "=New enquiry from {{ $json.name }} <{{ $json.to }}>",
+        "options": {
+          "appendAttribution": false,
+          "replyTo": "={{ $json.to }}"
+        }
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Auto-reply",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        200
+      ],
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "fromEmail": "={{ $('Config').first().json.FROM }}",
+        "toEmail": "={{ $('Render').item.json.to }}",
+        "subject": "We received your message · Orbact",
+        "emailFormat": "both",
+        "html": "={{ $('Render').item.json.reply }}",
+        "text": "={{ $('Render').item.json.replyText }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    },
+    {
+      "id": "node-11",
+      "name": "Complete: ok",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1540,
+        200
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select public.complete_job($1::uuid, true) as status",
+        "options": {
+          "queryReplacement": "={{ [$('Render').item.json.job_id] }}"
+        }
+      }
+    },
+    {
+      "id": "node-12",
+      "name": "Complete: failed",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1540,
+        460
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select public.complete_job($1::uuid, false, $2) as status",
+        "options": {
+          "queryReplacement": "={{ [$('Render').item.json.job_id, String($json.error?.message ?? $json.error ?? 'send failed').slice(0, 400)] }}"
+        }
+      }
+    },
+    {
+      "id": "node-13",
+      "name": "Complete: skipped",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1100,
+        460
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "select public.complete_job($1::uuid, true) as status",
+        "options": {
+          "queryReplacement": "={{ [$json.job_id] }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Claim jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim jobs": {
+      "main": [
+        [
+          {
+            "node": "Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render": {
+      "main": [
+        [
+          {
+            "node": "Has data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has data": {
+      "main": [
+        [
+          {
+            "node": "Notify founder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Complete: skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify founder": {
+      "main": [
+        [
+          {
+            "node": "Auto-reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Complete: failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-reply": {
+      "main": [
+        [
+          {
+            "node": "Complete: ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Complete: failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}

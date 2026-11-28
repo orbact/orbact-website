@@ -1,0 +1,13 @@
+/* Nav and footer stay put while the root cross-fades (DESIGN.md §6.5). The footer is the layout's sibling of #main. */
+.site-header { view-transition-name: site-header; }
+#main ~ footer { view-transition-name: site-footer; }
+
+::view-transition-group(site-header),
+::view-transition-group(site-footer) { animation: none; }
+::view-transition-old(site-header),
+::view-transition-old(site-footer) { display: none; }
+::view-transition-new(site-header),
+::view-transition-new(site-footer) { animation: none; }
+
+/* The overlay would otherwise swallow clicks for the 360ms the transition runs. */
+::view-transition { pointer-events: none; }

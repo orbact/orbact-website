@@ -83,6 +83,13 @@ export const images = {
     "Curving roller conveyors carrying parcels through a multi-level automated sorting centre",
     "Photo: Hyundai Motor Group / Unsplash",
   ),
+  founder: {
+    src: "/images/founder.webp",
+    alt: "Portrait of Saad Toor, founder of Orbact, in black and white against a dark background",
+    width: 900,
+    height: 1200,
+    credit: "Photo supplied by Orbact",
+  },
 } satisfies Record<string, ImageRef>;
 
 export const videos: Record<"roboticsLoop" | "servicesHero" | "automationLoop", VideoRef | undefined> = {

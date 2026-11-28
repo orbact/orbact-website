@@ -1,0 +1,248 @@
+{
+  "name": "Orbact · 4 CMS publish → revalidate (fallback)",
+  "nodes": [
+    {
+      "id": "node-1",
+      "name": "Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node-2",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "node-3",
+              "name": "SITE_URL",
+              "value": "https://orbact.vercel.app",
+              "type": "string"
+            },
+            {
+              "id": "node-4",
+              "name": "FROM",
+              "value": "Orbact <onboarding@resend.dev>",
+              "type": "string"
+            },
+            {
+              "id": "node-5",
+              "name": "FOUNDER",
+              "value": "orbactco@gmail.com",
+              "type": "string"
+            },
+            {
+              "id": "node-6",
+              "name": "SANITY_PROJECT",
+              "value": "z6h6pzdq",
+              "type": "string"
+            },
+            {
+              "id": "node-7",
+              "name": "HMAC_SECRET",
+              "value": "REPLACE_WITH_N8N_HMAC_SECRET",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-8",
+      "name": "Since",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const s = $getWorkflowStaticData(\"global\");\nconst since = s.lastRun || new Date(Date.now() - 15 * 60 * 1000).toISOString();\ns.pending = new Date().toISOString();\nreturn [{ json: { since } }];"
+      }
+    },
+    {
+      "id": "node-9",
+      "name": "Changed docs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "parameters": {
+        "url": "=https://{{ $('Config').first().json.SANITY_PROJECT }}.api.sanity.io/v2026-10-01/data/query/production",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "array::unique(*[_updatedAt > $since && !(_id in path(\"drafts.**\"))]._type)"
+            },
+            {
+              "name": "$since",
+              "value": "={{ JSON.stringify($json.since) }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "node-10",
+      "name": "Sign",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const types = ($json.result || []).filter((t) => !t.startsWith(\"sanity.\"));\nconst s = $getWorkflowStaticData(\"global\");\ns.lastRun = s.pending;\nif (!types.length) return [];\nconst body = JSON.stringify({ types });\nconst ts = Date.now();\nreturn [{ json: { body, ts, toSign: ts + \".\" + body } }];"
+      }
+    },
+    {
+      "id": "node-11",
+      "name": "HMAC",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.toSign }}",
+        "dataPropertyName": "sig",
+        "secret": "={{ $('Config').first().json.HMAC_SECRET }}",
+        "encoding": "hex"
+      }
+    },
+    {
+      "id": "node-12",
+      "name": "Revalidate site",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('Config').first().json.SITE_URL }}/api/revalidate",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-orbact-signature",
+              "value": "=t={{ $json.ts }},v1={{ $json.sig }}"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Schedule": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Since",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Since": {
+      "main": [
+        [
+          {
+            "node": "Changed docs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Changed docs": {
+      "main": [
+        [
+          {
+            "node": "Sign",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign": {
+      "main": [
+        [
+          {
+            "node": "HMAC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HMAC": {
+      "main": [
+        [
+          {
+            "node": "Revalidate site",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "all"
+  }
+}

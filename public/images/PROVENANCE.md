@@ -22,3 +22,5 @@ Processing for every photo (`scratchpad/scripts/process_images.py`): converted t
 Not a raster: `placeholder.svg` still backs `images.heroStill`, which will be rendered from the hero's WebGL shader.
 
 None of these photos show Orbact's own work, people or premises, and the site must never present them as such.
+
+| founder.webp | Supplied by Orbact (founder portrait of Saad Toor, from the V1 site; approved for use by the founder on 2026-11-27) | Orbact | Owned | 2026-11-27 | none (900x1200 WebP, monochrome) | keep |
