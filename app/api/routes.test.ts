@@ -15,6 +15,7 @@ const h = vi.hoisted(() => ({
 
 vi.mock("@/lib/supabase/server", () => ({ getDb: h.getDb }));
 vi.mock("next/cache", () => ({ revalidateTag: h.revalidateTag }));
+vi.mock("@/lib/ai/kb", () => ({ reindexKnowledge: async () => 42 }));
 vi.mock("next/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("next/server")>()),
   after: (fn: () => unknown) => h.afterQueue.push(fn),
@@ -234,7 +235,7 @@ describe("POST /api/revalidate", async () => {
     expect(await res.json()).toEqual({ ok: true, revalidated: tags });
     expect(h.revalidateTag.mock.calls).toEqual(tags.map((t) => [t, { expire: 0 }]));
     await Promise.all(h.afterQueue.map((fn) => fn()));
-    expect(h.inserts).toEqual([{ table: "automation_logs", row: { workflow: "revalidate", level: "info", message: "sanity: 3 tags" } }]);
+    expect(h.inserts).toEqual([{ table: "automation_logs", row: { workflow: "revalidate", level: "info", message: "sanity: 3 tags, kb 42 chunks" } }]);
   });
 
   it("accepts the n8n backstop's { types } body signed with x-orbact-signature", async () => {

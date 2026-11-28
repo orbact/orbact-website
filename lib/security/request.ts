@@ -56,8 +56,11 @@ type GuardOptions<S extends z.ZodType> = {
   schema: S;
   limit: { max: number; windowSeconds: number };
   maxBytes?: number;
-  /** Require a Turnstile token (default true). A token sent anyway is always verified. */
-  turnstile?: boolean;
+  /**
+   * Require a Turnstile token (default true). A function decides per request from the parsed data (e.g. only for a
+   * new chat session), so it runs after Zod. A token sent anyway is always verified.
+   */
+  turnstile?: boolean | ((data: z.output<S>) => Promise<boolean>);
 };
 
 export type Guarded<T> = { data: T; ip: string; ipHash: string } | { response: NextResponse };
@@ -99,7 +102,8 @@ export async function guardMutation<S extends z.ZodType>(request: Request, opts:
   if (fields.company_website) return { response: json({ ok: true }) };
 
   const token = typeof fields.turnstileToken === "string" ? fields.turnstileToken : "";
-  if ((opts.turnstile ?? true) || token) {
+  const turnstile = opts.turnstile ?? true;
+  if (typeof turnstile === "boolean" && (turnstile || token)) {
     if (!(await verifyTurnstile(token, ip)).success) return { response: fail(403, "forbidden") };
   }
 
@@ -107,6 +111,17 @@ export async function guardMutation<S extends z.ZodType>(request: Request, opts:
   if (!parsed.success) {
     const names = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? "form")))];
     return { response: fail(400, "invalid", { fields: names }) };
+  }
+
+  if (typeof turnstile === "function") {
+    try {
+      if ((token || (await turnstile(parsed.data))) && !(await verifyTurnstile(token, ip)).success) {
+        return { response: fail(403, "forbidden") };
+      }
+    } catch (e) {
+      logError(opts.route, errorCode(e));
+      return { response: fail(503, "unavailable") };
+    }
   }
   return { data: parsed.data, ip, ipHash };
 }

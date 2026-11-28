@@ -26,6 +26,18 @@ const schema = z.object({
   N8N_HMAC_SECRET: secret,
   IP_HASH_SALT: secret,
   TURNSTILE_SECRET_KEY: str,
+  // Assistant (Gemini via @ai-sdk/google, which reads GOOGLE_GENERATIVE_AI_API_KEY itself).
+  GOOGLE_GENERATIVE_AI_API_KEY: str,
+  CHAT_MODEL: z.string().trim().min(1).catch("gemini-3-flash-preview"),
+  CHAT_FALLBACK_MODEL: z.string().trim().min(1).catch("gemini-3.1-flash-lite"),
+  CHAT_DAILY_BUDGET_USD: z.coerce.number().min(0).catch(2),
+  CHAT_DAILY_MESSAGE_CAP: z.coerce.number().int().min(0).catch(500),
+  // USD per million tokens; 0 on the free tier. Spend is computed from these, so set them with a paid key.
+  CHAT_PRICE_INPUT_PER_MTOK: z.coerce.number().min(0).catch(0),
+  CHAT_PRICE_OUTPUT_PER_MTOK: z.coerce.number().min(0).catch(0),
+  /** "true" while on the free tier: Gemini's terms bar serving EEA/UK/CH users from unpaid keys. */
+  CHAT_FREE_TIER: z.enum(["true", "false"]).catch("true"),
+  VERCEL_ENV: str,
 });
 
 export type ServerEnv = z.infer<typeof schema>;

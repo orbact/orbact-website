@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Martian_Mono, Mona_Sans } from "next/font/google";
 import { draftMode, headers } from "next/headers";
+import { ChatLauncher } from "@/components/chat/chat-launcher";
 import { CommandListener } from "@/components/command/command-listener";
 import { getPaletteData } from "@/components/command/palette-data";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         </main>
         <Footer />
         <CommandListener data={palette} />
+        <ChatLauncher />
         {draft.isEnabled && <VisualEditing />}
         <JsonLd data={siteJsonLd(settings)} />
         <Analytics />

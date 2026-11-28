@@ -115,4 +115,20 @@ describe("guardMutation", () => {
     fetchMock.mockRejectedValue(new Error("network"));
     expect((await status(await guardMutation(post({ email: "a@b.co", turnstileToken: token }), opts))).status).toBe(403);
   });
+
+  it("asks a turnstile function after parsing, e.g. only for a new chat session", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "1x0000000000000000000000000000000AA");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ success: false }))));
+    const needs = vi.fn();
+
+    needs.mockResolvedValue(false); // known session: no token needed
+    expect("data" in (await guardMutation(post({ email: "a@b.co" }), { ...opts, turnstile: needs }))).toBe(true);
+    expect(needs).toHaveBeenCalledWith({ email: "a@b.co" });
+
+    needs.mockResolvedValue(true); // new session: the missing token fails
+    expect((await status(await guardMutation(post({ email: "a@b.co" }), { ...opts, turnstile: needs }))).status).toBe(403);
+
+    needs.mockRejectedValue(new Error("db down")); // can't tell: fail closed
+    expect((await status(await guardMutation(post({ email: "a@b.co" }), { ...opts, turnstile: needs }))).status).toBe(503);
+  });
 });

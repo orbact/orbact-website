@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { after, type NextRequest } from "next/server";
 import { z } from "zod";
+import { reindexKnowledge } from "@/lib/ai/kb";
 import { automationSecret, ConfigError, serverEnv } from "@/lib/env";
 import { sanityTags } from "@/lib/sanity/tags";
 import { AUTOMATION_SIGNATURE_HEADER, verifyAutomationSignature } from "@/lib/security/hmac";
@@ -53,12 +54,18 @@ export async function POST(request: NextRequest) {
   // Webhook callers need the change visible on the next request, not after a stale-while-revalidate cycle.
   for (const tag of tags) revalidateTag(tag, { expire: 0 });
 
-  // The assistant's knowledge reindex (V1 reindexCms) belongs here too once lib/ai is ported.
+  // Content changed, so the assistant's knowledge is rebuilt from it (after the response; ~1 embedding call per 100 chunks).
   after(async () => {
+    let kb = "kb failed";
+    try {
+      kb = `kb ${await reindexKnowledge()} chunks`;
+    } catch (e) {
+      logError("revalidate", `kb_${errorCode(e)}`);
+    }
     try {
       const { error } = await getDb()
         .from("automation_logs")
-        .insert({ workflow: "revalidate", level: "info", message: `${source}: ${tags.length} tags` });
+        .insert({ workflow: "revalidate", level: "info", message: `${source}: ${tags.length} tags, ${kb}` });
       if (error) logError("revalidate", error.code);
     } catch (e) {
       if (!(e instanceof ConfigError)) logError("revalidate", errorCode(e));
