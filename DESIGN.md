@@ -321,7 +321,7 @@ Max **two pinned sections per page**. Every pinned section has an equivalent non
 The motion level resolves to `full | reduced` from:
 - `prefers-reduced-motion: reduce`;
 - the site **Reduce motion** toggle (footer + ⌘K action, persisted in `localStorage`, which counts as functional storage);
-- low-power signals: `navigator.connection.saveData`, `prefers-reduced-data`, `deviceMemory ≤ 4`, `hardwareConcurrency ≤ 4`, or a coarse pointer at a viewport under 768px. Low-power forces only the **heavy** tier off (WebGL, Lenis, pins, parallax).
+- low-power signals: `navigator.connection.saveData`, `prefers-reduced-data`, `deviceMemory ≤ 2`, `hardwareConcurrency ≤ 2`, or a coarse pointer at a viewport under 768px. (≤ 4 flagged ordinary laptops, so the thresholds were lowered during the build.) Low-power forces only the **heavy** tier off (WebGL, Lenis, pins, parallax).
 
 Under `reduced`, the following are off: Lenis, pins, scrubs, parallax, magnetic, marquee motion, the loader, counters animating, and WebGL. What stays: opacity fades ≤ 200ms, colour/hover feedback, and the accordion open (instant). The toggle is exposed as `data-motion` on `<html>` so CSS and JS share one source of truth. This satisfies WCAG 2.2.2 (pause, stop, hide) for the marquee and any auto-moving content.
 

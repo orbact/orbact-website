@@ -144,7 +144,8 @@ Resources/                # inputs (company doc, logo, design refs). Gitignored:
 | `POSTGRES_URL_NON_POOLING` | local/CI | Migrations only (`db:push`) |
 | `SUPABASE_ACCESS_TOKEN` | local | CLI auth for Edge Function deploy and type gen. Never in Vercel |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | server | Gemini API (chat + embeddings + image generation scripts) |
-| `CHAT_MODEL` | server | Gemini chat model ID (pick a current Flash model available on the key's free tier) |
+| `CHAT_MODEL` | server | Gemini chat model ID. Default `gemini-3-flash-preview`. The newest Flash models (3.5/3.8) answer 503 "high demand" on the free tier, and 2.5 Flash is closed to new keys (checked 2026-11-28) |
+| `CHAT_FALLBACK_MODEL` | server | Used on 429/503 from the primary. Default `gemini-3.1-flash-lite` |
 | `EMBEDDING_MODEL` | server | Default `gemini-embedding-001` with output dimensionality 768 |
 | `CHAT_DAILY_BUDGET_USD` | server | Daily spend cap for the chatbot, computed from token usage (default 2) |
 | `NOTIFY_EMAIL` | n8n | `orbactco@gmail.com`: where notifications and digests go (not public) |

@@ -24,7 +24,7 @@ export function SectionHeader({ tag, title, intro, align = "split", as: H = "h2"
         className,
       )}
     >
-      <div className={cn("flex flex-col gap-5", align === "split" && "items-start lg:col-span-5", align === "center" && "items-center")}>
+      <div className={cn("flex flex-col gap-5", align !== "center" && "items-start", align === "split" && "lg:col-span-5", align === "center" && "items-center")}>
         {tag && <Tag tone={tone}>{tag}</Tag>}
         <H className={cn(H === "h1" ? "display-face text-display" : "face-h2 text-h2")}>{title}</H>
       </div>

@@ -19,7 +19,9 @@ Processing for every photo (`scratchpad/scripts/process_images.py`): converted t
 | workAgent.jpg | `images.workAgent` | CDN https://images.unsplash.com/photo-1531297484001-80022131f5a1 (photographer confirmed via the Unsplash API for V1, see V1 `docs/media-credits.md`; re-downloaded in colour) | Ales Nesetril | Unsplash License | 2026-11-27 | 4846×3431 source (fetched at 3000w), 16:10 centre crop, 2400×1500, q82, 112 KB | Temporary stand-in until the AI-generated project visual; then replace |
 | workAutomation.jpg | `images.workAutomation` | https://unsplash.com/photos/a-factory-filled-with-lots-of-machines-and-boxes-h2rWePLKxvs (CDN `photo-1701328778019-e95dedbf5346`) | Hyundai Motor Group | Unsplash License | 2026-11-27 | 16:9 source (fetched at 3000w), 16:10 centre crop, 2400×1500, q75 (to stay under 450 KB), 437 KB | Temporary stand-in until the AI-generated project visual; then replace |
 
-Not a raster: `placeholder.svg` still backs `images.heroStill`, which will be rendered from the hero's WebGL shader.
+| hero-ring.jpg / hero-ring.avif | Home hero still (`components/sections/home/hero.tsx`) | Rendered in-house from the hero WebGL shader (`components/webgl/orbit-ring-shader.ts`) by `scripts/capture-hero-still.mjs` | Orbact | Owned (generated in code) | 2026-11-28 | 2400×1500 headless render, Pillow-encoded JPEG + AVIF | keep |
+
+`placeholder.svg` still backs the unused `images.heroStill` slot in `lib/content/media.ts`.
 
 None of these photos show Orbact's own work, people or premises, and the site must never present them as such.
 

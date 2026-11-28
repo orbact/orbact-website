@@ -1,0 +1,93 @@
+/*
+ * Inner-page styles (Services, Works, About, Contact). Token-only, transform/opacity/clip-path only.
+ * Every animation here is gated on html[data-motion="full"], so reduced motion, no-JS and low power see the final state.
+ */
+
+/* ── Hero lead: server-split words rise in once on load (CSS only, never hides text from no-JS or AT) ── */
+html[data-motion="full"].js .hero-words [data-hw] {
+  display: inline-block;
+  animation: hw-in var(--dur-hero) var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 28ms + 120ms);
+}
+@keyframes hw-in {
+  from { opacity: 0.16; transform: translateY(0.45em); }
+}
+
+/* ── Above-the-fold media: clip reveal on load in CSS, so LCP never waits for hydration ── */
+html[data-motion="full"].js .media-enter {
+  animation: media-clip var(--dur-hero) var(--ease-editorial) both;
+}
+html[data-motion="full"].js .media-enter > * {
+  animation: media-settle var(--dur-hero) var(--ease-editorial) both;
+}
+@keyframes media-clip { from { clip-path: inset(0 0 100% 0 round var(--clip-r, var(--radius-panel))); } to { clip-path: inset(0 0 0 0 round var(--clip-r, var(--radius-panel))); } }
+@keyframes media-settle { from { transform: scale(1.06); } }
+
+/* ── Services hero panel grows to full size as it scrolls in (CSS scroll timeline, ≥1024, heavy tier) ── */
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) {
+    html[data-motion="full"]:not([data-power="low"]) .grow-on-scroll {
+      animation: grow-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes grow-in { from { transform: scale(0.92); } }
+
+/* ── Sticky service sub-nav (scroll-spy) ── */
+.svc-subnav {
+  position: sticky;
+  top: calc(var(--nav-h) + 8px);
+  z-index: 40;
+}
+.svc-subnav-track { scrollbar-width: none; }
+.svc-subnav-track::-webkit-scrollbar { display: none; }
+
+/* ── How they connect: connectors and the human-checkpoint gap ── */
+.layer-connector { transform-origin: 50% 100%; }
+.checkpoint-node { box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-mint) 35%, transparent); }
+
+/* ── Linked media: zoom inside its frame (fine pointer) ── */
+.zoom-media img { transition: transform 600ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .zoom-host:hover .zoom-media img { transform: scale(1.03); }
+  .lift-host { transition: transform var(--dur-hover) var(--ease-out); }
+  .lift-host:hover { transform: translateY(-2px); }
+}
+
+/* Whole-card links: the stretched ::after carries the click; focus ring draws on the card frame. */
+.stretched-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.stretched-link:focus-visible { outline: none; }
+.stretched-host:has(.stretched-link:focus-visible) { outline: 2px solid var(--color-rose); outline-offset: 4px; }
+
+/* ── Pulse travels the system rail, input to output, as the outline scrolls through view (heavy tier only) ── */
+@supports (animation-timeline: view()) {
+  html[data-motion="full"]:not([data-power="low"]) .rail-pulse {
+    animation: rail-pulse linear both;
+    animation-timeline: view();
+    animation-range: cover 25% cover 75%;
+  }
+}
+@keyframes rail-pulse {
+  from { transform: translateY(-100%); opacity: 1; }
+  92% { opacity: 1; }
+  to { transform: translateY(0); opacity: 0; }
+}
+
+/* ── Current-stage dot (roadmap) breathes once in view; static otherwise ── */
+html[data-motion="full"] .now-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-rose);
+  animation: now-ring 2.8s var(--ease-out) 3;
+}
+@keyframes now-ring {
+  from { transform: scale(0.6); opacity: 0.9; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+
+.roadmap-fill { transform-origin: 0 50%; }
+@media (max-width: 1023px) { .roadmap-fill { transform-origin: 50% 0; } }
