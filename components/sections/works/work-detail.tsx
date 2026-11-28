@@ -133,7 +133,7 @@ function StoryRow({ id, title, children, ink }: { id: string; title: string; chi
   );
 }
 
-/** Challenge → Approach → System → Human checkpoints → Outcome (DESIGN.md §7 case study). Outcomes stay qualitative. */
+/** Challenge → Approach → System → Human checkpoints → Outcome (DESIGN.md case study). Outcomes stay qualitative. */
 export function WorkStory({ work }: { work: Work }) {
   const s = t.sections;
   return (

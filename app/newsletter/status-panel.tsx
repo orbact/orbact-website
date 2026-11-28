@@ -12,7 +12,7 @@ export function StatusPanel({
   children,
 }: {
   Icon: LucideIcon;
-  tone?: "mint" | "plain";
+  tone?: "steel" | "plain";
   title: string;
   children: ReactNode;
 }) {
@@ -20,7 +20,7 @@ export function StatusPanel({
     <section className="container-site flex min-h-[72svh] flex-col items-center justify-center pt-32 pb-8 text-center">
       <div className="flex max-w-[34rem] flex-col items-center gap-6">
         <span
-          className={cn("grid size-14 place-items-center rounded-full text-ink", tone === "mint" ? "bg-steel" : "bg-surface shadow-1")}
+          className={cn("grid size-14 place-items-center rounded-full text-ink", tone === "steel" ? "bg-steel" : "bg-surface shadow-1")}
         >
           <Icon aria-hidden className="size-6" strokeWidth={1.75} />
         </span>

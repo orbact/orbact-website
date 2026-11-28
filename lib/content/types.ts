@@ -99,7 +99,7 @@ export type InternalAgent = { name: string; role: string; status: "assisting" | 
 export type RoadmapStage = { stage: 1 | 2 | 3; title: string; body: string; current: boolean };
 export type Industry = { name: string; body: string };
 export type Principle = { title: string; body: string };
-/** Only document-backed facts (DESIGN.md §5.14). Never invented metrics. */
+/** Only document-backed facts (DESIGN.md). Never invented metrics. */
 export type Fact = { value: number; suffix?: string; label: string; body: string };
 
 export type HomePage = {

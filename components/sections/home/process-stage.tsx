@@ -23,7 +23,7 @@ const pt = (deg: number, r = R) => {
 };
 
 /**
- * "How we work" (DESIGN.md §6.4). ≥1024 with heavy motion: GSAP pins the stage for 6 × 70vh; scroll progress
+ * "How we work" (DESIGN.md). ≥1024 with heavy motion: GSAP pins the stage for 6 × 70vh; scroll progress
  * drives the arc fills, the active phase cross-fades, and it snaps to phases. Otherwise all six phases show at
  * once: a swipeable row on phones and tablets, a 3x2 grid on desktop.
  */

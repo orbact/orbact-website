@@ -9,7 +9,7 @@ import { useHeavyMotion } from "@/lib/motion/hooks";
 import { cn } from "@/lib/utils";
 
 /**
- * Muted ambient loop (DESIGN.md §9). preload="none" until near view; plays only while visible and only on
+ * Muted ambient loop (DESIGN.md). preload="none" until near view; plays only while visible and only on
  * full motion without low power or Save-Data, otherwise the poster is all that loads.
  * The poster is an optimised next/image underneath (responsive AVIF, the LCP candidate), not the video's poster
  * attribute, so the video is never the LCP element; the video fades in over it once a frame plays.

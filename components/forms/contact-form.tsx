@@ -49,7 +49,7 @@ function Field({ id, label, optional, error, hint, children }: { id: string; lab
 }
 
 /**
- * Contact + discovery-call form (DESIGN.md §5.10). Posts JSON to /api/contact matching lib/validation/contact.ts.
+ * Contact + discovery-call form (DESIGN.md). Posts JSON to /api/contact matching lib/validation/contact.ts.
  * The shared Zod schema gives field-level errors before the request; the server stays the authority.
  */
 export function ContactForm({

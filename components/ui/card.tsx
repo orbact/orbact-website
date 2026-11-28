@@ -9,7 +9,7 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
   glow?: boolean;
 };
 
-/** Soft-surface card (DESIGN.md §5.4). Dark cards set data-surface="ink" for focus and child styling. */
+/** Soft-surface card (DESIGN.md). Dark cards set data-surface="ink" for focus and child styling. */
 export function Card({ tone = "light", size = "md", glow, className, ...rest }: CardProps) {
   const props = {
     ...rest,

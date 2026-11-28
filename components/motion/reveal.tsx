@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 type RevealProps = HTMLAttributes<HTMLElement> & {
   as?: "div" | "section" | "article" | "li" | "ul" | "figure" | "span" | "header";
-  /** Stagger position among siblings (40ms each, cap at 6 per DESIGN.md §6.3). */
+  /** Stagger position among siblings (40ms each, cap at 6 per DESIGN.md). */
   index?: number;
 };
 

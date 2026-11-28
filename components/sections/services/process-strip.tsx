@@ -1,11 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { Tag } from "@/components/ui/tag";
 import type { HomePage, ProcessPhase } from "@/lib/content/types";
 import { pagesUi } from "./strings";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Compact, non-pinned six-phase strip linking to Home's pinned "How we work" (DESIGN.md §7 Services, step 5). */
+/** Compact, non-pinned six-phase strip linking to Home's pinned "How we work" (DESIGN.md Services, step 5). */
 export function ProcessStrip({ phases, process }: { phases: ProcessPhase[]; process: HomePage["process"] }) {
   const total = pad(phases.length);
   return (
@@ -13,7 +12,6 @@ export function ProcessStrip({ phases, process }: { phases: ProcessPhase[]; proc
       <div className="container-site section-y">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
           <div className="flex max-w-[40rem] flex-col items-start gap-5">
-            <Tag tone="ink">{process.tag}</Tag>
             <h2 id="process-title" className="face-h2 text-h2">
               {process.title}
             </h2>

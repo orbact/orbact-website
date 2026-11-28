@@ -4,7 +4,7 @@ import { useRef, type HTMLAttributes } from "react";
 import { useGsapEffect, useHeavyMotion, useMediaQuery } from "@/lib/motion/hooks";
 
 type ParallaxProps = HTMLAttributes<HTMLDivElement> & {
-  /** Layer speed relative to scroll: 0.85 backdrop, 1 subject, 1.12 overlay (DESIGN.md §6.4). */
+  /** Layer speed relative to scroll: 0.85 backdrop, 1 subject, 1.12 overlay (DESIGN.md). */
   speed?: number;
 };
 

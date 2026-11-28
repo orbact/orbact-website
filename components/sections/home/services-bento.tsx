@@ -23,7 +23,7 @@ function TileText({ service, tone = "light" }: { service: Service; tone?: "light
   );
 }
 
-/** Three core services as one system (DESIGN.md §5.5): irregular 12-col bento + a foundation strip. */
+/** Three core services as one system (DESIGN.md): irregular 12-col bento + a foundation strip. */
 export function ServicesBento({ copy, services }: { copy: HomePage["services"]; services: Service[] }) {
   const by = (slug: ServiceSlug) => services.find((s) => s.slug === slug);
   const robotics = by("robotics");
@@ -36,7 +36,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
       <div className="container-site flex flex-col gap-12 md:gap-16">
         <SectionHeader tag={copy.tag} title={copy.title} intro={copy.intro} />
 
-        {/* DOM order is the mobile story order (§11): agents, automation, robotics, foundation. */}
+        {/* DOM order is the mobile story order: agents, automation, robotics, foundation. */}
         <div className="bento">
           {agents && (
             <CursorGlow className={cn(light, "tile-agents justify-between")}>

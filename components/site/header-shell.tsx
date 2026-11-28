@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Nav behaviour (DESIGN.md §5.1): an in-flow sentinel flips data-scrolled past 80px; scrolling down past
+ * Nav behaviour (DESIGN.md): an in-flow sentinel flips data-scrolled past 80px; scrolling down past
  * 400px sets data-hidden, scrolling up clears it. CSS does the morph and keeps it visible on focus-within.
  */
 export function HeaderShell({ children }: { children: ReactNode }) {

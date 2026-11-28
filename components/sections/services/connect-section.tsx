@@ -1,5 +1,4 @@
 import type { Service, ServicesPage } from "@/lib/content/types";
-import { Tag } from "@/components/ui/tag";
 import { cn } from "@/lib/utils";
 import { ConnectPin } from "./connect-pin";
 import { pagesUi } from "./strings";
@@ -35,7 +34,7 @@ function LayerCard({ service, step, layer, dark }: { service: Service; step: num
 }
 
 /**
- * "How they connect" (DESIGN.md §7): the example chain beside a layer diagram, Robotics on top of Agents on top
+ * "How they connect" (DESIGN.md): the example chain beside a layer diagram, Robotics on top of Agents on top
  * of Automation on the engineering foundation, with the gap between deciding and acting marked as the human checkpoint.
  */
 export function ConnectSection({ connect, services }: { connect: ServicesPage["connect"]; services: Service[] }) {
@@ -51,7 +50,6 @@ export function ConnectSection({ connect, services }: { connect: ServicesPage["c
       <ConnectPin>
         <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
-            <Tag>{connect.tag}</Tag>
             <h2 id="connect-title" className="face-h2 text-h2">
               {connect.title}
             </h2>

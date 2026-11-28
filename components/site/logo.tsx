@@ -1,11 +1,11 @@
 import { cn } from "@/lib/utils";
 
-/** The open-ring mark: an annulus with its gap at ~10 o'clock, where the person sits (DESIGN.md §1). */
+/** The open-ring mark: an annulus with its gap at ~10 o'clock, where the person sits (DESIGN.md). */
 export const RING_PATH = "M67.17 9.79 A96 96 0 1 1 9.23 68.74 L47.32 84.9 A54.8 54.8 0 1 0 85.82 47.07 Z";
 
 type LogoProps = {
   variant?: "mark" | "lockup";
-  /** Mark size in px (min 20 for the mark, lockup ≥ 72px wide per DESIGN.md §9). */
+  /** Mark size in px (min 20 for the mark, lockup ≥ 72px wide per DESIGN.md). */
   size?: number;
   className?: string;
   /** Class for the wordmark text, e.g. to fade it when the nav compacts. */

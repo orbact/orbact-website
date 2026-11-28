@@ -1,5 +1,5 @@
 /**
- * Motion level (DESIGN.md §6.6). <html data-motion="full|reduced"> and data-power="low" are the single
+ * Motion level (DESIGN.md). <html data-motion="full|reduced"> and data-power="low" are the single
  * source of truth for CSS and JS. The layout inlines applyMotionAttrs() so it runs before first paint.
  */
 export type MotionLevel = "full" | "reduced";

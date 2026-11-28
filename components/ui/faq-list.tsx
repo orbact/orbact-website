@@ -4,7 +4,7 @@ import type { Faq } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 
 /**
- * FAQ as stacked pill rows (DESIGN.md §5.9) on Radix Accordion. The row shape cross-fades pill → card radius
+ * FAQ as stacked pill rows (DESIGN.md) on Radix Accordion. The row shape cross-fades pill → card radius
  * via two opacity layers; content opens with the single allowed grid-rows transition (instant under reduced motion).
  */
 export function FaqList({ items, className }: { items: Pick<Faq, "question" | "answer">[]; className?: string }) {

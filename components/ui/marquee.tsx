@@ -4,7 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Text-only marquee (DESIGN.md §5.13): CSS keyframes on a duplicated, aria-hidden track. Pauses on hover,
+ * Text-only marquee (DESIGN.md): CSS keyframes on a duplicated, aria-hidden track. Pauses on hover,
  * focus-within and off-screen; under reduced motion it becomes a static wrapped list (WCAG 2.2.2).
  */
 export function Marquee({

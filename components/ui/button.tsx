@@ -9,7 +9,7 @@ type Base = {
   size?: "sm" | "md";
   /** Trailing arrow that nudges 2px on hover. Ghost links get one by default. */
   arrow?: boolean;
-  /** Pull toward the pointer (primary CTAs only, DESIGN.md §6.5). */
+  /** Pull toward the pointer (primary CTAs only, DESIGN.md). */
   magnetic?: boolean;
   loading?: boolean;
   className?: string;
@@ -19,7 +19,7 @@ type LinkButtonProps = Base & Omit<ComponentProps<typeof Link>, keyof Base> & { 
 type NativeButtonProps = Base & Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof Base> & { href?: undefined };
 export type ButtonProps = LinkButtonProps | NativeButtonProps;
 
-/** Pill button (DESIGN.md §5.2). Pass `href` to render a next/link. Icon buttons need an aria-label. */
+/** Pill button (DESIGN.md). Pass `href` to render a next/link. Icon buttons need an aria-label. */
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", arrow, magnetic, loading, className, children, ...rest } = props;
   const showArrow = arrow ?? variant === "ghost";

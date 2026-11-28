@@ -29,7 +29,7 @@ const DISCOVERY_HREF = "/contact?type=discovery";
 const icon = "size-[18px] shrink-0 text-graphite group-data-[selected=true]:text-ink";
 
 /**
- * Command palette (DESIGN.md §5.12): cmdk inside a Radix Dialog. Keyboard-initiated and high frequency, so it
+ * Command palette (DESIGN.md): cmdk inside a Radix Dialog. Keyboard-initiated and high frequency, so it
  * opens and closes with no animation. Arrow keys, Home/End and Enter come from cmdk; Esc and the focus trap from Radix.
  */
 export default function CommandPalette({

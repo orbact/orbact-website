@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type Item = { id: string; label: string };
 
 /**
- * Sticky pill sub-nav with scroll-spy (DESIGN.md §7 Services). The section crossing the upper-middle band
+ * Sticky pill sub-nav with scroll-spy (DESIGN.md Services). The section crossing the upper-middle band
  * is current (aria-current="true"); on narrow screens the track scrolls itself to keep it in view.
  */
 export function ServiceSubnav({ items, label }: { items: Item[]; label: string }) {

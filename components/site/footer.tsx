@@ -9,7 +9,7 @@ import { PaletteTrigger } from "./palette-trigger";
 
 const linkCls = "text-small text-fog transition-colors duration-(--dur-hover) hover:text-paper";
 
-/** Ink slab footer (DESIGN.md §5.15) closing on the ghost ORBACT wordmark. */
+/** Ink slab footer (DESIGN.md) closing on the ghost ORBACT wordmark. */
 export async function Footer() {
   const s = await getSiteSettings();
   return (

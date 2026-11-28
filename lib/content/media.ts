@@ -5,14 +5,6 @@ import type { ImageRef, VideoRef } from "./types";
  * the media pipeline replaces the values (files under /public/images and /public/media).
  * Every entry must be listed in public/images/PROVENANCE.md or public/media/PROVENANCE.md.
  */
-const placeholder = (alt: string, w = 2400, h = 1600): ImageRef => ({
-  src: "/images/placeholder.svg",
-  alt,
-  width: w,
-  height: h,
-  credit: "Placeholder: replace via media pipeline",
-});
-
 const photo = (key: string, alt: string, credit: string): ImageRef => ({
   src: `/images/${key}.jpg`,
   alt,
@@ -32,7 +24,6 @@ const loop = (key: string, label: string, posterAlt: string, credit: string): Vi
 });
 
 export const images = {
-  heroStill: placeholder("Soft-lit open ring in rose and mint, the Orbact mark rendered in light", 2400, 1500),
   roboticsBackdrop: photo(
     "roboticsBackdrop",
     "Macro of a dark navy circuit board, gold pads and fine traces fading into shadow",
@@ -101,8 +92,8 @@ export const videos: Record<"roboticsLoop" | "servicesHero" | "automationLoop", 
   ),
   servicesHero: loop(
     "servicesHero",
-    "Slowly turning bundle of optical fibres on a dark ground, rose and blue points of light travelling along each strand",
-    "Fibre strands radiating from a central point, rose and blue light at their tips on a dark ground",
+    "Slowly turning bundle of optical fibres on a dark ground, points of light travelling along each strand",
+    "Fibre strands radiating from a central point, light at their tips on a dark ground",
     "Video: Nicola Narracci / Pexels",
   ),
   automationLoop: loop(

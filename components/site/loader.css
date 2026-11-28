@@ -1,4 +1,4 @@
-/* First-visit loader (DESIGN.md §5.16). Shown only when the pre-paint script sets html[data-loader]. */
+/* First-visit loader (DESIGN.md). Shown only when the pre-paint script sets html[data-loader]. */
 .site-loader { display: none; }
 
 html[data-loader] .site-loader {

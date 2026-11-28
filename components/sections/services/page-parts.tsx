@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { RING_PATH } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
-import { Tag } from "@/components/ui/tag";
 import type { Faq, Link } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import "./inner.css";
@@ -26,7 +25,7 @@ export function HeroWords({ text, className }: { text: string; className?: strin
   );
 }
 
-/** Closing CTA on the hero gradient (DESIGN.md §7: "Let's build intelligent things" card). */
+/** Closing CTA on the hero gradient (DESIGN.md: "Let's build intelligent things" card). */
 export function CtaPanel({ cta, id }: { cta: { title: string; body: string; primary: Link; secondary: Link }; id?: string }) {
   const headingId = id ?? "cta-title";
   return (
@@ -59,13 +58,13 @@ export function CtaPanel({ cta, id }: { cta: { title: string; body: string; prim
   );
 }
 
-export function FaqSection({ tag, title, items, id = "faq" }: { tag: string; title: string; items: Faq[]; id?: string }) {
+// `tag` stays in the props for the CMS shape; eyebrow labels are not rendered (craft floor).
+export function FaqSection({ title, items, id = "faq" }: { tag?: string; title: string; items: Faq[]; id?: string }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby={`${id}-title`} className="container-site section-y">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
         <div className="flex flex-col items-start gap-5 lg:col-span-4">
-          <Tag>{tag}</Tag>
           <h2 id={`${id}-title`} className="face-h2 text-h2">
             {title}
           </h2>

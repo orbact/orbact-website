@@ -34,7 +34,7 @@ export function useMediaQuery(query: string): boolean {
 }
 
 /**
- * Runs a GSAP setup once the element is within one viewport (DESIGN.md §6.1), inside a gsap.context
+ * Runs a GSAP setup once the element is within one viewport (DESIGN.md), inside a gsap.context
  * that is reverted on unmount or when `enabled` flips off.
  */
 export function useGsapEffect(

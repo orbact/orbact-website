@@ -1,14 +1,14 @@
 /*
  * Shell + primitive styles that are clearer as CSS than as utility soup.
  * Token-only (app/globals.css). In @layer components so utility classes passed via className still win.
- * Hover styles only under (hover: hover) and (pointer: fine); transform/opacity only (DESIGN.md §6.1).
+ * Hover styles only under (hover: hover) and (pointer: fine); transform/opacity only (DESIGN.md).
  */
 @layer components {
   /* ── Type faces for the scale tokens that lack a utility ── */
   .face-h2 { font-weight: 600; font-variation-settings: "wdth" 108; }
   .face-h3 { font-weight: 580; font-variation-settings: "wdth" 104; }
 
-  /* ── Buttons (§5.2). `press` (utilities) supplies the transform transition + :active scale. ── */
+  /* ── Buttons. `press` (utilities) supplies the transform transition + :active scale. ── */
   .btn {
     position: relative;
     isolation: isolate;
@@ -30,7 +30,7 @@
   @media (min-width: 768px) { .btn-md { height: 48px; } }
 
   .btn-primary { background: var(--color-ink); color: var(--color-paper); box-shadow: var(--shadow-btn-ink); }
-  /* Rose glow, pre-rendered and faded in with opacity. */
+  /* Orange glow, pre-rendered and faded in with opacity. */
   .btn-primary::before {
     content: "";
     position: absolute;
@@ -77,7 +77,7 @@
     .btn-ghost:hover .btn-label::after { transform: scaleX(1); }
   }
 
-  /* ── Header (§5.1) ── */
+  /* ── Header ── */
   .site-header {
     position: fixed;
     inset-inline: 0;
@@ -122,7 +122,7 @@
   .mobile-sheet { transition: opacity var(--dur-panel) var(--ease-drawer), transform var(--dur-panel) var(--ease-drawer); }
   @starting-style { .mobile-sheet { opacity: 0; transform: translateY(12px); } }
 
-  /* ── Scroll progress (§5.17) ── */
+  /* ── Scroll progress ── */
   .scroll-progress {
     position: fixed;
     inset-inline: 0;
@@ -140,7 +140,7 @@
   /* It tracks the user's own scroll, so it keeps running when other motion is reduced. */
   html[data-motion="reduced"] .scroll-progress { animation-play-state: running !important; }
 
-  /* ── Marquee (§5.13) ── */
+  /* ── Marquee ── */
   .marquee {
     --marquee-gap: 3rem;
     display: flex;
@@ -164,7 +164,7 @@
   html[data-motion="reduced"] .marquee-track { animation: none; flex-wrap: wrap; justify-content: flex-start; min-width: 0; row-gap: 0.75rem; padding: 0; }
   html[data-motion="reduced"] .marquee-track[aria-hidden] { display: none; }
 
-  /* ── FAQ rows (§5.9): pill ↔ card radius as an opacity cross-fade; content via grid-rows. ── */
+  /* ── FAQ rows: pill ↔ card radius as an opacity cross-fade; content via grid-rows. ── */
   .faq-item { position: relative; isolation: isolate; }
   .faq-item::before, .faq-item::after {
     content: "";
@@ -182,7 +182,7 @@
   .faq-content { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur-ui) var(--ease-out); }
   @starting-style { .faq-content { grid-template-rows: 0fr; } }
 
-  /* ── Cursor glow (§5.4) ── */
+  /* ── Cursor glow ── */
   [data-cursor-glow] { position: relative; isolation: isolate; overflow: hidden; }
   [data-cursor-glow]::before {
     content: "";
@@ -206,7 +206,7 @@
     [data-cursor-glow][data-glow-on]::before { opacity: 1; }
   }
 
-  /* ── Footer ghost wordmark (§5.15): paper at 6%, clipped at the baseline by the slab edge. ── */
+  /* ── Footer ghost wordmark: paper at 6%, clipped at the baseline by the slab edge. ── */
   .ghost-wordmark {
     height: 0.7em;
     margin-top: clamp(40px, 6vw, 80px);

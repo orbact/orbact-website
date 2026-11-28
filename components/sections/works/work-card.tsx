@@ -10,7 +10,7 @@ import "../services/inner.css";
 
 const t = pagesUi.works;
 
-/** Work card (DESIGN.md §5.7): 16:10 media with the mandatory status badge, title, then a Service · Industry · Deliverables meta row. */
+/** Work card (DESIGN.md): 16:10 media with the mandatory status badge, title, then a Service · Industry · Deliverables meta row. */
 export function WorkCard({
   work,
   serviceLabels,

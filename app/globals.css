@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Hover only on fine pointers (DESIGN.md §6.5), so touch never gets sticky hover states. */
+/* Hover only on fine pointers (DESIGN.md), so touch never gets sticky hover states. */
 @custom-variant hover {
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -9,7 +9,7 @@
   }
 }
 
-/* ── Design tokens (DESIGN.md §3). Components use these, never raw values. ── */
+/* ── Design tokens (DESIGN.md). Components use these, never raw values. ── */
 @theme {
   /* colour */
   /* White, black, one neon orange, greys (user brief 2026-11-28). Orange is a signal, never a surface wash,
@@ -78,7 +78,7 @@
   --shadow-btn-ink: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 6px 16px -4px rgb(17 17 17 / 0.35);
   --shadow-ink-card: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.06);
 
-  /* motion (DESIGN.md §6) */
+  /* motion (DESIGN.md) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);

@@ -2,7 +2,7 @@ import { SectionHeader } from "@/components/ui/section-header";
 import type { HomePage, ProcessPhase } from "@/lib/content/types";
 import { ProcessStage } from "./process-stage";
 
-/** "How we work": ink slab with a notch tab, the six phases, and the rule callout (DESIGN.md §7 Home 5). */
+/** "How we work": ink slab with a notch tab, the six phases, and the rule callout (DESIGN.md Home 5). */
 export function Process({ copy, phases }: { copy: HomePage["process"]; phases: ProcessPhase[] }) {
   // The rule's first sentence carries the weight; the rest is its explanation.
   const at = copy.rule.indexOf(". ");

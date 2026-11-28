@@ -14,7 +14,7 @@ type ImgProps = {
 
 /**
  * Optimised <img> filling its positioned parent, built on the server with getImageProps, so the home page ships
- * no next/image client code (budget: DESIGN.md §8). Same srcset/sizes/AVIF output as <Image fill>.
+ * no next/image client code (budget: DESIGN.md). Same srcset/sizes/AVIF output as <Image fill>.
  */
 export function Img({ image, sizes, alt = image.alt, className, priority }: ImgProps) {
   const { props } = getImageProps({ src: image.src, alt, fill: true, sizes, ...(priority && { loading: "eager", fetchPriority: "high" }) });

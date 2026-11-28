@@ -3,7 +3,7 @@
 import { useRef, type HTMLAttributes, type PointerEvent } from "react";
 
 /**
- * Radial glow that follows a mouse pointer on this element only (DESIGN.md §5.4). Pointer coordinates are
+ * Radial glow that follows a mouse pointer on this element only (DESIGN.md). Pointer coordinates are
  * written at most once per frame as --mx/--my; the CSS pseudo moves with transform and fades with opacity.
  */
 export function CursorGlow(props: HTMLAttributes<HTMLDivElement>) {

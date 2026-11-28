@@ -9,7 +9,7 @@ export function isActivePath(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Desktop nav links with aria-current and a rose dot on the active route. */
+/** Desktop nav links with aria-current and an orange dot on the active route. */
 export function NavLinks({ links, className }: { links: NavLink[]; className?: string }) {
   const pathname = usePathname();
   return (

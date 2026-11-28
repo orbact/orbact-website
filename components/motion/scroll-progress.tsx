@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * 2px rose bar (DESIGN.md §5.17). CSS scroll-driven animation where supported; otherwise a passive,
+ * 2px orange bar (DESIGN.md). CSS scroll-driven animation where supported; otherwise a passive,
  * rAF-throttled listener writes --p. Hidden on pages shorter than two viewports.
  */
 export function ScrollProgress() {

@@ -6,7 +6,7 @@ import { useMediaQuery, useMotionLevel } from "@/lib/motion/hooks";
 const FIELD = 60;
 const MAX = 6;
 
-/** Pulls its child toward the pointer within a 60px field, max 6px. Fine pointer + full motion only (DESIGN.md §6.5). */
+/** Pulls its child toward the pointer within a 60px field, max 6px. Fine pointer + full motion only (DESIGN.md). */
 export function Magnetic({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLSpanElement>(null);
   const inner = useRef<HTMLSpanElement>(null);

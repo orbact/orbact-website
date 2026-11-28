@@ -39,7 +39,7 @@ export function legalDescription(page: LegalPage): string {
 }
 
 /**
- * Legal pages in Read mode (DESIGN.md §7): one 68ch column, a sticky table of contents from 1024px, the
+ * Legal pages in Read mode (DESIGN.md): one 68ch column, a sticky table of contents from 1024px, the
  * last-updated date, and a draft banner while the CMS document is not approved (the route also sets noindex).
  */
 export function LegalDocument({ page }: { page: LegalPage }) {

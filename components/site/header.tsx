@@ -9,7 +9,7 @@ import { MobileMenu } from "./mobile-menu";
 import { NavLinks } from "./nav-links";
 import { PaletteTrigger } from "./palette-trigger";
 
-/** Floating pill nav (DESIGN.md §5.1). Server-rendered; behaviour lives in small client islands. */
+/** Floating pill nav (DESIGN.md). Server-rendered; behaviour lives in small client islands. */
 export async function Header() {
   const { nav, primaryCta } = await getSiteSettings();
   return (

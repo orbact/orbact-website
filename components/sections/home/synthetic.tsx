@@ -44,7 +44,7 @@ export function SensorBoxes({ boxes, label, className }: { boxes: Box[]; label: 
   );
 }
 
-/** Synthetic agent run (§5.5): tool-call rows tick in, ending on "Awaiting approval" with a mint chip. */
+/** Synthetic agent run: tool-call rows tick in, ending on "Awaiting approval" with a review chip. */
 export function AgentLog() {
   const t = homeUi.agentRun;
   return (
@@ -81,7 +81,7 @@ const NODES = [
   { x: 16, y: 98 },
 ];
 
-/** Synthetic workflow (§5.5): four nodes in a loop, a pulse travelling the edges, the review node in mint. */
+/** Synthetic workflow: four nodes in a loop, a pulse travelling the edges, the review node highlighted. */
 export function FlowGraph() {
   const t = homeUi.flow;
   return (

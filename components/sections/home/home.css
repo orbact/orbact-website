@@ -1,5 +1,5 @@
 /*
- * Home sections (DESIGN.md §7 Home). Token-only; transform/opacity animation only, plus the listed exceptions
+ * Home sections (DESIGN.md Home). Token-only; transform/opacity animation only, plus the listed exceptions
  * (SVG stroke-dashoffset for detection boxes and ring arcs). Loops run only while [data-play] is set by the
  * Play island (on screen), and only under html[data-motion="full"]: reduced motion shows every final state.
  */
@@ -78,7 +78,7 @@
     background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--notch-fill, var(--color-paper)) 20px);
   }
 
-  /* ── Ink slabs (§4): full-bleed minus margin, notch tab on the top edge ── */
+  /* ── Ink slabs: full-bleed minus margin, notch tab on the top edge ── */
   .slab {
     position: relative;
     margin-inline: 12px;
@@ -105,7 +105,7 @@
     white-space: nowrap;
   }
 
-  /* ── Bento (§5.5) ── */
+  /* ── Bento ── */
   .bento { display: grid; gap: 16px; }
   @media (min-width: 768px) { .bento { gap: 20px; } }
   @media (min-width: 1024px) {
@@ -147,7 +147,7 @@
   .det-box { stroke-dasharray: 1; stroke-dashoffset: 0; }
   @media (max-width: 639px) { .det-label { scale: 1.8; } }
 
-  /* ── Process (§6.4) ── */
+  /* ── Process ── */
   .proc { display: grid; gap: 24px; }
   /* Layout lives here, not in utilities: the pin-mode rule below must be able to override it. */
   /* relative: the cards' sr-only labels must be clipped by the phone scroller, not stretch the page. */
@@ -239,14 +239,6 @@
   }
   .work-arrow { transition: transform var(--dur-hover) var(--ease-out); }
 
-  /* ── CTA card ── */
-  .cta-field {
-    background:
-      radial-gradient(60% 70% at 78% 18%, color-mix(in srgb, var(--color-accent) 48%, transparent), transparent 70%),
-      radial-gradient(50% 60% at 12% 88%, color-mix(in srgb, var(--color-accent-soft) 34%, transparent), transparent 70%),
-      radial-gradient(55% 45% at 50% 105%, color-mix(in srgb, var(--color-steel) 55%, transparent), transparent 70%),
-      var(--color-paper-sunk);
-  }
 }
 
 /* ── Entrance (once, CSS-only so it runs before hydration; full motion only) ── */
@@ -281,7 +273,7 @@ html[data-motion="full"] .agent-log[data-play] .wait-dot::after { animation: pin
   100% { opacity: 0; transform: scale(1.6); }
 }
 
-/* Workflow pulse: one 3.2s cycle; the Review node lights mint when the pulse reaches it. */
+/* Workflow pulse: one 3.2s cycle; the Review node lights up when the pulse reaches it. */
 html[data-motion="full"] .flow[data-play] .flow-pulse { animation: flow-pulse 3.2s linear infinite; }
 html[data-motion="full"] .flow[data-play] .flow-review-glow { animation: flow-review 3.2s linear infinite; }
 html[data-motion="full"] .flow .flow-pulse { opacity: 0; }
@@ -317,7 +309,7 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   html.js .work-card:hover .work-media[data-revealed] img { transform: scale(1.03); }
 }
 
-/* Statement word scrub (§6.4): each word 0.5 → 1 while the heading's top travels from 80% to 30% of the viewport.
+/* Statement word scrub: each word 0.5 → 1 while the heading's top travels from 80% to 30% of the viewport.
    0.5 keeps unrevealed words at ~3.5:1 on paper (display size needs 3:1); 0.16 was 1.4:1. */
 @supports (animation-timeline: view()) {
   html[data-motion="full"] .scroll-words { view-timeline-name: --words; }
@@ -390,14 +382,14 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
     border-radius: var(--radius-card);
     background: var(--color-surface);
     box-shadow: var(--shadow-2);
-    transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+    transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out);
   }
   .fact-card[data-lead] { background: var(--color-accent); color: var(--color-ink); }
   @media (min-width: 640px) { .fact-card { min-height: 17rem; } }
   @media (min-width: 1024px) {
     .facts-fan { display: flex; justify-content: center; padding-block: 24px; }
     .fact-card { width: 18rem; margin-inline: -8px; rotate: var(--rot); translate: 0 var(--lift); }
-    .fact-card:hover { z-index: 2; rotate: 0deg; translate: 0 -14px; box-shadow: var(--shadow-3); }
+    .fact-card:hover { z-index: 2; rotate: 0deg; translate: 0 -14px; }
   }
 
   .band-icon {
@@ -421,7 +413,7 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
     animation-range: entry 0% cover 45%;
   }
 }
-@keyframes reel-grow { from { scale: 0.86; border-radius: 56px; } }
+@keyframes reel-grow { from { scale: 0.86; } }
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
 @keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }
 

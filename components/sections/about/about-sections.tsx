@@ -3,7 +3,6 @@ import { PageField } from "@/components/motion/circuit-field";
 import { WordReveal } from "@/components/motion/word-reveal";
 import { RING_PATH } from "@/components/site/logo";
 import { SmartImage } from "@/components/ui/smart-image";
-import { Tag } from "@/components/ui/tag";
 import type { AboutPage, ImageRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { HeroWords } from "../services/page-parts";
@@ -89,7 +88,6 @@ export function Philosophy({ philosophy, backdrop }: { philosophy: AboutPage["ph
         </div>
       )}
       <div className="container-site section-y flex flex-col items-start gap-10">
-        <Tag tone="ink">{t.philosophy}</Tag>
         <WordReveal as="blockquote" text={philosophy.quote} className="display-face max-w-[18ch] text-display" />
         <p className="text-lead max-w-[52ch] text-fog lg:ml-[41.666%]">{philosophy.body}</p>
       </div>
@@ -115,7 +113,7 @@ export function FounderCard({ name, role, note, image }: { name: string; role: s
             <div aria-hidden className="absolute inset-0 bg-(image:--grad-hero) opacity-40 blur-[40px]" />
             <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-[12%] text-accent">
               <path d={RING_PATH} fill="currentColor" />
-              {/* The gap is where the person sits (DESIGN.md §1). */}
+              {/* The gap is where the person sits (DESIGN.md). */}
               <circle cx="47" cy="47" r="9" className="fill-steel" />
             </svg>
             <span aria-hidden className="display-face-xl absolute inset-0 grid place-items-center text-display leading-none text-paper">
@@ -133,7 +131,7 @@ export function FounderCard({ name, role, note, image }: { name: string; role: s
   );
 }
 
-/** Raycast-style roster of the internal agents with status chips (DESIGN.md §7 About). */
+/** Raycast-style roster of the internal agents with status chips (DESIGN.md About). */
 export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
   const assisting = agents.some((a) => a.status === "assisting");
   // e.g. "2 assisting · 5 in development"; statuses with no agents are left out.

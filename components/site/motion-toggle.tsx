@@ -5,7 +5,7 @@ import { ui } from "@/lib/i18n";
 import { useMotionForced, useMotionLevel } from "@/lib/motion/hooks";
 import { setMotionPreference } from "@/lib/motion/level";
 
-/** Site-level "Reduce motion" switch (DESIGN.md §6.6, WCAG 2.2.2). Persists to localStorage and updates live. */
+/** Site-level "Reduce motion" switch (DESIGN.md, WCAG 2.2.2). Persists to localStorage and updates live. */
 export function MotionToggle() {
   const hintId = useId();
   const reduced = useMotionLevel() === "reduced";

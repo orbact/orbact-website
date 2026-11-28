@@ -5,7 +5,7 @@ import { useMotionLevel } from "@/lib/motion/hooks";
 import { cn } from "@/lib/utils";
 
 /**
- * True-fact counter (DESIGN.md §5.14). The final value is in the server HTML and in an sr-only copy;
+ * True-fact counter (DESIGN.md). The final value is in the server HTML and in an sr-only copy;
  * the visible digits count up once in view (1.2s ease-out) and stay static under reduced motion.
  */
 export function Counter({ value, suffix, className }: { value: number; suffix?: string; className?: string }) {

@@ -8,7 +8,7 @@ import type { HomePage, Service, Work } from "@/lib/content/types";
 import { Img } from "./img";
 import { homeUi } from "./strings";
 
-/** Selected work (DESIGN.md §5.7): three CMS works; a snap carousel below 1024px with a visible peek. */
+/** Selected work (DESIGN.md): three CMS works; a snap carousel below 1024px with a visible peek. */
 export function Works({ copy, works, services }: { copy: HomePage["works"]; works: Work[]; services: Service[] }) {
   const t = homeUi.works;
   const name = (slug: string) => services.find((s) => s.slug === slug)?.shortTitle ?? slug;

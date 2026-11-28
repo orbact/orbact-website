@@ -2,7 +2,7 @@ import { CircleAlert } from "lucide-react";
 import type { ComponentProps, LabelHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-/** Form primitives (DESIGN.md §5.10). Labels are always visible; errors are icon + text linked via aria-describedby. */
+/** Form primitives (DESIGN.md). Labels are always visible; errors are icon + text linked via aria-describedby. */
 
 const fieldBase = cn(
   "w-full border border-line bg-paper-sunk text-body text-ink transition-colors duration-(--dur-hover) placeholder:text-graphite",

@@ -6,7 +6,7 @@ import { MessageSquareText, X } from "lucide-react";
 import { ui } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-// The panel, its logic and Turnstile load on first open (DESIGN.md §8: chat is lazy on launcher click).
+// The panel, its logic and Turnstile load on first open (DESIGN.md: chat is lazy on launcher click).
 const ChatPanel = dynamic(() => import("./chat-panel"), { ssr: false });
 
 /** Always-present launcher; also opened by the "orbact:open-chat" event (⌘K palette, home CTA). */

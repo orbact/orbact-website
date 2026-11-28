@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { useGsapEffect, useHeavyMotion, useMediaQuery } from "@/lib/motion/hooks";
 
 /**
- * Pins "How they connect" and assembles the layer diagram as you scroll (DESIGN.md §6.4 layer diagram pin):
+ * Pins "How they connect" and assembles the layer diagram as you scroll (DESIGN.md layer diagram pin):
  * foundation, then Automation, Agents, the human checkpoint and Robotics, each lighting its connector and
  * its step in the example chain. ≥1024 + heavy motion only; everywhere else the server markup is the static diagram.
  */

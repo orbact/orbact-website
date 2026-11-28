@@ -4,7 +4,7 @@ import { useRef, type ReactNode } from "react";
 import { useGsapEffect, useHeavyMotion, useMediaQuery } from "@/lib/motion/hooks";
 
 /**
- * Roadmap progress line (DESIGN.md §7 About): the line draws across the three stages as the section scrolls by,
+ * Roadmap progress line (DESIGN.md About): the line draws across the three stages as the section scrolls by,
  * lighting each later stage as it arrives. ≥1024 + heavy motion only; otherwise the server markup is the static line.
  */
 export function RoadmapScrub({ children }: { children: ReactNode }) {

@@ -3,7 +3,6 @@ import { ClipReveal } from "@/components/motion/reveal";
 import { RING_PATH } from "@/components/site/logo";
 import { Card } from "@/components/ui/card";
 import { SmartImage } from "@/components/ui/smart-image";
-import { Tag } from "@/components/ui/tag";
 import { VideoLoop } from "@/components/ui/video-loop";
 import type { Service, VideoRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
@@ -20,7 +19,7 @@ function span(i: number, n: number) {
 }
 
 /**
- * One service (DESIGN.md §7 Services): tagline, H2, intro, capabilities, tools, outcomes, callout and media.
+ * One service (DESIGN.md Services): tagline, H2, intro, capabilities, tools, outcomes, callout and media.
  * Robotics is the page's one committed ink slab; the other layers alternate paper and sunk bands.
  */
 export function ServiceSection({ service, index, video }: { service: Service; index: number; video?: VideoRef }) {
@@ -46,7 +45,6 @@ export function ServiceSection({ service, index, video }: { service: Service; in
       <div className="container-site section-y">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
           <div className={cn("flex flex-col items-start gap-5 lg:col-span-6", flip && "lg:order-2 lg:col-start-7")}>
-            <Tag tone={ink ? "ink" : "light"}>{service.shortTitle}</Tag>
             <h2 id={headingId} className="face-h2 text-h2">
               {service.title}
             </h2>

@@ -1,4 +1,4 @@
-/* Nav and footer stay put while the root cross-fades (DESIGN.md §6.5). The footer is the layout's sibling of #main. */
+/* Nav and footer stay put while the root cross-fades (DESIGN.md). The footer is the layout's sibling of #main. */
 .site-header { view-transition-name: site-header; }
 #main ~ footer { view-transition-name: site-footer; }
 

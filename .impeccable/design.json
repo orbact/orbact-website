@@ -1,0 +1,546 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T00:00:00Z",
+  "title": "Design System: Orbact",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Neon Signal Orange",
+        "canonical": "#FF5C00",
+        "tonalRamp": [
+          "#3D1300",
+          "#6B2400",
+          "#973300",
+          "#B84100",
+          "#E05000",
+          "#FF5C00",
+          "#FF8A3D",
+          "#FFD2B3"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Signal Orange, Ink Weight",
+        "canonical": "#B84100",
+        "tonalRamp": [
+          "#3D1300",
+          "#6B2400",
+          "#973300",
+          "#B84100",
+          "#E05000",
+          "#FF5C00",
+          "#FF8A3D",
+          "#FFD2B3"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Signal Orange, Soft",
+        "canonical": "#FF8A3D",
+        "tonalRamp": [
+          "#3D1300",
+          "#6B2400",
+          "#973300",
+          "#B84100",
+          "#E05000",
+          "#FF5C00",
+          "#FF8A3D",
+          "#FFD2B3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Instrument Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Raised Black",
+        "canonical": "#0E0E0E",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Black Hairline",
+        "canonical": "#262626",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Catalogue Grey",
+        "canonical": "#F2F2F2",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Grey",
+        "canonical": "#E8E8E8",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#FFFFFF"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Light Hairline",
+        "canonical": "#E2E2E2",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "canonical": "#E4E4E4",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#555555",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "canonical": "#8C8C8C",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      },
+      "fog": {
+        "role": "neutral",
+        "displayName": "Fog",
+        "canonical": "#A3A3A3",
+        "tonalRamp": [
+          "#000000",
+          "#0E0E0E",
+          "#262626",
+          "#555555",
+          "#8C8C8C",
+          "#A3A3A3",
+          "#E2E2E2",
+          "#F2F2F2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Home hero headline only; capped at 6rem."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page-hero H1s, the statement sentence, closing CTA title, About philosophy quote."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, work and phase titles; marquee tool names."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraphs at 40-46ch, Graphite on light, Fog on black."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 52-56ch."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Button labels, card body, fact captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status pills, tabs, badges, field labels, metadata."
+      },
+      "mono-num": {
+        "displayName": "Mono numeral",
+        "purpose": "Phase ordinals and fact numbers; tabular."
+      },
+      "mono-terminal": {
+        "displayName": "Mono terminal",
+        "purpose": "Console terminal, deck code card, telemetry values."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Footer ghost wordmark at 6% paper on black, capped at 20vw."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-1",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(17 17 17 / 0.04), 0 4px 12px rgb(17 17 17 / 0.04)",
+        "purpose": "Rest lift: secondary and icon buttons, nav pill, FAQ rows."
+      },
+      {
+        "name": "shadow-2",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.9), 0 1px 2px rgb(17 17 17 / 0.04), 0 4px 12px rgb(17 17 17 / 0.04), 0 16px 40px -12px rgb(17 17 17 / 0.12)",
+        "purpose": "Card lift: white cards, status pills, fact cards."
+      },
+      {
+        "name": "shadow-3",
+        "value": "0 24px 64px -16px rgb(17 17 17 / 0.22), 0 2px 6px rgb(17 17 17 / 0.06)",
+        "purpose": "Float: scrolled nav, statement deck cards, hovered fact card."
+      },
+      {
+        "name": "shadow-btn-ink",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.16), 0 6px 16px -4px rgb(17 17 17 / 0.35)",
+        "purpose": "Black primary pill, checked segmented option."
+      },
+      {
+        "name": "shadow-ink-card",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(255 255 255 / 0.06)",
+        "purpose": "Hairline separation for cards and icon buttons on black."
+      },
+      {
+        "name": "grad-ink-sheen",
+        "value": "linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 40%)",
+        "purpose": "Top sheen on raised black cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Default for UI feedback and entrances."
+      },
+      {
+        "name": "ease-in-out",
+        "value": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "purpose": "On-screen movement and morphs."
+      },
+      {
+        "name": "ease-drawer",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Nav hide/show, sheets, panels."
+      },
+      {
+        "name": "ease-editorial",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Reveals, image clips, hero entrance."
+      },
+      {
+        "name": "dur-press",
+        "value": "120ms",
+        "purpose": "Press scale 0.97."
+      },
+      {
+        "name": "dur-hover",
+        "value": "180ms",
+        "purpose": "Hover colour, glow, underline."
+      },
+      {
+        "name": "dur-ui",
+        "value": "220ms",
+        "purpose": "Toggles, accordion, tabs."
+      },
+      {
+        "name": "dur-panel",
+        "value": "280ms",
+        "purpose": "Nav, mobile sheet, chat panel."
+      },
+      {
+        "name": "dur-page",
+        "value": "360ms",
+        "purpose": "View-transition cross-fade with 8px rise."
+      },
+      {
+        "name": "dur-reveal",
+        "value": "700ms",
+        "purpose": "Section reveals (16px rise, 40ms stagger) and clip reveals."
+      },
+      {
+        "name": "dur-hero",
+        "value": "1100ms",
+        "purpose": "First hero entrance, once."
+      },
+      {
+        "name": "scroll-timelines",
+        "value": "reel-grow (scale 0.86 to 1, entry 0% to cover 45%); deck-burst (entry 0% to cover 35%); scroll-words (opacity 0.5 to 1)",
+        "purpose": "CSS scroll-driven, full motion only; settled state otherwise."
+      },
+      {
+        "name": "parallax",
+        "value": "speed 0.85 gives +/-75px, capped at +/-80px; >=1024px and fine pointer",
+        "purpose": "GSAP scrub, heavy motion only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "480px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1536px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Black pill for the decision; magnetic on primary CTAs.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><span>Start a project</span><svg class=\"ds-arrow\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:.5rem;height:48px;padding:0 22px;border:0;border-radius:9999px;font:560 0.9375rem/1 'Mona Sans',system-ui,sans-serif;cursor:pointer;transition:transform 120ms cubic-bezier(.23,1,.32,1)}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #ff5c00;outline-offset:2px}.ds-btn-primary{background:#000;color:#f2f2f2;box-shadow:inset 0 1px 0 rgb(255 255 255/.16),0 6px 16px -4px rgb(17 17 17/.35)}.ds-btn-primary::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(120% 100% at 50% 130%,rgb(255 92 0/.6),transparent 70%);opacity:0;transition:opacity 180ms cubic-bezier(.23,1,.32,1)}.ds-btn-primary:hover::before{opacity:1}.ds-arrow{transition:transform 180ms cubic-bezier(.23,1,.32,1)}.ds-btn:hover .ds-arrow{transform:translateX(2px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White pill with rest lift; the quiet alternative.",
+      "html": "<button class=\"ds-btn2\">Explore services</button>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:0;border-radius:9999px;background:#fff;color:#000;font:560 0.9375rem/1 'Mona Sans',system-ui,sans-serif;box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 1px 2px rgb(17 17 17/.04),0 4px 12px rgb(17 17 17/.04);cursor:pointer;transition:transform 180ms cubic-bezier(.23,1,.32,1)}.ds-btn2:hover{transform:translateY(-1px)}.ds-btn2:active{transform:scale(.97)}.ds-btn2:focus-visible{outline:2px solid #ff5c00;outline-offset:2px}"
+    },
+    {
+      "name": "Orange Button on Ink",
+      "kind": "button",
+      "refersTo": "button-primary-on-ink",
+      "description": "The next action on a black panel: Approve, the project CTA.",
+      "html": "<div class=\"ds-ink-wrap\"><button class=\"ds-btn-or\">Approve</button></div>",
+      "css": ".ds-ink-wrap{background:#000;padding:24px;border-radius:28px}.ds-btn-or{min-height:44px;padding:0 22px;border:0;border-radius:9999px;background:#ff5c00;color:#000;font:600 0.9375rem/1 'Mona Sans',system-ui,sans-serif;cursor:pointer;transition:scale 120ms cubic-bezier(.23,1,.32,1)}.ds-btn-or:active{scale:.97}.ds-btn-or:focus-visible{outline:2px solid #e4e4e4;outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Sunk-grey well that turns white on focus; label always visible.",
+      "html": "<label class=\"ds-label\">Email<input class=\"ds-input\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-label{display:flex;flex-direction:column;gap:8px;font:560 0.8125rem/1.4 'Mona Sans',system-ui,sans-serif;color:#000}.ds-input{height:48px;padding:0 16px;border:1px solid #e2e2e2;border-radius:14px;background:#e8e8e8;color:#000;font:400 1.0625rem/1.62 'Mona Sans',system-ui,sans-serif;transition:background-color 180ms cubic-bezier(.23,1,.32,1)}.ds-input::placeholder{color:#555}.ds-input:focus{background:#fff}.ds-input:focus-visible{outline:2px solid #ff5c00;outline-offset:2px}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "White pill with an orange dot; hero service pills and live status.",
+      "html": "<span class=\"ds-pill\"><span class=\"ds-dot\"></span>Agentic AI</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:9999px;background:#fff;color:#000;font:560 0.8125rem/1.4 'Mona Sans',system-ui,sans-serif;box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 1px 2px rgb(17 17 17/.04),0 4px 12px rgb(17 17 17/.04),0 16px 40px -12px rgb(17 17 17/.12)}.ds-dot{width:8px;height:8px;border-radius:9999px;background:#ff5c00}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 28px card with card lift.",
+      "html": "<div class=\"ds-card\"><h3>Agentic AI</h3><p>Agents that reason over your tools, with a person approving the step that matters.</p></div>",
+      "css": ".ds-card{max-width:360px;padding:32px;border-radius:28px;background:#fff;color:#000;box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 1px 2px rgb(17 17 17/.04),0 4px 12px rgb(17 17 17/.04),0 16px 40px -12px rgb(17 17 17/.12);font-family:'Mona Sans',system-ui,sans-serif}.ds-card h3{margin:0 0 12px;font-size:1.75rem;font-weight:580;letter-spacing:-.018em;line-height:1.18}.ds-card p{margin:0;font-size:.9375rem;line-height:1.5;color:#555}"
+    },
+    {
+      "name": "Ink Card",
+      "kind": "card",
+      "refersTo": "card-ink",
+      "description": "Raised black card on a black slab: hairline inset plus top sheen, mono ordinal.",
+      "html": "<div class=\"ds-slab\"><div class=\"ds-icard\"><p class=\"ds-num\">01</p><h3>Discover</h3><p>Understand the business, its processes and constraints.</p></div></div>",
+      "css": ".ds-slab{background:#000;padding:24px;border-radius:36px}.ds-icard{padding:32px;border-radius:28px;background:#0e0e0e linear-gradient(180deg,rgb(255 255 255/.06),transparent 40%);color:#f2f2f2;box-shadow:inset 0 1px 0 rgb(255 255 255/.06),0 0 0 1px rgb(255 255 255/.06);font-family:'Mona Sans',system-ui,sans-serif}.ds-num{margin:0 0 12px;font:500 3rem/1 'Martian Mono',ui-monospace,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.ds-icard h3{margin:0 0 8px;font-size:1.75rem;font-weight:580;letter-spacing:-.018em}.ds-icard p:last-child{margin:0;font-size:.9375rem;line-height:1.5;color:#a3a3a3}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Floating blurred-white pill nav with active dot, keycap and black CTA.",
+      "html": "<nav class=\"ds-nav\"><strong>Orbact</strong><a class=\"ds-on\" href=\"#\">Services</a><a href=\"#\">Works</a><a href=\"#\">About</a><kbd>⌘K</kbd><a class=\"ds-cta\" href=\"#\">Start a project</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;max-width:760px;height:56px;padding:0 8px 0 20px;border-radius:9999px;background:rgb(255 255 255/.72);backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgb(255 255 255/.9),0 1px 2px rgb(17 17 17/.04),0 4px 12px rgb(17 17 17/.04);font:500 0.9375rem/1 'Mona Sans',system-ui,sans-serif}.ds-nav strong{margin-right:auto;font-weight:700}.ds-nav a{color:#555;text-decoration:none;position:relative;transition:color 180ms cubic-bezier(.23,1,.32,1)}.ds-nav a:hover,.ds-nav a.ds-on{color:#000}.ds-nav a.ds-on::after{content:'';position:absolute;left:50%;bottom:-8px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#ff5c00}.ds-nav kbd{padding:2px 6px;border-radius:6px;box-shadow:inset 0 0 0 1px #e2e2e2;font:400 .75rem 'Martian Mono',monospace;color:#555}.ds-nav a.ds-cta{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:9999px;background:#000;color:#f2f2f2}.ds-nav a:focus-visible{outline:2px solid #ff5c00;outline-offset:2px}"
+    },
+    {
+      "name": "Console Step",
+      "kind": "custom",
+      "refersTo": "console-tab-active",
+      "description": "Orbact Console step row: mono step code, title, play key; the active row is washed in orange.",
+      "html": "<div class=\"ds-con\"><div class=\"ds-step\"><span class=\"ds-code\">HARDWARE</span><span>Camera and light</span><button class=\"ds-play\" aria-label=\"Play\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 4v16l13-8z\"/></svg></button></div><div class=\"ds-step ds-active\"><span class=\"ds-code\">AI</span><span>Vision model</span><button class=\"ds-play\" aria-label=\"Play\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M7 4v16l13-8z\"/></svg></button></div></div>",
+      "css": ".ds-con{display:flex;flex-direction:column;gap:6px;width:300px;padding:14px;border-radius:22px;background:#0e0e0e;box-shadow:inset 0 0 0 1px #262626;color:#fff;font:560 .9375rem/1.3 'Mona Sans',system-ui,sans-serif}.ds-step{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:14px;transition:background-color 220ms cubic-bezier(.23,1,.32,1)}.ds-step>span:nth-child(2){flex:1}.ds-code{width:4.25rem;padding:3px 0;border-radius:6px;background:#000;box-shadow:inset 0 0 0 1px #262626;font:400 .5625rem 'Martian Mono',monospace;letter-spacing:.06em;text-align:center;color:#a3a3a3}.ds-active{background:rgb(255 92 0/.14);box-shadow:inset 0 0 0 1px rgb(255 92 0/.45)}.ds-active .ds-code{background:#ff5c00;color:#000;box-shadow:none}.ds-play{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:9999px;background:#fff;color:#000;cursor:pointer;transition:background-color 180ms cubic-bezier(.23,1,.32,1)}.ds-play:hover{background:#ff5c00}.ds-play:focus-visible{outline:2px solid #e4e4e4;outline-offset:2px}"
+    },
+    {
+      "name": "Signal Band",
+      "kind": "custom",
+      "refersTo": "signal-band",
+      "description": "The one drenched orange band: headline and text-only tool names.",
+      "html": "<section class=\"ds-band\"><h2>Tools we work with.</h2><p class=\"ds-tools\"><span>ROS 2</span><span>OpenCV</span><span>LangGraph</span><span>n8n</span></p></section>",
+      "css": ".ds-band{padding:56px 48px;border-radius:36px;background:#ff5c00;color:#000;font-family:'Mona Sans',system-ui,sans-serif}.ds-band h2{margin:0 0 32px;font-size:3.5rem;font-weight:600;letter-spacing:-.032em;line-height:1.04}.ds-tools{display:flex;flex-wrap:wrap;gap:12px 48px;margin:0;font-size:1.75rem;font-weight:580;letter-spacing:-.018em}.ds-tools span{transition:color 180ms cubic-bezier(.23,1,.32,1)}.ds-tools span:hover{color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Live Console in the Launch Catalogue",
+    "overview": "Orbact shows engineering at work. The page is an airy, light launch catalogue: a cool grey ground (`paper`), white lifted panels, big wide-set headlines and generous section spacing. Set into that flow are black instrument panels where the work happens: the Orbact Console hero (a robot cell, a terminal and a supervisor panel running one job), the process slab, the robotics slab, the project CTA card and the footer. One neon orange is the only colour on the page. It marks the live thing: the active step, the highlight bar behind \"Engineered.\", the progress segment, the switch that is on, the button to press next. It drenches a surface exactly once, in the \"Tools we work with\" band.\n\nPhotography and footage are graded to monochrome so orange stays the only hue in any frame. Depth is soft: white panels lift on layered, low-opacity shadows; black panels separate with hairline insets. Every interactive thing is a pill; every container is a big soft-radius slab. Mono type appears only where a machine would print it: terminal lines, telemetry, step codes and numerals.\n\nMotion explains the system rather than decorating it. The console acts each step out (arm, terminal, agent panel, then the human Approve); circuit-field canvases trace orange signals across a dot grid behind page heroes; scroll timelines grow the media reel, burst the statement deck and scrub the statement's words in. Everything resolves to a complete, readable settled state under reduced motion (the `data-motion=\"reduced\"` attribute on `<html>`), and loops run only while on screen.\n\nThe world refuses both the dark neon-glow AI landing page and the headline-over-three-cards template.",
+    "keyCharacteristics": [
+      "Light base (`paper` #F2F2F2 ground, `surface` #FFFFFF panels) with black (#000) instrument panels.",
+      "One signal colour, neon orange #FF5C00; one drenched orange band per page.",
+      "Monochrome photography and footage (`.media-mono`: grayscale + 1.06 contrast).",
+      "Mona Sans at wide widths (wdth 104–125) with tight negative tracking; Martian Mono only for machine text and numerals.",
+      "Pills for every control; 20–36px radii for containers.",
+      "Soft layered shadows on light; hairline insets on black. No hard offset shadows.",
+      "Explanatory motion with a full reduced-motion settled state."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Orange is the only chroma on the page. It marks what is live, active, next or focused. It is a signal-sized area (bar, dot, segment, active row, one button), never a flat section wash, with one exception per page: the drenched \"Tools we work with\" band. Orange may also glow as a soft radial light behind a subject on black (the robotics slab) or faintly behind a page-hero headline (`--grad-hero`, 10%).",
+        "section": "colors"
+      },
+      {
+        "name": "The Monochrome Footage Rule",
+        "body": "Every photo and video sits inside `.media-mono` (a static `grayscale(1) contrast(1.06)` filter, never animated). If a frame shows a colour other than orange, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Small Orange Text Rule",
+        "body": "Orange text under 24px on paper or white uses Signal Orange, Ink Weight (#B84100). Full #FF5C00 text is for black surfaces and display sizes.",
+        "section": "colors"
+      },
+      {
+        "name": "The Wide Grotesque Rule",
+        "body": "Headings are Mona Sans set wide (wdth 104–115) and tight (-0.018em to -0.04em), weight 580–640, `text-wrap: balance`. Never a system display face, never a light weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Machine Rule",
+        "body": "Martian Mono appears only for terminal lines, telemetry, step codes and numerals. Never for headings, body or button labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Eyebrow Rule",
+        "body": "No kicker or eyebrow label above a heading. `SectionHeader` accepts a CMS `tag` for compatibility and does not render it. A heading opens its section on its own.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Lift Rule",
+        "body": "Shadows are blurred, low-opacity and layered. No hard offset shadows, no coloured glows as elevation.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Hairline on Black Rule",
+        "body": "On black, depth comes from #0E0E0E raised fills and 1px #262626 insets, not from shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page ground Catalogue Grey (#F2F2F2) with white panels, and reserve Instrument Black (#000000) slabs for instruments: console, process, robotics, project CTA, footer.",
+      "**Do** use Neon Signal Orange (#FF5C00) only for what is live, active, next or focused, and drench exactly one band per page.",
+      "**Do** put every photo and video inside `.media-mono` so orange stays the only colour in a frame.",
+      "**Do** use Signal Orange, Ink Weight (#B84100) for orange text under 24px on light grounds.",
+      "**Do** set headings in Mona Sans wide (wdth 104–115) and tight (-0.018em to -0.04em); keep Display XL at or under 6rem.",
+      "**Do** use pills for every control and 20–36px radii for containers, stepping down as they nest.",
+      "**Do** lift light surfaces with `--shadow-1/2/3` and separate black surfaces with `--shadow-ink-card` hairlines.",
+      "**Do** add a token to `app/globals.css` before using a new colour, size, radius or shadow in a component.",
+      "**Do** give every motion a settled state under `data-motion=\"reduced\"`, and run loops only while on screen.",
+      "**Do** label illustrative demos as illustrative, mark seeded works with a Concept or Sample badge, and show tool names as text."
+    ],
+    "donts": [
+      "**Don't** introduce a second hue, or use orange as a large flat fill outside the one band (radial glows behind a subject on black are part of the world).",
+      "**Don't** put a kicker or eyebrow label above a heading.",
+      "**Don't** use gradient text.",
+      "**Don't** use Martian Mono for headings, body copy or button labels.",
+      "**Don't** use hard offset shadows or coloured glow as elevation.",
+      "**Don't** show colour photography or vendor logos.",
+      "**Don't** animate width, height, top, left, box-shadow or filter outside the listed exceptions, and don't animate keyboard-initiated UI.",
+      "**Don't** add inline scripts or style systems that need them; pages render under a nonce CSP (`script-src 'nonce-…' 'strict-dynamic'`).",
+      "**Don't** show invented clients, metrics or testimonials, or imply full autonomy: a person approves the step that matters."
+    ]
+  }
+}

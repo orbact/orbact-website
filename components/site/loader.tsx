@@ -6,7 +6,7 @@ import "./loader.css";
 const loaderScript = `try{var d=document.documentElement,k="orbact-loaded";if(d.getAttribute("data-motion")==="full"&&!sessionStorage.getItem(k))d.setAttribute("data-loader","");sessionStorage.setItem(k,"1")}catch(e){}`;
 
 /**
- * First-visit loader (DESIGN.md §5.16): the ring draws, its gap opens (700ms), then the overlay fades (300ms).
+ * First-visit loader (DESIGN.md): the ring draws, its gap opens (700ms), then the overlay fades (300ms).
  * Pure CSS once shown. pointer-events: none and no text, so the page underneath paints (and counts for LCP)
  * from the first frame. Skipped under reduced motion and Save-Data (both resolve to data-motion="reduced").
  */

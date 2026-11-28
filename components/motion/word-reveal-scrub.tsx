@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { useGsapEffect, useMotionLevel } from "@/lib/motion/hooks";
 
-/** Hidden marker inside a WordReveal; scrubs its parent's words 0.16 → 1 between 80% and 30% of the viewport. */
+/** Hidden marker inside a WordReveal; scrubs its parent's words 0.5 → 1 (legible from the start) between 80% and 30% of the viewport. */
 export function WordRevealScrub() {
   const ref = useRef<HTMLSpanElement>(null);
   const parent = useRef<HTMLElement | null>(null);
@@ -17,7 +17,7 @@ export function WordRevealScrub() {
   useGsapEffect(parent, full, ({ gsap }, el) => {
     gsap.fromTo(
       el.querySelectorAll("[data-word]"),
-      { opacity: 0.16 },
+      { opacity: 0.5 },
       {
         opacity: 1,
         ease: "none",

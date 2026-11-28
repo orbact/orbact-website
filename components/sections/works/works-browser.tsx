@@ -12,7 +12,7 @@ type Option = { value: string; label: string };
 export type WorkItem = { slug: string; services: string[]; industry: string; card: ReactNode };
 const matches = matchesFilters;
 
-/** One facet as native radios styled as pills (DESIGN.md §5.8): arrow keys, labels and counts come for free. */
+/** One facet as native radios styled as pills (DESIGN.md): arrow keys, labels and counts come for free. */
 function Facet({
   name,
   legend,

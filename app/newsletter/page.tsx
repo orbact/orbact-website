@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: ui.newsletterPages.statusTitle, robot
 
 const t = ui.newsletterPages;
 const states = {
-  confirmed: { Icon: CircleCheck, tone: "mint", ...t.states.confirmed },
+  confirmed: { Icon: CircleCheck, tone: "steel", ...t.states.confirmed },
   unsubscribed: { Icon: MailX, tone: "plain", ...t.states.unsubscribed },
   invalid: { Icon: Link2Off, tone: "plain", ...t.states.invalid },
 } as const;

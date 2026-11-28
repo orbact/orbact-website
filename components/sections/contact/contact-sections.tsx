@@ -2,7 +2,6 @@ import { ArrowUpRight, Mail } from "lucide-react";
 import { PageField } from "@/components/motion/circuit-field";
 import type { ReactNode } from "react";
 import { RING_PATH } from "@/components/site/logo";
-import { Tag } from "@/components/ui/tag";
 import type { ContactPage, SiteSettings } from "@/lib/content/types";
 import { ui } from "@/lib/i18n";
 import { pagesUi } from "../services/strings";
@@ -10,7 +9,7 @@ import { pagesUi } from "../services/strings";
 const t = pagesUi.contact;
 
 /**
- * Operate mode (DESIGN.md §7 Contact): calm and task-first. The form follows the intro in the DOM, so on phones
+ * Operate mode (DESIGN.md Contact): calm and task-first. The form follows the intro in the DOM, so on phones
  * and for keyboard users it comes before the details; on desktop it holds the right column.
  */
 export function ContactLayout({ page, site, form }: { page: ContactPage; site: SiteSettings; form: ReactNode }) {
@@ -19,7 +18,6 @@ export function ContactLayout({ page, site, form }: { page: ContactPage; site: S
       <PageField />
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-16">
         <div className="flex flex-col items-start gap-6 lg:col-span-5">
-          <Tag>{page.hero.tag}</Tag>
           <h1 id="contact-title" className="display-face text-display">
             {page.hero.title}
           </h1>
