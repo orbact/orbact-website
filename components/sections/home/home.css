@@ -333,7 +333,8 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   html.js .work-card:hover .work-media[data-revealed] img { transform: scale(1.03); }
 }
 
-/* Statement word scrub (§6.4): each word 0.16 → 1 while the heading's top travels from 80% to 30% of the viewport. */
+/* Statement word scrub (§6.4): each word 0.5 → 1 while the heading's top travels from 80% to 30% of the viewport.
+   0.5 keeps unrevealed words at ~3.5:1 on paper (display size needs 3:1); 0.16 was 1.4:1. */
 @supports (animation-timeline: view()) {
   html[data-motion="full"] .scroll-words { view-timeline-name: --words; }
   html[data-motion="full"] .scroll-words > span {
@@ -344,4 +345,4 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
       cover calc(36vh + var(--i) / var(--n) * 34vh);
   }
 }
-@keyframes word-in { from { opacity: 0.16; } }
+@keyframes word-in { from { opacity: 0.5; } }

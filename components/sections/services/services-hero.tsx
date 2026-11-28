@@ -27,7 +27,7 @@ export function ServicesHero({ hero, fallbackImage }: { hero: ServicesPage["hero
         <div className="media-enter relative aspect-4/5 overflow-hidden rounded-panel bg-ink sm:aspect-video lg:aspect-21/9">
           {hero.video ? (
             <div className="absolute inset-0">
-              <VideoLoop video={hero.video} control className="size-full" />
+              <VideoLoop video={hero.video} control priority sizes="100vw" className="size-full" />
             </div>
           ) : image ? (
             <div className="absolute inset-0">
