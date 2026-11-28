@@ -158,3 +158,4 @@ Accounts and keys (company account), chatbot model choice, email provider + noti
 ## Progress log
 
 - 2026-11-27 — M0 recon done. M1 docs written (this file, CLAUDE.md, DESIGN.md, PRODUCT.md). Awaiting approval.
+- 2026-11-28 — M2–M4 done: pages + motion, chatbot (21/21 eval), n8n V2 workflows live (replaced V1's), Studio at orbact.sanity.studio. M5: Playwright smoke + axe (29/29), `docs/SECURITY.md`; Lighthouse mobile on production: a11y/BP/SEO 100 on all routes, perf 94–100, CLS 0, TBT ≤ 157 ms; misses: lab LCP 2.65–2.69 s on the three media-hero pages (observed ~1.2 s) and JS 174–214 KB gz vs 170 KB (framework baseline ~115 KB). M6: production on https://orbact.vercel.app (user-approved, Hobby, noindex until launch).

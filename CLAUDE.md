@@ -17,6 +17,16 @@ The Orbact company website: a multi-page marketing site (Home, Services, Works, 
 - Do not use claude.ai connector tools (`mcp__claude_ai_*`, e.g. the claude.ai Vercel MCP) for Orbact resources. They are tied to the personal Claude login. Use the CLIs (`vercel`, `gh`, `npx supabase`, `npx sanity`) once the user confirms they are signed in to the company account.
 - State at recon (2026-11-27): the Vercel CLI is signed in as `orbact` (team "orbact's projects", **Hobby** plan) and `gh` as `orbact`. Confirm the account email with the user before the first write.
 
+## Deployment (live since 2026-11-28)
+
+- **Site:** https://orbact.vercel.app (Vercel project `orbact-website`, Hobby, functions in `fra1` via `vercel.json`). `orbact-website.vercel.app` 308-redirects to it. Production deploys: `vercel deploy --prod --yes` (user-approved); later previews: `vercel deploy --environment preview`. The CLI uploads the working tree: `.vercelignore` keeps `.env*` and `Resources/` out.
+- **Hidden from search until launch:** Sanity Site settings → SEO → `noindex` is on. Flip it in the Studio at launch (robots.txt already allows production).
+- **Repo:** https://github.com/orbact/orbact-website (private), CI = lint/typecheck/unit/audit + Playwright smoke/axe. Vercel is not git-connected: deploy with the CLI.
+- **Studio:** https://orbact.sanity.studio (project `dfuo0zr3`; CLI login `--provider vercel`). Publish webhook "Revalidate orbact.vercel.app" → `/api/revalidate` (signed with `SANITY_REVALIDATE_SECRET`, rotated 2026-11-28 in all Vercel envs + `.env.local`).
+- **n8n:** the 7 `Orbact · …` workflows are V2's, polling Supabase as `n8n_worker` via the credential "Orbact Supabase V2 (n8n_worker)"; mail via "Gmail SMTP (orbactco)"; `SITE_URL` https://orbact.vercel.app.
+- **Verify a deploy:** `BASE_URL=https://orbact.vercel.app npx playwright test` (29 tests) and `npm run lhci -- https://orbact.vercel.app`.
+- **Before real launch:** Vercel Pro (Hobby is non-commercial), Turnstile keys, a paid Gemini key, a verified email domain, legal review of Privacy/Terms, then turn `noindex` off. See `docs/SECURITY.md` › Residual risks.
+
 ## Stack
 
 Versions were checked against the npm registry on 2026-11-27. Pin exact versions in `package.json`; the lockfile is committed.
