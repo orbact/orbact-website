@@ -28,7 +28,7 @@ export const homePageQuery = `*[_id == "homePage"][0]{
   robotics{ tag, title, body, "points": coalesce(points[]${PRINCIPLE}, []), "image": image${IMAGE}, "video": video${VIDEO}, "cta": cta${LINK} },
   works{ tag, title, intro },
   ecosystem{ tag, title, caption, "rows": coalesce(rows[].items, []) },
-  facts{ tag, title, "items": coalesce(items[]{ value, suffix, label, body }, []) },
+  models{ title, "items": coalesce(items[]${PRINCIPLE}, []) },
   faq{ tag, title },
   "cta": cta${CTA},
   "seo": seo${SEO}

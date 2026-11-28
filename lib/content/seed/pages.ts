@@ -81,29 +81,21 @@ export const homePage: HomePage = {
       ],
     ],
   },
-  facts: {
-    tag: "By design",
-    title: "Small numbers, on purpose.",
+  // Company profile §11 (business model), without prices: every project is scoped after discovery.
+  models: {
+    title: "Three ways to work together.",
     items: [
       {
-        value: 3,
-        label: "service layers",
-        body: "Automation, agents and robotics, designed as one connected system.",
+        title: "Discovery and consulting",
+        body: "Workflow analysis, feasibility studies, architecture and implementation planning, before anything is built.",
       },
       {
-        value: 6,
-        label: "engineering phases",
-        body: "Discover, design, build, test, deploy and optimize, on every engagement.",
+        title: "Prototype and proof of concept",
+        body: "Fixed-scope builds, including robotics prototypes, that validate an idea before full investment.",
       },
       {
-        value: 7,
-        label: "internal AI agents in development",
-        body: "Specialist agents that support research, engineering, design and growth under the founder's supervision.",
-      },
-      {
-        value: 1,
-        label: "accountable senior engineer per project",
-        body: "The founder leads architecture and delivery on every project.",
+        title: "Build and maintain",
+        body: "Design, build, testing and deployment of a defined automation, agent or robotics system, then monitoring, support and improvements where agreed.",
       },
     ],
   },

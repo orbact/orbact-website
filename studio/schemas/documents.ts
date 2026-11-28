@@ -4,14 +4,17 @@ import { SERVICE_SLUGS, language, seo, str, strList, tag } from "./fields";
 const section = (name: string, title: string, fields: ReturnType<typeof defineField>[], description?: string) =>
   defineField({ name, title, type: "object", description, options: { collapsible: true, collapsed: false }, fields });
 
-const items = (name: string, title: string, type: string, opts: { description?: string; min?: number } = {}) =>
+const items = (name: string, title: string, type: string, opts: { description?: string; min?: number; max?: number } = {}) =>
   defineField({
     name,
     title,
     type: "array",
     description: opts.description,
     of: [defineArrayMember({ type })],
-    validation: (r) => (opts.min ? r.required().min(opts.min) : r),
+    validation: (r) => {
+      const rule = opts.min ? r.required().min(opts.min) : r;
+      return opts.max ? rule.max(opts.max) : rule;
+    },
   });
 
 const field = (name: string, title: string, type: string, opts: { required?: boolean; description?: string } = {}) =>
@@ -92,7 +95,17 @@ export const homePage = defineType({
       str("caption", "Caption", { required: true, max: 120 }),
       items("rows", "Rows", "ecosystemRow", { min: 1 }),
     ]),
-    section("facts", "Facts", [tag(), heading(), items("items", "Facts", "fact", { min: 1 })]),
+    section("models", "Ways to work", [
+      heading(),
+      items("items", "Engagement models", "titledText", {
+        min: 1,
+        max: 3,
+        description: "How a project can start, from the company profile's business model. The middle card is orange. No prices.",
+      }),
+    ]),
+    // Retired: production before the "Ways to work" release still reads it. Once production runs that code, unset
+    // `facts` in the content and delete this field and the `fact` type.
+    { ...section("facts", "Facts (retired)", [tag(), heading(), items("items", "Facts", "fact")]), hidden: true },
     section("faq", "FAQ intro", [tag(), heading()], "Questions are edited under FAQ; tick “Home” on a question to show it here."),
     field("cta", "Closing call to action", "ctaBlock", { required: true }),
     seo,

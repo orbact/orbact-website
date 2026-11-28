@@ -374,7 +374,7 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   .reel-seg::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); transform-origin: left; transform: scaleX(0); transition: transform 600ms var(--ease-out); }
   .reel-seg[data-on]::after { transform: scaleX(1); }
 
-  .fact-card {
+  .model-card {
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -384,12 +384,12 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
     box-shadow: var(--shadow-2);
     transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out);
   }
-  .fact-card[data-lead] { background: var(--color-accent); color: var(--color-ink); }
-  @media (min-width: 640px) { .fact-card { min-height: 17rem; } }
+  .model-card[data-lead] { background: var(--color-accent); color: var(--color-ink); }
+  @media (min-width: 768px) { .model-card { min-height: 20rem; } }
   @media (min-width: 1024px) {
-    .facts-fan { display: flex; justify-content: center; padding-block: 24px; }
-    .fact-card { width: 18rem; margin-inline: -8px; rotate: var(--rot); translate: 0 var(--lift); }
-    .fact-card:hover { z-index: 2; rotate: 0deg; translate: 0 -14px; }
+    .models-fan { display: flex; justify-content: center; padding-block: 32px; }
+    .model-card { width: 21rem; margin-inline: -4px; rotate: var(--rot); translate: 0 var(--lift); }
+    .model-card:hover { z-index: 3; rotate: 0deg; translate: 0 -14px; }
   }
 
   .band-icon {

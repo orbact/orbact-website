@@ -69,7 +69,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 }
 
 export async function getHomePage(): Promise<HomePage> {
-  return singleton("homePage", q.homePageQuery, seed.homePage);
+  const home = await singleton("homePage", q.homePageQuery, seed.homePage);
+  // GROQ returns null for a section the published document does not have yet; use the seed until it does.
+  return { ...home, models: home.models ?? seed.homePage.models };
 }
 
 export async function getServicesPage(): Promise<ServicesPage> {

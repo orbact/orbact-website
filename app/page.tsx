@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Ecosystem, Facts, HomeCta, HomeFaq } from "@/components/sections/home/closing";
+import { Ecosystem, HomeCta, HomeFaq, Models } from "@/components/sections/home/closing";
 import { Hero } from "@/components/sections/home/hero";
 import { MediaReel } from "@/components/sections/home/media-reel";
 import { Process } from "@/components/sections/home/process";
@@ -36,7 +36,7 @@ export default async function Home() {
       <Robotics copy={home.robotics} />
       <Works copy={home.works} works={works.slice(0, 3)} services={services} />
       <Ecosystem copy={home.ecosystem} />
-      <Facts copy={home.facts} />
+      <Models copy={home.models} />
       <HomeFaq copy={home.faq} faqs={faqs} />
       <HomeCta copy={home.cta} />
     </>

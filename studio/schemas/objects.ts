@@ -116,18 +116,18 @@ export const ctaBlock = defineType({
   ],
 });
 
+
+// Retired with the home "Facts" section; kept only so the hidden field below still validates. Remove with it.
 export const fact = defineType({
   name: "fact",
   title: "Fact",
   type: "object",
-  description: "Only true, document-backed facts. Never invented metrics.",
   fields: [
-    defineField({ name: "value", title: "Number", type: "number", validation: (r) => r.required().integer().min(0) }),
-    str("suffix", "Suffix", { max: 4, description: 'Optional, e.g. "+".' }),
-    str("label", "Label", { required: true, max: 60 }),
-    str("body", "Explanation", { required: true, rows: 2, max: 200 }),
+    defineField({ name: "value", title: "Number", type: "number" }),
+    str("suffix", "Suffix", { max: 4 }),
+    str("label", "Label", { max: 60 }),
+    str("body", "Explanation", { rows: 2, max: 200 }),
   ],
-  preview: { select: { value: "value", label: "label" }, prepare: ({ value, label }) => ({ title: `${value ?? ""} ${label ?? ""}` }) },
 });
 
 export const footerColumn = defineType({

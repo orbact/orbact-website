@@ -249,9 +249,9 @@ A greyscale world from pure white to pure black with a single neon-orange signal
 - **Title** (580, wdth 104, clamp 1.375rem → 1.75rem, 1.18, -0.018em): card and work titles, marquee tool names, phase names.
 - **Lead** (400, clamp 1.125rem → 1.375rem, 1.5): intro paragraphs, 40–46ch, in Graphite on light and Fog on black.
 - **Body** (400, 1.0625rem, 1.62, -0.006em): running text, 52–56ch.
-- **Small** (400 or 560 for controls, 0.9375rem, 1.5): button labels, card body, captions under facts.
+- **Small** (400 or 560 for controls, 0.9375rem, 1.5): button labels, card body, captions.
 - **Label** (560, 0.8125rem, 1.4, +0.01em): status pills, tabs, badges, field labels, metadata.
-- **Mono numeral** (Martian Mono 500, clamp 2.5rem → 5rem, 1, -0.02em, tabular): phase ordinals 01–06 and fact numbers.
+- **Mono numeral** (Martian Mono 500, clamp 2.5rem → 5rem, 1, -0.02em, tabular): phase ordinals 01–06 and the engagement trio's 01–03.
 - **Mono terminal** (Martian Mono 400, 0.75rem, 1.55): console terminal lines, the statement deck's code card, telemetry values (tabular).
 - **Wordmark** (800, wdth 125, -0.06em): the footer's ghost "Orbact" at 6% paper on black, capped at 20vw.
 
@@ -266,9 +266,9 @@ A greyscale world from pure white to pure black with a single neon-orange signal
 
 A centred content column (`max-content` 1320px plus gutters, `clamp(20px, 4vw, 48px)`) on a 12-column grid at ≥1024px. Sections breathe on `section-y` (`clamp(72px, 10vw, 140px)`) of vertical padding. The fixed pill nav is 72px tall (`nav-h`) and scroll anchors offset by it plus 16px.
 
-Black slabs and the orange band run nearly full-bleed: 12px side margins on phones and 16px from 768px, so the grey ground frames them. Section headers default to a split (title 5 columns, intro 7 from column 7); `center` is for the hero, statement and facts; `start` for stacked bands and the FAQ's sticky left column.
+Black slabs and the orange band run nearly full-bleed: 12px side margins on phones and 16px from 768px, so the grey ground frames them. Section headers default to a split (title 5 columns, intro 7 from column 7); `center` is for the hero, statement and the engagement trio; `start` for stacked bands and the FAQ's sticky left column.
 
-Home runs: Hero (headline, pills, Orbact Console overhanging the fold) → Statement (fanned three-card deck above a scroll-scrubbed sentence with inline icon chips) → Services bento (robotics tile 7 columns × 2 rows, agents and automation 5 columns, a full-width foundation row) → Media reel (16:9 from 768px, 4:5 on phones, max 88svh) → Process (black slab) → Robotics (black slab) → Works (three cards) → Ecosystem (the orange band) → Facts (fanned deck) → FAQ (sticky title, 7-column list) → closing CTA cards (black project card 1.45fr, white assistant card 1fr).
+Home runs: Hero (headline, pills, Orbact Console overhanging the fold) → Statement (fanned three-card deck above a scroll-scrubbed sentence with inline icon chips) → Services bento (robotics tile 7 columns × 2 rows, agents and automation 5 columns, a full-width foundation row) → Media reel (16:9 from 768px, 4:5 on phones, max 88svh) → Process (black slab) → Robotics (black slab) → Works (three cards) → Ecosystem (the orange band) → Ways to work (fanned engagement trio, orange middle card) → FAQ (sticky title, 7-column list) → closing CTA cards (black project card 1.45fr, white assistant card 1fr).
 
 Responsive: breakpoints 480 / 768 / 1024 / 1280 / 1536. Below 1024 every multi-column composition collapses to a single column, and horizontal sets (process phases, works, console steps) become scroll-snap rows that bleed to the viewport edge with gutter padding. The console reorders on phones: stage first, steps as a horizontal scroller, supervisor panel last. Usable from 360px.
 
@@ -280,8 +280,8 @@ A hybrid. Light surfaces lift on layered, low-opacity, soft shadows with a 1px w
 
 ### Shadow Vocabulary
 - **Rest lift** (`--shadow-1`: inset 0 1px 0 rgb(255 255 255 / .9), 0 1px 2px rgb(17 17 17 / .04), 0 4px 12px rgb(17 17 17 / .04)): secondary and icon buttons, nav pill, FAQ rows, light tags.
-- **Card lift** (`--shadow-2`: shadow-1 plus 0 16px 40px -12px rgb(17 17 17 / .12)): white cards, status pills, fact cards, the assistant CTA card.
-- **Float** (`--shadow-3`: 0 24px 64px -16px rgb(17 17 17 / .22), 0 2px 6px rgb(17 17 17 / .06)): the scrolled nav (faded in on a pre-rendered layer), statement deck cards, a hovered fact card.
+- **Card lift** (`--shadow-2`: shadow-1 plus 0 16px 40px -12px rgb(17 17 17 / .12)): white cards, status pills, engagement cards, the assistant CTA card.
+- **Float** (`--shadow-3`: 0 24px 64px -16px rgb(17 17 17 / .22), 0 2px 6px rgb(17 17 17 / .06)): the scrolled nav (faded in on a pre-rendered layer), statement deck cards.
 - **Ink button** (`--shadow-btn-ink`: inset 0 1px 0 rgb(255 255 255 / .16), 0 6px 16px -4px rgb(17 17 17 / .35)): the black primary pill and checked segmented options.
 - **Ink hairline** (`--shadow-ink-card`: inset 0 1px 0 rgb(255 255 255 / .06), 0 0 0 1px rgb(255 255 255 / .06)): cards and icon buttons on black, with `--grad-ink-sheen` (a 6% white top fade).
 
@@ -318,7 +318,7 @@ Pills that press. The primary carries the decision; the secondary is the quiet a
 - **Background:** Panel White on light; Raised Black with the ink sheen on black.
 - **Shadow Strategy:** card lift on light, ink hairline on black (see Elevation & Depth).
 - **Internal Padding:** 24px phones, 32px from 768px, 40px for large cards; 32–48px inside CTA cards.
-- **Fact card:** white, card lift, mono numeral on top and label + body at the foot; the first card is orange. At ≥1024 the set fans (±3° per step, lifted 14px per step from the centre) and a hovered card straightens and rises.
+- **Engagement card:** white, card lift, a mono ordinal on top and title + body at the foot; the middle card is orange (the only orange fill besides the band). At ≥1024 the trio fans (±4° per step, lifted 18px per step from the centre) and a hovered card straightens and rises. Content is how a project starts, never prices.
 
 ### Inputs / Fields
 - **Style:** Sunk Grey well, 1px Light Hairline border, 14px radius (or pill for single-line newsletter fields), 48px tall, body type, Graphite placeholder. On black: raised black well, black hairline, paper text.
@@ -376,7 +376,6 @@ A canvas dot grid (28px pitch, Light Hairline dots) with seven orange signals tr
 
 ## Known deviations (open items, not rules)
 
-- **Facts deck is a big-number layout pending a content decision.** "Small numbers, on purpose." renders four oversized counts on a fanned deck with an orange lead card (a second orange fill beside the band). The user may replace it with engagement models; do not reuse this pattern elsewhere.
 - **Full-motion states are verified in a live browser, not in the settled captures.** The pinned process stage (one viewport, phases cross-fading over a ring) and the statement deck burst were checked at 1440 under full motion; the captures in `.impeccable/review/` show the reduced-motion grid and the resting fan.
 - **Console and band use some raw values** (radii 10–40px, rgb shadows, the band icons' shadow) instead of tokens.
 

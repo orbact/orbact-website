@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { Bot, BrainCircuit, CircuitBoard, Cpu, Radar, Workflow } from "lucide-react";
 import { CircuitField } from "@/components/motion/circuit-field";
 import { Button } from "@/components/ui/button";
-import { Counter } from "@/components/ui/counter";
 import { FaqList } from "@/components/ui/faq-list";
 import { Marquee } from "@/components/ui/marquee";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -47,29 +46,32 @@ export function Ecosystem({ copy }: { copy: HomePage["ecosystem"] }) {
   );
 }
 
-/** Document-backed facts as a fanned deck (the reference's fanned trio): the first card carries the orange. */
-export function Facts({ copy }: { copy: HomePage["facts"] }) {
+/** Engagement models as a fanned trio (the reference's pricing trio, without prices): the middle card carries the orange. */
+export function Models({ copy }: { copy: HomePage["models"] }) {
   const mid = (copy.items.length - 1) / 2;
   return (
-    <section id="by-design" className="section-y">
+    <section id="ways-to-work" className="section-y">
       <div className="container-site flex flex-col gap-12 md:gap-16">
         <SectionHeader title={copy.title} align="center" />
-        <ul className="facts-fan grid gap-4 sm:grid-cols-2 lg:flex lg:gap-0">
-          {copy.items.map((f, k) => (
-            <li
-              key={f.label}
-              className="fact-card"
-              data-lead={k === 0 || undefined}
-              style={{ "--rot": `${(k - mid) * 3}deg`, "--lift": `${Math.abs(k - mid) * 14}px`, zIndex: copy.items.length - Math.abs(Math.round(k - mid)) } as CSSProperties}
-            >
-              <p className="font-mono text-mono-num leading-none font-medium tracking-[-0.02em]">
-                <Counter value={f.value} suffix={f.suffix} />
-              </p>
-              <p className="mt-auto text-body font-[620]">{f.label}</p>
-              <p className={cn("text-small", k === 0 ? "text-ink" : "text-graphite")}>{f.body}</p>
-            </li>
-          ))}
-        </ul>
+        <ol className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-0">
+          {copy.items.map((m, k) => {
+            const lead = k === Math.round(mid);
+            return (
+              <li
+                key={m.title}
+                className="model-card"
+                data-lead={lead || undefined}
+                style={{ "--rot": `${(k - mid) * 4}deg`, "--lift": `${Math.abs(k - mid) * 18}px`, zIndex: lead ? 2 : 1 } as CSSProperties}
+              >
+                <span aria-hidden className="font-mono text-small tabular">
+                  {String(k + 1).padStart(2, "0")}
+                </span>
+                <h3 className="face-h3 mt-auto text-h3">{m.title}</h3>
+                <p className={cn("text-small", lead ? "text-ink" : "text-graphite")}>{m.body}</p>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
