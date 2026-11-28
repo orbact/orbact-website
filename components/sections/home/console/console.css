@@ -1,0 +1,375 @@
+/*
+ * Orbact Console (home hero). A black desktop-style frame with a menu bar, a steps panel that overhangs the frame's
+ * bottom edge on desktop, a dot-grid stage, a terminal, and a light supervisor panel. Token-only. Motion runs only
+ * under html[data-motion="full"]; reduced motion keeps every state, without transitions or loops.
+ */
+@layer components {
+  .console {
+    --io: cubic-bezier(0.65, 0, 0.35, 1);
+    position: relative;
+    padding: 10px;
+    border-radius: 28px;
+    background: var(--color-ink);
+    color: var(--color-surface);
+    box-shadow: 0 40px 80px -32px rgb(0 0 0 / 0.45), 0 2px 8px rgb(0 0 0 / 0.12);
+    text-align: left;
+  }
+  @media (min-width: 1024px) {
+    .console { padding: 14px; border-radius: 40px; }
+  }
+
+  .console-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 6px 8px 12px;
+  }
+  .console-tabs {
+    order: 3;
+    display: flex;
+    width: 100%;
+    gap: 4px;
+    padding: 4px;
+    overflow-x: auto;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink-raised);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    scrollbar-width: none;
+  }
+  @media (min-width: 768px) {
+    .console-tabs { order: 0; width: auto; }
+  }
+  .console-tab {
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: var(--radius-pill);
+    font-size: var(--text-caption);
+    font-weight: 560;
+    color: var(--color-fog);
+    white-space: nowrap;
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+  }
+  .console-tab:hover { color: var(--color-surface); }
+  @media (max-width: 420px) {
+    .console-tab { padding: 0 10px; }
+    .console-tab svg { display: none; }
+  }
+  .console-tab[aria-pressed="true"] { background: var(--color-surface); color: var(--color-ink); }
+
+  /* minmax(0, 1fr): the steps scroller's min-content must never size the column (it made the stage enormous). */
+  .console-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  @media (min-width: 1024px) {
+    .console-body {
+      grid-template-columns: 19.5rem minmax(0, 1fr) 16rem;
+      align-items: start;
+      gap: 14px;
+    }
+  }
+
+  /* Steps: the floating left panel (Klack's list), overhanging the frame's bottom edge on desktop. */
+  .console-steps {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 22px;
+    background: var(--color-ink-raised);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line), 0 24px 48px -24px rgb(0 0 0 / 0.6);
+  }
+  @media (min-width: 1024px) {
+    .console-steps { order: 0; margin-bottom: -56px; }
+  }
+  .console-step-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  @media (min-width: 1024px) {
+    .console-step-list { flex-direction: column; overflow: visible; }
+  }
+  .console-step {
+    display: flex;
+    flex: 0 0 15rem;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 10px;
+    border-radius: 14px;
+    scroll-snap-align: start;
+    transition: background-color var(--dur-ui) var(--ease-out), opacity var(--dur-ui) var(--ease-out);
+  }
+  @media (min-width: 1024px) {
+    .console-step { flex: none; }
+  }
+  .console-step[data-state="pending"] { opacity: 0.62; }
+  .console-step[data-state="active"] { background: rgb(255 92 0 / 0.14); box-shadow: inset 0 0 0 1px rgb(255 92 0 / 0.45); }
+  .console-group {
+    flex: none;
+    width: 4.25rem;
+    padding: 3px 0;
+    border-radius: var(--radius-key);
+    background: var(--color-ink);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-fog);
+  }
+  .console-step[data-state="active"] .console-group { background: var(--color-accent); color: var(--color-ink); box-shadow: none; }
+  .console-play {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    transition: background-color var(--dur-hover) var(--ease-out), scale var(--dur-press) var(--ease-out);
+  }
+  .console-play:hover { background: var(--color-accent); }
+  .console-play:active { scale: 0.94; }
+
+  /* Stage and terminal */
+  .console-main { order: 1; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  @media (min-width: 1024px) {
+    .console-main { order: 0; }
+  }
+  .console-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 22px;
+    background-color: var(--color-ink);
+    background-image: radial-gradient(var(--color-ink-line) 1px, transparent 1.2px);
+    background-size: 18px 18px;
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+  }
+  .console-status {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    display: flex;
+    max-width: calc(100% - 24px);
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink-raised);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    font-size: var(--text-caption);
+    color: var(--color-surface);
+  }
+  .console-visual { position: relative; padding: 44px 8px 6px; }
+  /* One exact 560:300 box for every stage, so HTML nodes in % line up with the SVG beams. */
+  .console-visual > svg { display: block; width: 100%; height: auto; aspect-ratio: 560 / 300; overflow: visible; }
+  .console-telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--color-ink-line);
+    font-size: var(--text-caption);
+  }
+  .console-telemetry > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .console-telemetry > div + div { border-left: 1px solid var(--color-ink-line); }
+  .console-telemetry dt { color: var(--color-fog); }
+  .console-telemetry dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .console-term {
+    display: flex;
+    min-height: 11rem;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 3px;
+    padding: 14px 16px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--color-ink-raised);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.55;
+  }
+  .console-line { overflow: hidden; white-space: pre; text-overflow: ellipsis; color: var(--color-surface); }
+  .console-line-out { color: var(--color-fog); }
+  .console-caret {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.2em;
+    background: var(--color-accent);
+  }
+
+  /* Supervisor: the light panel hanging off the menu bar (Klack's control panel). */
+  .console-agent {
+    order: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 22px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.5);
+  }
+  @media (min-width: 1024px) {
+    .console-agent { order: 0; }
+  }
+  @media (min-width: 1280px) {
+    .console-agent { margin-right: -40px; }
+  }
+  .console-switch {
+    position: relative;
+    flex: none;
+    width: 46px;
+    height: 26px;
+    border-radius: var(--radius-pill);
+    background: var(--color-line);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+  .console-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+    transition: translate var(--dur-ui) var(--ease-out);
+  }
+  .console-switch[aria-checked="true"] { background: var(--color-accent); }
+  .console-switch[aria-checked="true"]::after { translate: 20px 0; }
+  .console-field { display: flex; flex-direction: column; gap: 8px; }
+  .console-range { width: 100%; accent-color: var(--color-ink); }
+  .console-checklist { display: flex; flex-direction: column; gap: 8px; font-size: var(--text-small); color: var(--color-graphite); }
+  .console-checklist li { display: flex; align-items: center; gap: 10px; transition: color var(--dur-ui) var(--ease-out); }
+  .console-checklist li[data-done] { color: var(--color-ink); }
+  .console-check {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-key);
+    box-shadow: inset 0 0 0 1px var(--color-line);
+    background: var(--color-surface);
+    color: transparent;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+  }
+  .console-checklist li[data-done] .console-check { background: var(--color-ink); color: var(--color-surface); box-shadow: none; }
+  .console-approve {
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-size: var(--text-small);
+    font-weight: 600;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), scale var(--dur-press) var(--ease-out);
+  }
+  .console-approve:not(:disabled) { background: var(--color-accent); color: var(--color-ink); }
+  .console-approve:not(:disabled):active { scale: 0.97; }
+  .console-approve:disabled { background: var(--color-line); color: var(--color-graphite); cursor: not-allowed; }
+
+  /* Robotics stage */
+  .arm-joint { transition: transform 900ms var(--io); }
+  .arm-joint-follow { transition: transform 200ms var(--ease-out); }
+  .arm-fade { transition: opacity 300ms var(--ease-out); }
+  .arm-finger { transition: transform 300ms var(--ease-out); }
+  .arm-path { stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--io); }
+  .arm-path-on { stroke-dashoffset: 0; }
+
+  /* Flow stages: HTML nodes in % of a fixed-aspect box, over SVG beams in the same 560x300 space. */
+  .console-flow { position: relative; width: 100%; aspect-ratio: 560 / 300; }
+  .console-node {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    translate: -50% -50%;
+  }
+  .console-node-tile {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--color-ink-raised);
+    color: var(--color-fog);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), scale var(--dur-ui) var(--ease-out);
+  }
+  .console-node-label { font-size: 0.6875rem; color: var(--color-fog); white-space: nowrap; }
+  .console-node[data-state="active"] .console-node-tile { background: var(--color-accent); color: var(--color-ink); box-shadow: none; scale: 1.08; }
+  .console-node[data-state="active"] .console-node-label { color: var(--color-surface); }
+  .console-node[data-state="done"] .console-node-tile { background: var(--color-surface); color: var(--color-ink); box-shadow: none; }
+  .console-beam { stroke: var(--color-accent); stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 600ms var(--io); }
+  .console-beam[data-state="done"] { stroke: var(--color-fog); stroke-dashoffset: 0; }
+  .console-beam[data-state="active"] { stroke-dashoffset: 0; }
+  .console-core-ring { opacity: 0; transform-origin: center; transform-box: fill-box; }
+  .console-draft {
+    position: absolute;
+    top: 76%;
+    left: 50%;
+    display: flex;
+    width: 22%;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    opacity: 0;
+    translate: -50% 8px;
+    transition: opacity var(--dur-ui) var(--ease-out), translate 500ms var(--ease-out);
+  }
+  .console-draft-on { opacity: 1; translate: -50% 0; }
+  .console-draft-line { height: 5px; border-radius: 3px; background: var(--color-line); }
+  .console-chip {
+    position: absolute;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink-raised);
+    box-shadow: inset 0 0 0 1px var(--color-ink-line);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--color-fog);
+    translate: -50% -50%;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+  }
+  .console-chip[data-on] { background: var(--color-surface); color: var(--color-ink); box-shadow: none; }
+  .console-pulse { transition: transform 600ms var(--io); }
+}
+
+/* Loops only under full motion: active beams flow, the thinking core breathes, the awaiting dot and caret blink. */
+html[data-motion="full"] .console-beam[data-state="active"] { stroke-dasharray: 14 86; animation: console-flow 1.1s linear infinite; }
+html[data-motion="full"] .console-core-on { animation: console-core 1.8s var(--ease-out) infinite; }
+html[data-motion="full"] .console-blink,
+html[data-motion="full"] .console-caret { animation: console-blink 1s steps(2, start) infinite; }
+@keyframes console-flow { to { stroke-dashoffset: -100; } }
+@keyframes console-core { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+@keyframes console-blink { to { visibility: hidden; } }
+
+html[data-motion="reduced"] .console :is(.arm-joint, .arm-fade, .arm-finger, .arm-path, .console-beam, .console-pulse, .console-node-tile, .console-draft) {
+  transition: none;
+}

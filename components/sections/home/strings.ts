@@ -6,6 +6,7 @@
 export const homeUi = {
   scroll: "Scroll",
   illustrative: "Illustrative",
+  consoleHint: "Illustrative run, not a live system. Press play on any step, or switch the service at the top of the console.",
   explore: (name: string) => `Explore ${name}`,
   agentRun: {
     title: "Agent run",

@@ -4,71 +4,63 @@
  * Play island (on screen), and only under html[data-motion="full"]: reduced motion shows every final state.
  */
 @layer components {
-  /* ── Hero (§1 FIRST VIEWPORT) ── */
-  .hero {
-    --m: 12px;
-    /* The still's frame (1.6:1): sized so the ring is large and bleeds off the sides on narrow screens. */
-    --frame-w: min(calc((100svh - 2 * var(--m)) * 1.95), 270%);
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    place-items: center;
-    min-height: calc(100svh - 2 * var(--m));
-    margin: var(--m) var(--m) 0;
-    overflow: hidden;
-    border-radius: var(--radius-panel);
-    background: var(--color-paper-sunk);
-  }
-  @media (min-width: 768px) {
-    .hero { --m: 16px; --frame-w: min(calc((100svh - 2 * var(--m)) * 1.95), 219%); }
-  }
-  @media (min-width: 1024px) {
-    .hero { --frame-w: min(calc((100svh - 2 * var(--m)) * 1.95), 175%); }
-  }
-  .hero-frame {
+  /* ── Hero (FIRST VIEWPORT): circuit field behind a centred headline; the console overhangs the fold ── */
+  .hero { position: relative; isolation: isolate; padding-bottom: clamp(88px, 10vw, 136px); }
+  .hero-field {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    z-index: -2;
-    width: var(--frame-w);
-    aspect-ratio: 1.6;
-    translate: -50% -50%;
-    pointer-events: none;
-  }
-  .hero-canvas {
-    position: absolute;
-    inset: 0;
+    inset: 0 0 auto;
     z-index: -1;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity 600ms var(--ease-out);
-    pointer-events: none;
+    height: min(100svh, 1000px);
+    /* Strongest at the top and sides, clear behind the headline, gone before the console. */
+    mask-image: radial-gradient(58% 46% at 50% 36%, transparent 35%, black 90%), linear-gradient(black 55%, transparent);
+    mask-composite: intersect;
   }
-  .hero-canvas[data-ready] { opacity: 1; }
-  @media (max-width: 1023px) { .hero-canvas { display: none; } }
-
-  .hero-title { font-size: clamp(2.75rem, 11.2vw, var(--text-display-xl)); }
+  .hero-head { position: relative; }
+  .hero-title { font-size: clamp(3rem, 12vw, var(--text-display-xl)); }
   @media (min-width: 768px) { .hero-title { font-size: var(--text-display-xl); } }
   .hero-line { display: block; }
-
-  /* "Scroll" notch cut into the panel's bottom edge, with concave fillets. */
-  .notch-scroll {
+  .hero-mark { position: relative; display: inline-block; isolation: isolate; padding: 0 0.14em; }
+  .hero-mark::before {
+    content: "";
     position: absolute;
-    bottom: 0;
-    left: 50%;
-    translate: -50% 0;
-    display: flex;
+    inset: 0.1em 0 0.04em;
+    z-index: -1;
+    border-radius: 0.06em;
+    background: var(--color-accent);
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .hero-pill {
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 22px 10px;
-    border-radius: 20px 20px 0 0;
-    background: var(--color-paper);
-    color: var(--color-graphite);
+    gap: 8px;
+    padding: 7px 14px 7px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-2);
     font-size: var(--text-caption);
     font-weight: 560;
+    white-space: nowrap;
   }
-  .notch-scroll::before, .notch-scroll::after,
+  .hero-pill-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-accent); }
+  @media (min-width: 1024px) {
+    .hero-pills { position: absolute; inset: 0; display: block; pointer-events: none; }
+    .hero-pill { position: absolute; pointer-events: auto; }
+    .hero-pill[data-pos="0"] { top: 4%; left: -4%; rotate: -5deg; }
+    .hero-pill[data-pos="1"] { top: -2%; right: -2%; rotate: 4deg; }
+    .hero-pill[data-pos="2"] { bottom: 8%; right: -6%; rotate: -3deg; }
+  }
+  .console-hint {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 76px;
+    font-size: var(--text-caption);
+    color: var(--color-graphite);
+    text-align: center;
+  }
+  @media (max-width: 1023px) { .console-hint { margin-top: 20px; } }
+
   .notch-tab::before, .notch-tab::after {
     content: "";
     position: absolute;
@@ -77,22 +69,13 @@
     height: 20px;
     pointer-events: none;
   }
-  .notch-scroll::before, .notch-tab::before {
+  .notch-tab::before {
     right: 100%;
     background: radial-gradient(circle at 0 0, transparent 19.5px, var(--notch-fill, var(--color-paper)) 20px);
   }
-  .notch-scroll::after, .notch-tab::after {
+  .notch-tab::after {
     left: 100%;
     background: radial-gradient(circle at 100% 0, transparent 19.5px, var(--notch-fill, var(--color-paper)) 20px);
-  }
-  .scroll-cue { position: relative; width: 2px; height: 14px; overflow: hidden; border-radius: 2px; background: var(--color-line); }
-  .scroll-cue::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--color-accent);
-    transform: translateY(-100%);
   }
 
   /* ── Ink slabs (§4): full-bleed minus margin, notch tab on the top edge ── */
@@ -270,19 +253,23 @@
 }
 
 /* ── Entrance (once, CSS-only so it runs before hydration; full motion only) ── */
-html[data-motion="full"] .hero-frame { animation: hero-ring var(--dur-hero) var(--ease-editorial) both; }
-html[data-motion="full"] .hero-in {
-  animation: hero-rise var(--dur-hero) var(--ease-editorial) both;
-  animation-delay: calc(80ms + var(--i, 0) * 60ms);
+/* Words resolve from blur in reading order; the highlight wipes in behind "Engineered."; pills pop then drift; the
+   console rises like a card. CSS-only, so the hero is complete before hydration and under reduced motion. */
+html[data-motion="full"] .blur-in {
+  animation: blur-in 700ms var(--ease-editorial) both;
+  animation-delay: calc(120ms + var(--i, 0) * 70ms);
 }
-@keyframes hero-ring { from { scale: 0.96; opacity: 0.55; } }
-@keyframes hero-rise { from { translate: 0 24px; opacity: 0; } }
-
-html[data-motion="full"] .scroll-cue::after { animation: scroll-cue 2.4s var(--ease-in-out) infinite; }
-@keyframes scroll-cue {
-  0% { transform: translateY(-100%); }
-  55%, 100% { transform: translateY(100%); }
+html[data-motion="full"] .hero-mark::before { animation: mark-wipe 700ms cubic-bezier(0.65, 0, 0.35, 1) 520ms both; }
+html[data-motion="full"] .hero-pill {
+  animation: pill-pop 600ms var(--ease-editorial) both, pill-drift 5.5s ease-in-out infinite alternate;
+  animation-delay: calc(760ms + var(--i, 0) * 120ms), calc(1.4s + var(--i, 0) * 0.9s);
 }
+html[data-motion="full"] .hero-console { animation: card-rise 900ms var(--ease-editorial) 420ms both; }
+@keyframes blur-in { from { opacity: 0; translate: 0 10px; filter: blur(4px); } }
+@keyframes mark-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes pill-pop { from { opacity: 0; scale: 0.86; filter: blur(4px); } }
+@keyframes pill-drift { to { translate: 0 -6px; } }
+@keyframes card-rise { from { opacity: 0; translate: 0 24px; scale: 0.985; filter: blur(6px); } }
 
 /* Agent run: rows tick in once per view (restarted on re-entry or hover) and hold on "Awaiting approval". */
 html[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0; }

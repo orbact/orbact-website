@@ -1,10 +1,11 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { MousePointerClick } from "lucide-react";
+import { CircuitField } from "@/components/motion/circuit-field";
 import { Button } from "@/components/ui/button";
-import { Tag } from "@/components/ui/tag";
 import type { HomePage } from "@/lib/content/types";
-import { HeroRing } from "./hero-ring";
-import { Img } from "./img";
+import { OrbactConsole } from "./console/orbact-console";
 import { homeUi } from "./strings";
+import "./console/console.css";
 
 /** Two display lines: split after the first sentence ("Intelligence. / Engineered."), else at the middle word. */
 function splitTitle(title: string): [string, string] {
@@ -18,40 +19,47 @@ function splitTitle(title: string): [string, string] {
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 /**
- * First viewport (DESIGN.md §1): inset panel, the open ring behind a centred stack, and the "Scroll" notch.
- * The ring is a pre-rendered still from the shader (scripts/capture-hero-still.mjs), always painted first;
- * HeroRing may fade the live WebGL ring in over it on capable desktops. The entrance is CSS-only.
+ * First viewport: a circuit field behind a centred headline whose words resolve from blur, an orange highlight behind
+ * the second line, the three services as floating pills, then the Orbact Console overhanging the fold.
  */
-export function Hero({ hero, nextId }: { hero: HomePage["hero"]; nextId: string }) {
+export function Hero({ hero }: { hero: HomePage["hero"] }) {
   const [first, second] = splitTitle(hero.title);
+  const pills = hero.tag.split("·").map((s) => s.trim()).filter(Boolean);
+  let n = 0;
+  const words = (text: string): ReactNode[] =>
+    text.split(" ").map((w, k) => (
+      <span key={k} className="blur-in inline-block" style={i(n++)}>
+        {w}
+        {" "}
+      </span>
+    ));
+
   return (
     <section className="hero">
-      <div data-ring-frame="" className="hero-frame">
-        <Img
-          image={{ src: "/images/hero-ring.jpg", alt: "" }}
-          priority
-          sizes="(min-width: 1024px) 125vw, (min-width: 768px) 219vw, 270vw"
-          className="object-cover"
-        />
+      <div className="hero-field">
+        <CircuitField />
       </div>
-      <HeroRing />
-
-      <div className="container-site flex flex-col items-center gap-6 py-28 text-center md:py-32">
-        <span className="hero-in" style={i(0)}>
-          <Tag>{hero.tag}</Tag>
-        </span>
-        <h1 className="hero-title display-face-xl leading-(--text-display-xl--line-height) tracking-(--text-display-xl--letter-spacing)">
-          <span className="hero-line hero-in" style={i(1)}>
-            {first}
-          </span>
-          <span className="hero-line hero-in" style={i(2)}>
-            {second}
-          </span>
-        </h1>
-        <p className="hero-in text-lead max-w-[40ch] text-graphite md:max-w-[46ch] lg:max-w-[40ch]" style={i(4)}>
+      <div className="container-site flex flex-col items-center gap-7 pt-[calc(var(--nav-h)+48px)] text-center md:pt-[calc(var(--nav-h)+80px)]">
+        <div className="hero-head flex w-full max-w-[60rem] flex-col items-center gap-6">
+          <h1 className="hero-title display-face-xl leading-(--text-display-xl--line-height) tracking-(--text-display-xl--letter-spacing)">
+            <span className="hero-line">{words(first)}</span>
+            <span className="hero-line">
+              <span className="hero-mark">{words(second)}</span>
+            </span>
+          </h1>
+          <ul className="hero-pills" aria-label="Services">
+            {pills.map((p, k) => (
+              <li key={p} className="hero-pill" data-pos={k} style={i(k)}>
+                <span aria-hidden className="hero-pill-dot" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="blur-in text-lead max-w-[44ch] text-graphite" style={i(n + 1)}>
           {hero.lead}
         </p>
-        <div className="hero-in flex flex-wrap justify-center gap-3" style={i(5)}>
+        <div className="blur-in flex flex-wrap justify-center gap-3" style={i(n + 2)}>
           <Button href={hero.primaryCta.href} magnetic arrow>
             {hero.primaryCta.label}
           </Button>
@@ -60,11 +68,15 @@ export function Hero({ hero, nextId }: { hero: HomePage["hero"]; nextId: string 
           </Button>
         </div>
       </div>
-
-      <a href={`#${nextId}`} className="notch-scroll press">
-        <span aria-hidden className="scroll-cue" />
-        {homeUi.scroll}
-      </a>
+      <div className="container-site mt-12 md:mt-16">
+        <div className="hero-console">
+          <OrbactConsole />
+        </div>
+        <p className="console-hint">
+          <MousePointerClick aria-hidden className="size-4 shrink-0" />
+          {homeUi.consoleHint}
+        </p>
+      </div>
     </section>
   );
 }

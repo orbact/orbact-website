@@ -27,7 +27,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero hero={home.hero} nextId="intro" />
+      <Hero hero={home.hero} />
       <Statement copy={home.statement} id="intro" />
       <ServicesBento copy={home.services} services={services} />
       <Process copy={home.process} phases={phases} />
