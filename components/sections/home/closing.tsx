@@ -1,44 +1,70 @@
-import { RING_PATH } from "@/components/site/logo";
+import type { CSSProperties } from "react";
+import { Bot, BrainCircuit, CircuitBoard, Cpu, Radar, Workflow } from "lucide-react";
+import { CircuitField } from "@/components/motion/circuit-field";
 import { Button } from "@/components/ui/button";
 import { Counter } from "@/components/ui/counter";
 import { FaqList } from "@/components/ui/faq-list";
 import { Marquee } from "@/components/ui/marquee";
 import { SectionHeader } from "@/components/ui/section-header";
 import type { Faq, HomePage } from "@/lib/content/types";
+import { cn } from "@/lib/utils";
 import { AskAssistant } from "./ask-assistant";
 import { homeUi } from "./strings";
 
-/** Tools we work with (DESIGN.md §5.13): text names only, two rows in opposite directions. */
+// Decorative icons drifting around the orange band (position in %, drift period).
+const BAND_ICONS = [
+  { Icon: Bot, x: 66, y: 10, d: "6.5s" },
+  { Icon: Cpu, x: 82, y: 22, d: "7.5s" },
+  { Icon: Radar, x: 95, y: 8, d: "7s" },
+  { Icon: Workflow, x: 94, y: 74, d: "6s" },
+  { Icon: BrainCircuit, x: 78, y: 88, d: "8s" },
+  { Icon: CircuitBoard, x: 58, y: 92, d: "6.8s" },
+];
+
+/** Tools we work with, on the one drenched orange band: text names only, two rows in opposite directions. */
 export function Ecosystem({ copy }: { copy: HomePage["ecosystem"] }) {
   return (
-    <section id="ecosystem" className="section-y overflow-hidden">
-      <div className="container-site flex flex-col gap-10 md:gap-14">
-        <SectionHeader title={copy.title} align="start" />
-        <div className="flex flex-col gap-4 md:gap-6">
-          {copy.rows.map((row, i) => (
-            <Marquee key={row.join()} items={row} reverse={i % 2 === 1} duration={i % 2 ? 52 : 44} />
-          ))}
+    <section id="ecosystem" className="section-y px-3 md:px-4">
+      <div className="relative isolate overflow-hidden rounded-panel bg-accent text-ink">
+        {BAND_ICONS.map(({ Icon, x, y, d }) => (
+          <span key={x} aria-hidden className="band-icon" style={{ left: `${x}%`, top: `${y}%`, "--d": d } as CSSProperties}>
+            <Icon className="size-6" strokeWidth={1.5} />
+          </span>
+        ))}
+        <div className="container-site flex flex-col gap-10 py-20 md:gap-14 md:py-28">
+          <SectionHeader title={copy.title} align="start" />
+          <div className="flex flex-col gap-4 md:gap-6">
+            {copy.rows.map((row, i) => (
+              <Marquee key={row.join()} items={row} reverse={i % 2 === 1} duration={i % 2 ? 52 : 44} itemClassName="text-ink! xl:text-ink! hover:text-surface!" />
+            ))}
+          </div>
+          <p className="text-small text-ink">{copy.caption}</p>
         </div>
-        <p className="text-small text-graphite">{copy.caption}</p>
       </div>
     </section>
   );
 }
 
-/** By design: the document-backed counters only (DESIGN.md §5.14), set as a spec sheet. */
+/** Document-backed facts as a fanned deck (the reference's fanned trio): the first card carries the orange. */
 export function Facts({ copy }: { copy: HomePage["facts"] }) {
+  const mid = (copy.items.length - 1) / 2;
   return (
-    <section id="by-design" className="section-y mx-3 rounded-panel bg-paper-sunk md:mx-4">
-      <div className="container-site grid gap-12 lg:grid-cols-12 lg:gap-6">
-        <SectionHeader tag={copy.tag} title={copy.title} align="start" className="lg:col-span-4" />
-        <ul className="grid gap-x-6 sm:grid-cols-2 lg:col-span-8">
-          {copy.items.map((f) => (
-            <li key={f.label} className="grid grid-cols-[auto_1fr] items-start gap-x-6 gap-y-2 border-t border-line py-7 md:py-9">
-              <p className="row-span-2 font-mono text-mono-num leading-none font-medium tracking-[-0.02em] text-ink">
+    <section id="by-design" className="section-y">
+      <div className="container-site flex flex-col gap-12 md:gap-16">
+        <SectionHeader title={copy.title} align="center" />
+        <ul className="facts-fan grid gap-4 sm:grid-cols-2 lg:flex lg:gap-0">
+          {copy.items.map((f, k) => (
+            <li
+              key={f.label}
+              className="fact-card"
+              data-lead={k === 0 || undefined}
+              style={{ "--rot": `${(k - mid) * 3}deg`, "--lift": `${Math.abs(k - mid) * 14}px`, zIndex: copy.items.length - Math.abs(Math.round(k - mid)) } as CSSProperties}
+            >
+              <p className="font-mono text-mono-num leading-none font-medium tracking-[-0.02em]">
                 <Counter value={f.value} suffix={f.suffix} />
               </p>
-              <p className="text-body font-[560] text-ink">{f.label}</p>
-              <p className="max-w-[34ch] text-small text-graphite">{f.body}</p>
+              <p className="mt-auto text-body font-[620]">{f.label}</p>
+              <p className={cn("text-small", k === 0 ? "text-ink" : "text-graphite")}>{f.body}</p>
             </li>
           ))}
         </ul>
@@ -61,26 +87,34 @@ export function HomeFaq({ copy, faqs }: { copy: HomePage["faq"]; faqs: Faq[] }) 
   );
 }
 
-/** Closing CTA (DESIGN.md §7 Home 11): the hero's gradient field on a panel-radius card. */
+/** The close: a black project card (circuit field behind) and a white card for the assistant. */
 export function HomeCta({ copy }: { copy: HomePage["cta"] }) {
   return (
-    <section aria-label={copy.title} className="px-3 md:px-4">
-      <div className="cta-field relative isolate overflow-hidden rounded-panel">
-        <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-24 -bottom-40 -z-1 w-[min(720px,120vw)] text-accent/15 md:-right-16">
-          <path d={RING_PATH} fill="currentColor" />
-        </svg>
-        <div className="container-site flex flex-col items-center gap-6 py-24 text-center md:py-32">
-          <h2 className="display-face text-display max-w-[16ch]">{copy.title}</h2>
-          <p className="text-lead max-w-[46ch] text-graphite">{copy.body}</p>
-          <div className="mt-2 flex flex-wrap justify-center gap-3">
-            <Button href={copy.primary.href} magnetic arrow>
+    <section aria-label={copy.title} className="container-site pb-(--section-y)">
+      <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
+        <div data-surface="ink" className="relative isolate flex min-h-[26rem] flex-col justify-end gap-6 overflow-hidden rounded-panel bg-ink p-8 text-surface md:p-12">
+          <div aria-hidden className="absolute inset-0 -z-1 opacity-30 [mask-image:linear-gradient(160deg,black,transparent_70%)]">
+            <CircuitField />
+          </div>
+          <h2 className="display-face text-display max-w-[14ch]">{copy.title}</h2>
+          <p className="text-lead max-w-[40ch] text-fog">{copy.body}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button href={copy.primary.href} magnetic arrow className="bg-accent! text-ink!">
               {copy.primary.label}
             </Button>
             <Button href={copy.secondary.href} variant="secondary">
               {copy.secondary.label}
             </Button>
           </div>
-          <AskAssistant label={homeUi.cta.ask} />
+        </div>
+        <div className="flex min-h-[20rem] flex-col justify-between gap-8 rounded-panel bg-surface p-8 shadow-2 md:p-12">
+          <span aria-hidden className="grid size-14 place-items-center rounded-pill bg-ink text-accent">
+            <Bot className="size-6" strokeWidth={1.5} />
+          </span>
+          <div className="flex flex-col items-start gap-4">
+            <p className="face-h2 text-h2 max-w-[14ch]">{homeUi.cta.askTitle}</p>
+            <AskAssistant label={homeUi.cta.ask} />
+          </div>
         </div>
       </div>
     </section>

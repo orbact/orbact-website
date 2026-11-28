@@ -131,3 +131,12 @@ export function CircuitField({ className }: { className?: string }) {
 
   return <canvas ref={ref} aria-hidden className={cn("pointer-events-none absolute inset-0 h-full w-full", className)} />;
 }
+
+/** Full-bleed circuit field behind a page hero (the hero section must be `relative isolate`). */
+export function PageField() {
+  return (
+    <div aria-hidden className="page-field">
+      <CircuitField />
+    </div>
+  );
+}

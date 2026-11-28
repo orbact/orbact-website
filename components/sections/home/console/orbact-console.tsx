@@ -160,7 +160,8 @@ export function OrbactConsole() {
               {!running ? "Paused" : current ? "Running" : "Complete"}
             </span>
           </p>
-          <ol className="console-step-list" aria-label={`${scenario.label} run steps`}>
+          {/* Focusable: on phones this list scrolls sideways, and a finished run has no buttons inside it. */}
+          <ol tabIndex={0} className="console-step-list" aria-label={`${scenario.label} run steps`}>
             {scenario.steps.map((s, i) => {
               const done = i < step;
               const active = i === step;

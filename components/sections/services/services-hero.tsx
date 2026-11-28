@@ -1,5 +1,5 @@
+import { PageField } from "@/components/motion/circuit-field";
 import { SmartImage } from "@/components/ui/smart-image";
-import { Tag } from "@/components/ui/tag";
 import { VideoLoop } from "@/components/ui/video-loop";
 import type { ImageRef, ServicesPage } from "@/lib/content/types";
 import { HeroWords } from "./page-parts";
@@ -12,10 +12,10 @@ export function ServicesHero({ hero, fallbackImage }: { hero: ServicesPage["hero
   const image = hero.image ?? fallbackImage;
   return (
     <>
-      <section aria-labelledby="services-title" className="container-site pt-32 pb-10 md:pt-44 md:pb-14">
+      <section aria-labelledby="services-title" className="container-site relative isolate pt-32 pb-10 md:pt-44 md:pb-14">
+        <PageField />
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div className="flex flex-col items-start gap-6 lg:col-span-8">
-            <Tag>{hero.tag}</Tag>
             <h1 id="services-title" className="display-face text-display">
               {hero.title}
             </h1>

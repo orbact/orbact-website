@@ -333,3 +333,93 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   }
 }
 @keyframes word-in { from { opacity: 0.5; } }
+
+/* ── Redesign sections (2026-11-28): statement chips, media reel, fanned facts, orange band ── */
+@layer components {
+  .statement-chip {
+    display: inline-grid;
+    place-items: center;
+    width: 1.1em;
+    height: 0.82em;
+    margin-inline: 0.06em;
+    vertical-align: -0.04em;
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-accent);
+  }
+  .statement-chip svg { width: 0.46em; height: 0.46em; }
+  .statement-chip[data-tone="accent"] { background: var(--color-accent); color: var(--color-ink); }
+
+  .reel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    max-height: 88svh;
+    border-radius: var(--radius-panel);
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  @media (min-width: 768px) { .reel { aspect-ratio: 16 / 9; } }
+  .reel-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 30%, transparent 50%, rgb(0 0 0 / 0.72));
+  }
+  .reel-tab {
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: var(--radius-pill);
+    background: rgb(0 0 0 / 0.45);
+    backdrop-filter: blur(10px);
+    font-size: var(--text-small);
+    font-weight: 560;
+    color: var(--color-surface);
+    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
+  }
+  .reel-tab[aria-pressed="true"] { background: var(--color-surface); color: var(--color-ink); }
+
+  .fact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 17rem;
+    padding: 24px;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-2);
+    transition: rotate 500ms var(--ease-out), translate 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+  }
+  .fact-card[data-lead] { background: var(--color-accent); color: var(--color-ink); }
+  .fact-card[data-lead] .fact-body { color: var(--color-ink); }
+  @media (min-width: 1024px) {
+    .facts-fan { display: flex; justify-content: center; padding-block: 24px; }
+    .fact-card { width: 18rem; margin-inline: -8px; rotate: var(--rot); translate: 0 var(--lift); }
+    .fact-card:hover { z-index: 2; rotate: 0deg; translate: 0 -14px; box-shadow: var(--shadow-3); }
+  }
+
+  .band-icon {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.35);
+  }
+  @media (max-width: 767px) { .band-icon { display: none; } }
+}
+@supports (animation-timeline: view()) {
+  html[data-motion="full"] .reel-grow {
+    animation: reel-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+@keyframes reel-grow { from { scale: 0.86; border-radius: 56px; } }
+html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
+@keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }

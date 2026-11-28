@@ -10,10 +10,6 @@ export function Process({ copy, phases }: { copy: HomePage["process"]; phases: P
 
   return (
     <section id="process" tabIndex={-1} data-surface="ink" className="slab mt-(--section-y) focus:outline-none">
-      <span className="notch-tab">
-        <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-        {copy.tag}
-      </span>
       <div className="container-site flex flex-col gap-12 py-(--section-y) md:gap-16">
         <SectionHeader tone="ink" title={copy.title} intro={copy.intro} />
         <ProcessStage phases={phases} />

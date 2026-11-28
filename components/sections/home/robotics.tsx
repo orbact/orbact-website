@@ -16,10 +16,6 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
   const t = homeUi.sensor;
   return (
     <section id="robotics" data-surface="ink" className="slab mt-(--section-y)">
-      <span className="notch-tab">
-        <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-        {copy.tag}
-      </span>
       {/* Committed rose field, at section scale. */}
       <div
         aria-hidden

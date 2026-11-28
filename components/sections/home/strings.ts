@@ -47,5 +47,5 @@ export const homeUi = {
     deliverables: "Deliverables",
     swipe: "Swipe for more",
   },
-  cta: { ask: "or ask the assistant" },
+  cta: { ask: "Ask the assistant", askTitle: "Questions first? Talk it through." },
 } as const;

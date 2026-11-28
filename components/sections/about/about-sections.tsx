@@ -1,4 +1,5 @@
 import { Parallax } from "@/components/motion/parallax";
+import { PageField } from "@/components/motion/circuit-field";
 import { WordReveal } from "@/components/motion/word-reveal";
 import { RING_PATH } from "@/components/site/logo";
 import { SmartImage } from "@/components/ui/smart-image";
@@ -16,10 +17,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function AboutHero({ hero }: { hero: AboutPage["hero"] }) {
   return (
     <>
-      <section aria-labelledby="about-title" className="container-site pt-32 pb-10 md:pt-44 md:pb-14">
+      <section aria-labelledby="about-title" className="container-site relative isolate pt-32 pb-10 md:pt-44 md:pb-14">
+        <PageField />
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div className="flex flex-col items-start gap-6 lg:col-span-8">
-            <Tag>{hero.tag}</Tag>
             <h1 id="about-title" className="display-face text-display">
               {hero.title}
             </h1>

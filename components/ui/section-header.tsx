@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { Tag } from "./tag";
 
 type SectionHeaderProps = {
   tag?: string;
@@ -13,7 +12,8 @@ type SectionHeaderProps = {
   className?: string;
 };
 
-export function SectionHeader({ tag, title, intro, align = "split", as: H = "h2", tone = "light", className }: SectionHeaderProps) {
+// `tag` is accepted for CMS compatibility but not rendered: an eyebrow above a heading is a banned pattern (impeccable).
+export function SectionHeader({ title, intro, align = "split", as: H = "h2", tone = "light", className }: SectionHeaderProps) {
   const muted = tone === "ink" ? "text-fog" : "text-graphite";
   return (
     <header
@@ -25,7 +25,6 @@ export function SectionHeader({ tag, title, intro, align = "split", as: H = "h2"
       )}
     >
       <div className={cn("flex flex-col gap-5", align !== "center" && "items-start", align === "split" && "lg:col-span-5", align === "center" && "items-center")}>
-        {tag && <Tag tone={tone}>{tag}</Tag>}
         <H className={cn(H === "h1" ? "display-face text-display" : "face-h2 text-h2")}>{title}</H>
       </div>
       {intro && (

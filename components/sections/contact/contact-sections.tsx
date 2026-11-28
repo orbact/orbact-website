@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail } from "lucide-react";
+import { PageField } from "@/components/motion/circuit-field";
 import type { ReactNode } from "react";
 import { RING_PATH } from "@/components/site/logo";
 import { Tag } from "@/components/ui/tag";
@@ -14,7 +15,8 @@ const t = pagesUi.contact;
  */
 export function ContactLayout({ page, site, form }: { page: ContactPage; site: SiteSettings; form: ReactNode }) {
   return (
-    <section aria-labelledby="contact-title" className="container-site pt-32 pb-(--section-y) md:pt-44">
+    <section aria-labelledby="contact-title" className="container-site relative isolate pt-32 pb-(--section-y) md:pt-44">
+      <PageField />
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-16">
         <div className="flex flex-col items-start gap-6 lg:col-span-5">
           <Tag>{page.hero.tag}</Tag>

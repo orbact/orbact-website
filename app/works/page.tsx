@@ -3,6 +3,7 @@ import { pageMetadata } from "@/components/sections/services/metadata";
 import { WorkCard } from "@/components/sections/works/work-card";
 import { ALL, facetSlug as slug, matchesFilters } from "@/components/sections/works/filters";
 import { WorksBrowser } from "@/components/sections/works/works-browser";
+import { PageField } from "@/components/motion/circuit-field";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getServices, getWorks, getWorksPage } from "@/lib/content";
 
@@ -29,7 +30,8 @@ export default async function WorksPage({ searchParams }: { searchParams: Promis
     .map((w) => w.slug);
 
   return (
-    <section aria-labelledby="works-title" className="container-site pt-32 pb-(--section-y) md:pt-44">
+    <section aria-labelledby="works-title" className="container-site relative isolate pt-32 pb-(--section-y) md:pt-44">
+      <PageField />
       <SectionHeader as="h1" tag={page.hero.tag} title={<span id="works-title">{page.hero.title}</span>} intro={page.hero.lead} />
       <div className="mt-12 md:mt-16">
         <WorksBrowser
