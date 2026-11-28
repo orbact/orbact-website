@@ -34,6 +34,7 @@ reports/
 .gstack/
 .impeccable/live/
 .impeccable/config.local.json
+.impeccable/review/
 
 # inputs: reference images are third-party; company doc and logo are copied into the app where needed
 Resources/Design Ideas/

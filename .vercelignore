@@ -13,3 +13,4 @@ node_modules/
 .next/
 studio/node_modules/
 studio/dist/
+.impeccable/review/
