@@ -76,9 +76,8 @@ export async function Footer() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="ghost-wordmark">
-        ORBACT
-      </div>
+      {/* Pure decoration (WCAG 1.4.3 exempts it): drawn via CSS content so it isn't text in the document. */}
+      <div aria-hidden="true" className="ghost-wordmark" data-text="ORBACT" />
     </footer>
   );
 }

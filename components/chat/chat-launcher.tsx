@@ -39,18 +39,16 @@ export function ChatLauncher() {
           setLoaded(true);
           setOpen((o) => !o);
         }}
+        // Named by its visible text (WCAG 2.5.3, Label in Name); aria-expanded carries open/closed.
         aria-expanded={open}
         aria-controls={loaded ? "orbact-chat" : undefined}
-        aria-label={open ? ui.chat.close : ui.chat.open}
         className={cn(
           "fixed right-4 bottom-4 z-95 flex h-12 items-center gap-2 rounded-pill bg-ink px-4 text-small font-[560] text-paper shadow-btn-ink transition-[scale] duration-(--dur-press) active:scale-[0.96] md:right-6 md:bottom-6",
           open && "max-md:hidden",
         )}
       >
         {open ? <X className="size-5" aria-hidden /> : <MessageSquareText className="size-5" aria-hidden />}
-        <span aria-hidden className="max-md:hidden">
-          {ui.chat.launcher}
-        </span>
+        <span className="max-md:sr-only">{ui.chat.launcher}</span>
       </button>
     </>
   );

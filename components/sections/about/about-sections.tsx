@@ -281,7 +281,7 @@ export function Principles({ principles }: { principles: AboutPage["principles"]
         <ol className="flex flex-col lg:col-span-8">
           {principles.map((p, i) => (
             <li key={p.title} className="grid gap-2 border-t border-line py-6 md:grid-cols-[5rem_1fr] md:gap-6 md:py-8">
-              <span className="font-mono text-h3 leading-none text-mute tabular">{pad(i + 1)}</span>
+              <span className="font-mono text-h3 leading-none text-graphite tabular xl:text-mute">{pad(i + 1)}</span>
               <div className="flex flex-col gap-2">
                 <h3 className="face-h3 text-h3">{p.title}</h3>
                 <p className="max-w-[56ch] text-graphite">{p.body}</p>

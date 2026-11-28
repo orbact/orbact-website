@@ -21,7 +21,9 @@ export async function Header() {
           </Link>
           <NavLinks links={nav} className="hidden md:flex" />
           <div className="flex items-center justify-self-end gap-1.5">
-            <PaletteTrigger label={ui.palette.open} className="hidden h-10 px-2 md:inline-flex">
+            {/* Named by its content, so the visible "⌘K" is part of the name (WCAG 2.5.3, Label in Name). */}
+            <PaletteTrigger className="hidden h-10 px-2 md:inline-flex">
+              <span className="sr-only">{ui.palette.open}</span>
               <Keycap>⌘K</Keycap>
             </PaletteTrigger>
             <Button href={primaryCta.href} size="sm" className="hidden md:inline-flex">

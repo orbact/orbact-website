@@ -31,7 +31,7 @@ export function Marquee({
     return () => io.disconnect();
   }, []);
 
-  const li = cn("face-h3 text-h3 whitespace-nowrap text-mute transition-colors duration-(--dur-hover) hover:text-ink", itemClassName);
+  const li = cn("face-h3 text-h3 whitespace-nowrap text-graphite xl:text-mute transition-colors duration-(--dur-hover) hover:text-ink", itemClassName);
   return (
     <div
       ref={ref}

@@ -223,6 +223,7 @@
     user-select: none;
     pointer-events: none;
   }
+  .ghost-wordmark::before { content: attr(data-text); }
 }
 
 /* Reveal variants (Reveal handles fade-up in globals.css). Hidden only with JS + full motion. */
