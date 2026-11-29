@@ -483,6 +483,12 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
   .pts-row > li { padding: 16px; border: 0; border-radius: var(--radius-card-sm); background: var(--color-ink-raised); box-shadow: var(--shadow-ink-card); }
   .pts-row > * { flex-basis: 88%; }
 
+  /* Services bento: equal cards; the illustration gives way first. */
+  .bento > * { height: clamp(330px, 48svh, 390px); overflow: hidden; }
+  .tile-agents > :last-child,
+  .tile-automation > :last-child { min-height: 0; overflow: hidden; mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .tile-robotics > :first-child { min-height: 0; }
+
   /* About: founder as a compact card, roadmap and principles as cards. */
   .founder-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 14px 16px; padding: 20px; }
   .founder-card > :first-child { width: 88px; aspect-ratio: 1; }

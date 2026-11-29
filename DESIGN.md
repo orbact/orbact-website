@@ -268,16 +268,16 @@ A centred content column (`max-content` 1320px plus gutters, `clamp(20px, 4vw, 4
 
 Black slabs and the orange band run nearly full-bleed: 12px side margins on phones and 16px from 768px, so the grey ground frames them. Section headers default to a split (title 5 columns, intro 7 from column 7); `center` is for the hero, statement and the engagement trio; `start` for stacked bands and the FAQ's sticky left column.
 
-Home runs: Hero (headline; the CMS **Hero pills** list, editable in length and order, floating pills: from 1024px three keep their original spots and four to ten float in two loose, tilted columns beside the headline, alternating sides and clear of the words; below 1024 they float as a tilted cluster under the headline; more than ten fall back to a tidy row; the Orbact Console overhanging the fold) → Statement + services, one section (the statement's fanned deck of three cards revolves into the three service cards, Robotics, Agentic AI and AI Automation, which then open; the foundation row sits underneath. Wide screens hold the section briefly; phones deal the deck out of the card row; reduced motion shows the still stack) → Media reel (16:9 from 768px, 4:5 on phones, max 88svh) → Process (black slab) → Robotics (black slab) → Works (three cards) → Ecosystem (the orange band) → Ways to work (fanned engagement trio, orange middle card) → FAQ (sticky title, 7-column list) → closing CTA cards (black project card 1.45fr, white assistant card 1fr).
+Home runs: Hero (headline; the CMS **Hero pills** list, editable in length and order, floating pills: from 1024px three keep their original spots and four to ten float in two loose, tilted columns beside the headline, alternating sides and clear of the words; below 1024 they float as a tilted cluster under the headline; more than ten fall back to a tidy row; the Orbact Console overhanging the fold) → Statement (fanned three-card deck above a scroll-scrubbed sentence with inline icon chips) → Services bento (robotics tile 7 columns × 2 rows, agents and automation 5 columns, a full-width foundation row) → Media reel (16:9 from 768px, 4:5 on phones, max 88svh) → Process (black slab) → Robotics (black slab) → Works (three cards) → Ecosystem (the orange band) → Ways to work (fanned engagement trio, orange middle card) → FAQ (sticky title, 7-column list) → closing CTA cards (black project card 1.45fr, white assistant card 1fr).
 
 Responsive: breakpoints 480 / 768 / 1024 / 1280 / 1536. Below 1024 every multi-column composition collapses to a single column, and horizontal sets (process phases, works, console steps) become scroll-snap rows that bleed to the viewport edge with gutter padding. The console reorders on phones: stage first, steps as a horizontal scroller, supervisor panel last. Usable from 360px.
 
 Phones (<768) have their own layer; every rule for it sits in a `max-width: 767px` query or on `md:hidden` elements, so 768 and up render unchanged (verified by pixel diff):
 - **Thumb dock:** a black pill fixed at the bottom with the four sections and an orange Ask button. It replaces the floating chat button and hides on scroll down, while a field has focus and while the chat is open.
-- **Swipe rows with dots:** the service cards, process phases, works and the engagement trio become 86%-wide scroll-snap rows. `SnapDots` follows the snapped card, jumps on tap and makes the row focusable while it scrolls. A 6ms haptic tick plays where supported.
+- **Swipe rows with dots:** the services bento, process phases, works and the engagement trio become 86%-wide scroll-snap rows. `SnapDots` follows the snapped card, jumps on tap and makes the row focusable while it scrolls. A 6ms haptic tick plays where supported.
 - **Compact console:** the terminal keeps its last lines under a top fade, and the supervisor keeps Run and Approve. A tap on the robot stage steers and grips (a scroll that starts on it never grips), a horizontal swipe on the stage switches service, and the active step scrolls into view.
 - **Reel:** the tabs sit in one scrollable row, a swipe on the card changes service, and the arrows step aside.
-- **Statement deck:** the deck sits fanned on the first service card and deals out into the row as it scrolls in, each card revolving and opening.
+- **Statement deck:** a tap deals the cards round.
 - **Section length:** every section fits one phone screen (≤ 800px at 390×844). The home hero is the exception by design: it spans two screens, hero then console. Forms and legal documents are the other exceptions. Phones use a 56px section rhythm.
   - **Tabs:** `MobileTabs` with a `MobileTabBar` under the title, and panels marked `data-mtab`.
     - **Services sections:** Overview | Demo | Capabilities | Outcomes. Capabilities are a swipe row, and Outcomes is a two-card row of the list and the callout.
@@ -287,7 +287,7 @@ Phones (<768) have their own layer; every rule for it sits in a `max-width: 767p
     - the process phases, closing on the AI rule as an orange card;
     - the robotics points, under a 21:9 photo strip (the sensor overlay is hidden);
     - the roadmap stages, the principles, and the Works list.
-  - **Compact cards:** the home service cards are capped at `clamp(330px, 48svh, 390px)`, and their illustrations fade out first. The console drops the joint readout, and its supervisor becomes one row. The closing cards drop their minimum heights.
+  - **Compact cards:** the home services bento cards are capped at `clamp(330px, 48svh, 390px)`, and their illustrations fade out first. The console drops the joint readout, and its supervisor becomes one row. The closing cards drop their minimum heights.
   - **Long lists** fold behind "Show all N" (`MobileMore`, 2–4 shown): About industries, the agent roster, and the legal pages (3 sections shown; a deep link opens the rest).
   - **Contact:** the live brief stays on wider screens, since on phones it would sit below the send button.
   - **Footer:** the link columns fold into tap-to-open groups (`FooterGroup`).
@@ -370,13 +370,6 @@ A black 28px frame with a hairline (so it also reads on the robotics slab): a ho
 ### Brief terminal (Contact)
 A black card that mirrors the contact form as a terminal brief (`brief $ new --type …`, service, budget, presence of name and email, message word count, then "ready to send" in orange). Browser-only, never echoes personal data, `aria-hidden` with a visible note that nothing is sent until the visitor presses send.
 
-### Statement → services deck (signature motion)
-One section, one shared element per card: each service card carries a deck face on its back (the code card, then two monochrome photos).
-- **Wide screens (≥1024 and ≥640 tall):** the section is 185svh with a sticky 100svh stage. The deck bursts open as the section arrives and holds above the sentence while its words light up. The sentence then lifts away, and each card revolves 180° while flying from the deck to its slot in a row of three, eased `cubic-bezier(0.65, 0, 0.35, 1)`. The cards open in reading order, then the header and foundation row rise in.
-- **Phones and tablets:** the deck sits fanned on the row and deals out with the same revolve as the row scrolls in.
-- **How it's built:** all motion is transform and opacity on CSS scroll timelines; `merge-scene.tsx` only measures the deck offsets (`--dx`, `--dy`, `--s`, `--fan`). Without scroll timelines or with reduced motion there is no scene: the markup is the finished, still section.
-- **Composition:** a row of three equal cards is a deliberate exception to the "no headline over three cards" rule. It's earned by the deck-to-cards continuity, and each card carries its own visual: the robotics photo with sensor boxes, the agent run log, the workflow graph.
-
 ### Circuit Field (signature)
 A canvas dot grid (28px pitch, Light Hairline dots) with seven orange signals tracing right-angle paths and fading trails. Decorative and `aria-hidden`; paused off screen; under reduced motion it draws the grid once, except a `settled` field (About's Vision card, where no text sits over it), which holds one frozen frame with full trails. Always masked away from text. Used behind the home hero, every inner page hero (`PageField`), the project CTA card (30% opacity) and About's Vision card (masked to its lower-left corner).
 
@@ -384,7 +377,7 @@ A canvas dot grid (28px pitch, Light Hairline dots) with seven orange signals tr
 - **Easing:** `--ease-out` (0.23, 1, 0.32, 1) for UI and entrances; `--ease-in-out` for on-screen movement; `--ease-drawer` (0.32, 0.72, 0, 1) for nav, sheets and panels; `--ease-editorial` (0.16, 1, 0.3, 1) for reveals and the hero; linear for scrubbed timelines and marquees. No `ease-in` on UI.
 - **Durations:** press 120ms, hover 180, UI 220, panel 280, page 360, reveal 700, hero 1100. Reveal stagger 40ms.
 - **What animates:** transform and opacity. Listed exceptions: SVG `stroke-dashoffset` (arm path, beams, detection boxes, process arcs), `clip-path` (image reveals, the hero highlight wipe), the FAQ `grid-template-rows` open, colour/background transitions on controls, and a one-time entrance blur (`filter: blur(4–6px)` → 0) on the hero words, every page H1's words, the hero pills and the console under full motion only.
-- **Scroll:** CSS scroll timelines where supported (reel-grow, the statement → services deck scene in merge.css, scroll-words with unrevealed words at 0.5 opacity so they stay ≥3:1); GSAP ScrollTrigger (lazy) for the pinned process stage at ≥1024 and parallax at ≥1024 with a fine pointer (default speed 0.85 = ±75px, capped at ±80px).
+- **Scroll:** CSS scroll timelines where supported (reel-grow, deck-burst, scroll-words with unrevealed words at 0.5 opacity so they stay ≥3:1); GSAP ScrollTrigger (lazy) for the pinned process stage at ≥1024 and parallax at ≥1024 with a fine pointer (default speed 0.85 = ±75px, capped at ±80px).
 - **Reduced:** `html[data-motion="reduced"]` (OS setting, the site toggle or low-power signals) stops loops, pins, scrubs, parallax, magnetic pull and marquee motion and shows every final state. The scroll-progress bar keeps tracking because it follows the user's own scroll.
 - **Keyboard-initiated UI does not animate** (command palette, focus moves).
 

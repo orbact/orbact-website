@@ -4,7 +4,8 @@ import { Hero } from "@/components/sections/home/hero";
 import { MediaReel } from "@/components/sections/home/media-reel";
 import { Process } from "@/components/sections/home/process";
 import { Robotics } from "@/components/sections/home/robotics";
-import { StatementServices } from "@/components/sections/home/statement-services";
+import { ServicesBento } from "@/components/sections/home/services-bento";
+import { Statement } from "@/components/sections/home/statement";
 import { Works } from "@/components/sections/home/works";
 import { getFaqs, getHomePage, getProcessPhases, getServices, getWorks } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
@@ -28,7 +29,8 @@ export default async function Home() {
   return (
     <>
       <Hero hero={home.hero} />
-      <StatementServices statement={home.statement} copy={home.services} services={services} />
+      <Statement copy={home.statement} id="intro" />
+      <ServicesBento copy={home.services} services={services} />
       <MediaReel services={services} roboticsVideo={home.robotics.video} />
       <Process copy={home.process} phases={phases} />
       <Robotics copy={home.robotics} />
