@@ -116,6 +116,9 @@ Resources/                # inputs (company doc, logo, design refs). Gitignored:
 
 ## Conventions
 
+- **Every edit covers both layouts** (user rule, 2026-11-29): any change must be adapted to, and verified on, both the web layout (≥768px) and the phone layout (<768px).
+  - The phone layer is described in DESIGN.md › Layout › Phones. It includes the dock, swipe rows with `SnapDots`, `MobileTabs` panels, `MobileMore` folds, and one-screen sections (≤ 800px at 390×844).
+  - Check 1440/1024/768 and 390/360 (touch) before calling a change done.
 - **Server components by default.** Client components are small islands (`"use client"` at the leaf). No data fetching in client components except the chat stream.
 - **Rendering:** pages render per request (a consequence of nonce CSP), with CMS data cached via tagged fetch caching and revalidated by the Sanity webhook. Never call Supabase from a page render; it is only for API routes.
 - **Content:** all page copy, services, works, FAQ, about, SEO metadata, nav/footer and chatbot knowledge come from Sanity. Components hold no hardcoded marketing copy. The exceptions are UI strings in `lib/i18n/en.ts` and the chatbot system prompt, which stays in code and never in the CMS.
