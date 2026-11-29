@@ -43,14 +43,16 @@ export function AboutHero({ hero }: { hero: AboutPage["hero"] }) {
 }
 
 /**
- * Vision, as one wide black card with the circuit field behind it. The mission is not repeated here: the hero lead
+ * Vision, as one wide white card with the circuit field in its lower-left corner (light, so it never doubles the black
+ * philosophy slab that follows). The mission is not repeated here: the hero lead
  * already states it. The heading names the card; the statement is its body (no label above a statement).
  */
 export function Vision({ vision }: { vision: string }) {
   return (
-    <section aria-labelledby="vision-title" data-surface="ink" className="relative isolate mx-3 mt-(--section-y) overflow-hidden rounded-panel bg-ink text-paper md:mx-4">
-      <div aria-hidden className="absolute inset-0 -z-1 opacity-50 [mask-image:linear-gradient(200deg,black,transparent_70%)]">
-        <CircuitField />
+    <section aria-labelledby="vision-title" className="relative isolate mx-3 my-(--section-y) overflow-hidden rounded-panel bg-surface shadow-2 md:mx-4">
+      {/* The field lives in the empty lower-left corner, under the heading column and clear of all text. */}
+      <div aria-hidden className="absolute inset-0 -z-1 [mask-image:radial-gradient(38%_60%_at_10%_100%,black,transparent)]">
+        <CircuitField settled />
       </div>
       <div className="container-site grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-6">
         <h2 id="vision-title" className="face-h2 text-h2 lg:col-span-4">
@@ -132,7 +134,7 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
           {t.agents}
           <span className="rounded-pill bg-ink-raised px-2 py-0.5 font-mono text-caption text-fog tabular">{agents.length}</span>
         </h3>
-        <span className="flex items-center gap-2 font-mono text-caption text-fog tabular">
+        <span className="hidden items-center gap-2 font-mono text-caption text-fog tabular sm:flex">
           <span aria-hidden className={cn("size-1.5 rounded-full", assisting ? "bg-steel" : "bg-mute")} />
           {summary}
         </span>

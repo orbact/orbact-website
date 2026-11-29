@@ -485,7 +485,7 @@
       },
       {
         "name": "The Monochrome Footage Rule",
-        "body": "Every photo and video sits inside `.media-mono` (a static `grayscale(1) contrast(1.06)` filter, never animated). If a frame shows a colour other than orange, it is wrong.",
+        "body": "Every photo and video in `<main>` is graded by one global rule (`main :is(img, video)`: a static `grayscale(1) contrast(1.06)` filter, never animated; `[data-color]` opts out). If a frame shows a colour other than orange, it is wrong.",
         "section": "colors"
       },
       {

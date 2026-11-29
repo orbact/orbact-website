@@ -15,10 +15,11 @@ const token = (el: Element, name: string) => getComputedStyle(el).getPropertyVal
 
 /**
  * A light dot grid with a few orange signals tracing right-angle paths across it, like traces on a board. Decorative
- * (aria-hidden), drawn on a canvas that pauses off screen; reduced motion draws one frozen frame with full trails.
+ * (aria-hidden), drawn on a canvas that pauses off screen; reduced motion draws the grid once (or, with `settled`, one
+ * frozen frame with full trails) and nothing moves.
  * Callers mask it so it stays clear of text.
  */
-export function CircuitField({ className }: { className?: string }) {
+export function CircuitField({ className, settled }: { className?: string; /** Under reduced motion, hold a frame with full trails (only where no text sits over the field). */ settled?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const reduced = useMotionLevel() === "reduced";
 
@@ -86,8 +87,8 @@ export function CircuitField({ className }: { className?: string }) {
       cols = Math.ceil(w / GAP) + 1;
       rows = Math.ceil(h / GAP) + 1;
       signals = Array.from({ length: SIGNALS }, spawn);
-      // Reduced motion: advance once to full trails, then hold that frame.
-      if (reduced) {
+      // Reduced motion: a settled field advances once to full trails and holds that frame; others draw the grid only.
+      if (reduced && settled) {
         for (const s of signals) s.wait = 0;
         for (let k = 0; k < TAIL; k++) step();
       }
@@ -132,7 +133,7 @@ export function CircuitField({ className }: { className?: string }) {
       ro.disconnect();
       io.disconnect();
     };
-  }, [reduced]);
+  }, [reduced, settled]);
 
   return <canvas ref={ref} aria-hidden className={cn("pointer-events-none absolute inset-0 h-full w-full", className)} />;
 }

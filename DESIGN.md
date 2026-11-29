@@ -230,7 +230,7 @@ A greyscale world from pure white to pure black with a single neon-orange signal
 ### Named Rules
 **The One Signal Rule.** Orange is the only chroma on the page. It marks what is live, active, next or focused. It is a signal-sized area (bar, dot, segment, active row, one button), never a flat section wash, with one exception per page: the drenched "Tools we work with" band. Orange may also glow as a soft radial light behind a subject on black (the robotics slab) or faintly behind a page-hero headline (`--grad-hero`, 10%).
 
-**The Monochrome Footage Rule.** Every photo and video sits inside `.media-mono` (a static `grayscale(1) contrast(1.06)` filter, never animated). If a frame shows a colour other than orange, it is wrong.
+**The Monochrome Footage Rule.** Every photo and video in `<main>` is graded by one global rule (`main :is(img, video)`: a static `grayscale(1) contrast(1.06)` filter, never animated; `[data-color]` opts out). If a frame shows a colour other than orange, it is wrong.
 
 **The Small Orange Text Rule.** Orange text under 24px on paper or white uses Signal Orange, Ink Weight (#B84100). Full #FF5C00 text is for black surfaces and display sizes.
 
@@ -244,7 +244,7 @@ A greyscale world from pure white to pure black with a single neon-orange signal
 
 ### Hierarchy
 - **Display XL** (640, wdth 115, clamp 3rem → 6rem, 0.94, -0.04em): the home hero headline only. Capped at 6rem so the two lines stay one composed block above the console.
-- **Display** (620, wdth 112, clamp 2.5rem → 5.25rem, 0.98, -0.04em): page-hero H1s, the statement sentence, the closing CTA title, About's philosophy quote.
+- **Display** (620, wdth 112, clamp 2.5rem → 5.25rem, 0.98, -0.04em): page-hero H1s, the statement sentence, the closing CTA title, About's philosophy quote. Every page H1 uses the title grammar (`HeroTitle`): words resolve from blur in reading order and an orange bar wipes in behind the last word, as "Engineered." does on Home.
 - **Headline** (600, wdth 108, clamp 2rem → 3.5rem, 1.04, -0.032em): section H2s.
 - **Title** (580, wdth 104, clamp 1.375rem → 1.75rem, 1.18, -0.018em): card and work titles, marquee tool names, phase names.
 - **Lead** (400, clamp 1.125rem → 1.375rem, 1.5): intro paragraphs, 40–46ch, in Graphite on light and Fog on black.
@@ -272,7 +272,12 @@ Home runs: Hero (headline, pills, Orbact Console overhanging the fold) → State
 
 Responsive: breakpoints 480 / 768 / 1024 / 1280 / 1536. Below 1024 every multi-column composition collapses to a single column, and horizontal sets (process phases, works, console steps) become scroll-snap rows that bleed to the viewport edge with gutter padding. The console reorders on phones: stage first, steps as a horizontal scroller, supervisor panel last. Usable from 360px.
 
-Inner pages (Services, Works, About, Contact) open with a page hero carrying the `PageField` circuit canvas: full viewport width, at most `min(70svh, 620px)` tall, masked to fade out before the headline.
+Inner pages (Services, Works, About, Contact) open with a page hero carrying the `PageField` circuit canvas: full viewport width, at most `min(70svh, 620px)` tall, masked to fade out before the headline. Each has one authored moment and closes on the Home closing cards (Contact closes on its FAQ):
+- **Services:** hero media panel → sticky service sub-nav → one section per layer, each with its live service instrument and the CMS footage or photo as a parallax inset; capability cards and dense capability lists alternate so the page is never four identical grids → how the layers connect → the Home process stage → the tools band → FAQ.
+- **Works:** filterable cards whose system outline slides up over the picture on hover or focus (fine pointers) → the ways-to-work trio.
+- **Case page:** concept banner, header, media, meta, then Challenge → Approach → System (a black pipeline panel, S01–S04, ending on an orange "a person approves" step) → Human checkpoints (light cards) → Outcome → neighbours.
+- **About:** hero media → the Vision card (white, circuit field in its lower-left corner) → philosophy (scrubbed words on black) → founder card beside the internal-agent roster (an orange wash steps down the rows on screen) → roadmap → "Who we serve" as the page's orange band above the industry detail grid → values.
+- **Contact:** the form inside a black instrument frame, the live "Your brief" terminal, next steps, direct email and socials, FAQ.
 
 ## Elevation & Depth
 
@@ -336,15 +341,21 @@ A black desktop-style frame (padding 10/14px, radius 28/40px) with a menu bar (t
 A 36px-radius black frame with monochrome footage, a top and bottom shade gradient, pill tabs (45% black with blur; white when pressed), arrow icon buttons, a display headline with a white pill CTA, and one orange-filling segment per service. Under full motion it grows from 86% scale as it scrolls into view.
 
 ### Signal Band (signature)
-The page's one orange surface: a 36px-radius band holding a headline, two text-only marquee rows of tool names in opposite directions (Title type, ink, white on hover) and drifting white icon discs in the empty corners (hidden below 768px). Marquees pause on hover, focus and off screen, and wrap to static rows under reduced motion.
+The page's one orange surface: a 36px-radius band holding a headline, two text-only marquee rows (tool names on Home and Services, industries on About) in opposite directions (Title type, ink, white on hover) and drifting white icon discs in the empty corners (hidden below 768px; the lower discs only when a caption gives them room). Marquees pause on hover, focus and off screen, and wrap to static rows of whole names under reduced motion.
+
+### Service instrument
+A black 28px frame with a hairline (so it also reads on the robotics slab): a host label, "Illustrative", a pause button; the hero console's stage for that layer (robot arm, agent nodes or the automation flow) above a four-line terminal, or a terminal-only build log for the foundation layer; the human checkpoint as an orange-dot caption. It steps every 1.6s only while on screen and settles on the run's last step under reduced motion. Below a 470px stage the flow's tiles shrink, labels wrap and the system chips step aside.
+
+### Brief terminal (Contact)
+A black card that mirrors the contact form as a terminal brief (`brief $ new --type …`, service, budget, presence of name and email, message word count, then "ready to send" in orange). Browser-only, never echoes personal data, `aria-hidden` with a visible note that nothing is sent until the visitor presses send.
 
 ### Circuit Field (signature)
-A canvas dot grid (28px pitch, Light Hairline dots) with seven orange signals tracing right-angle paths and fading trails. Decorative and `aria-hidden`; paused off screen; draws the grid once and stops under reduced motion. Always masked away from text. Used behind the home hero, every inner page hero (`PageField`) and the project CTA card (30% opacity).
+A canvas dot grid (28px pitch, Light Hairline dots) with seven orange signals tracing right-angle paths and fading trails. Decorative and `aria-hidden`; paused off screen; under reduced motion it draws the grid once, except a `settled` field (About's Vision card, where no text sits over it), which holds one frozen frame with full trails. Always masked away from text. Used behind the home hero, every inner page hero (`PageField`), the project CTA card (30% opacity) and About's Vision card (masked to its lower-left corner).
 
 ### Motion grammar
 - **Easing:** `--ease-out` (0.23, 1, 0.32, 1) for UI and entrances; `--ease-in-out` for on-screen movement; `--ease-drawer` (0.32, 0.72, 0, 1) for nav, sheets and panels; `--ease-editorial` (0.16, 1, 0.3, 1) for reveals and the hero; linear for scrubbed timelines and marquees. No `ease-in` on UI.
 - **Durations:** press 120ms, hover 180, UI 220, panel 280, page 360, reveal 700, hero 1100. Reveal stagger 40ms.
-- **What animates:** transform and opacity. Listed exceptions: SVG `stroke-dashoffset` (arm path, beams, detection boxes, process arcs), `clip-path` (image reveals, the hero highlight wipe), the FAQ `grid-template-rows` open, colour/background transitions on controls, and a one-time entrance blur (`filter: blur(4–6px)` → 0) on the hero words, pills and console under full motion only.
+- **What animates:** transform and opacity. Listed exceptions: SVG `stroke-dashoffset` (arm path, beams, detection boxes, process arcs), `clip-path` (image reveals, the hero highlight wipe), the FAQ `grid-template-rows` open, colour/background transitions on controls, and a one-time entrance blur (`filter: blur(4–6px)` → 0) on the hero words, every page H1's words, the hero pills and the console under full motion only.
 - **Scroll:** CSS scroll timelines where supported (reel-grow, deck-burst, scroll-words with unrevealed words at 0.5 opacity so they stay ≥3:1); GSAP ScrollTrigger (lazy) for the pinned process stage at ≥1024 and parallax at ≥1024 with a fine pointer (default speed 0.85 = ±75px, capped at ±80px).
 - **Reduced:** `html[data-motion="reduced"]` (OS setting, the site toggle or low-power signals) stops loops, pins, scrubs, parallax, magnetic pull and marquee motion and shows every final state. The scroll-progress bar keeps tracking because it follows the user's own scroll.
 - **Keyboard-initiated UI does not animate** (command palette, focus moves).
