@@ -36,7 +36,10 @@ export function MotionProvider() {
       gsapReady.then(({ gsap, ScrollTrigger }) => {
         if (dead) return;
         cancelAnimationFrame(raf);
-        const tick = (time: number) => lenis.raf(time * 1000);
+        // Keep Lenis on the clock it started with (rAF timestamps = performance.now()). gsap.ticker's own time counts
+        // from when GSAP loaded, so handing that over mid-scroll ran Lenis's clock backwards and its damping blew up:
+        // the page jumped to the top and stuck there for seconds.
+        const tick = () => lenis.raf(performance.now());
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
         lenis.on("scroll", ScrollTrigger.update);

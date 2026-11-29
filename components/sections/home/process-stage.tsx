@@ -24,7 +24,7 @@ const pt = (deg: number, r = R) => {
 
 /**
  * "How we work" (DESIGN.md). ≥1024 with heavy motion: GSAP pins the stage for 6 × 70vh; scroll progress
- * drives the arc fills, the active phase cross-fades, and it snaps to phases. Otherwise all six phases show at
+ * drives the arc fills and the active phase cross-fades. Otherwise all six phases show at
  * once: a swipeable row on phones and tablets, a 3x2 grid on desktop.
  */
 export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
@@ -63,12 +63,8 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
       end: () => `+=${window.innerHeight * 0.7 * n}`,
       anticipatePin: 1,
       invalidateOnRefresh: true,
-      snap: {
-        snapTo: 1 / steps,
-        duration: { min: 0.2, max: 0.5 },
-        delay: 0.08,
-        ease: "power1.inOut",
-      },
+      // No snap: ScrollTrigger snapping tweens the native scroll while Lenis animates its own target, so the two
+      // fight. The phases still step with scroll progress.
       onUpdate: (self) => update(self.progress),
       onRefresh: (self) => update(self.progress),
     });
