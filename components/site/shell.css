@@ -359,7 +359,7 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
   .mobile-tabs-bar {
     display: flex;
     gap: 4px;
-    margin-top: 48px;
+    width: 100%;
     padding: 4px;
     border-radius: var(--radius-pill);
     background: var(--color-surface);
@@ -378,11 +378,14 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
   [data-surface="ink"] .mobile-tab { color: var(--color-fog); }
   .mobile-tab[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
   [data-surface="ink"] .mobile-tab[aria-pressed="true"] { background: var(--color-surface); color: var(--color-ink); }
-  .mobile-tabs > [data-mtab] { margin-top: 24px; }
-  .mobile-tabs[data-active="0"] > [data-mtab]:not([data-mtab="0"]),
-  .mobile-tabs[data-active="1"] > [data-mtab]:not([data-mtab="1"]),
-  .mobile-tabs[data-active="2"] > [data-mtab]:not([data-mtab="2"]) { display: none; }
-  html[data-motion="full"] .mobile-tabs > [data-mtab] { animation: tab-in var(--dur-panel) var(--ease-out); }
+  .mobile-tabs > [data-mtab] { margin-top: 20px; }
+  .mobile-tabs[data-active="0"] [data-mtab]:not([data-mtab="0"]),
+  .mobile-tabs[data-active="1"] [data-mtab]:not([data-mtab="1"]),
+  .mobile-tabs[data-active="2"] [data-mtab]:not([data-mtab="2"]),
+  .mobile-tabs[data-active="3"] [data-mtab]:not([data-mtab="3"]) { display: none; }
+  .mobile-tabs[data-active="2"] .svc-media,
+  .mobile-tabs[data-active="3"] .svc-media { display: none; }
+  html[data-motion="full"] .mobile-tabs [data-mtab] { animation: tab-in var(--dur-panel) var(--ease-out); }
 
   /* Service capabilities as a swipe row of cards. */
   .cap-row {
@@ -431,4 +434,80 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
 @media (max-width: 767px) {
   /* The roster's toggle sits inside the black card, in line with the rows. */
   .agent-scan .mobile-more-toggle { align-self: flex-start; margin: 4px 0 14px 18px; }
+}
+
+/* ── Phones (<768): one screen per section. Tighter rhythm, generic swipe rows, compact cards. ── */
+@media (max-width: 767px) {
+  :root { --section-y: 56px; }
+  .mobile-tab { padding-inline: 6px; font-size: var(--text-caption); }
+
+  .swipe-row {
+    display: flex;
+    flex-direction: row;
+    /* A scroll row must not widen its column: its full content width would otherwise count toward the parent's size. */
+    contain: inline-size;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    margin-bottom: -28px;
+    padding: 8px var(--gutter) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .swipe-row::-webkit-scrollbar { display: none; }
+  .swipe-row > * { flex: 0 0 84%; scroll-snap-align: start; }
+
+  /* Process: compact phase cards and the rule as the closing card. */
+  .proc-item { padding: 18px; }
+  .proc-item > p:first-child { font-size: var(--text-h3); }
+  .proc-item > h3 { margin-top: 10px; }
+  .proc-item > h3 + p { margin-top: 8px; }
+  .proc-item > ul { margin-top: 12px; gap: 6px; }
+  .proc-item > ul > li { padding: 4px 10px; }
+  .proc-coda {
+    display: flex;
+    flex: 0 0 min(84%, 380px);
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 22px;
+    scroll-snap-align: start;
+    border-radius: var(--radius-card);
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  /* Robotics: a photo strip, the points as small cards. */
+  .robo-photo { aspect-ratio: 21 / 9; }
+  .pts-row > li { padding: 16px; border: 0; border-radius: var(--radius-card-sm); background: var(--color-ink-raised); box-shadow: var(--shadow-ink-card); }
+  .pts-row > * { flex-basis: 88%; }
+
+  /* Services bento: equal cards; the illustration gives way first. */
+  .bento > * { height: clamp(330px, 48svh, 390px); overflow: hidden; }
+  .tile-agents > :last-child,
+  .tile-automation > :last-child { min-height: 0; overflow: hidden; mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .tile-robotics > :first-child { min-height: 0; }
+
+  /* About: founder as a compact card, roadmap and principles as cards. */
+  .founder-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 14px 16px; padding: 20px; }
+  .founder-card > :first-child { width: 88px; aspect-ratio: 1; }
+  .founder-card > :last-child { grid-column: 1 / -1; }
+  .road-row > span,
+  .road-row > li > span:first-child { display: none; }
+  .road-row > li,
+  .prin-row > li { padding: 20px; border: 0; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-1); }
+
+  .works-row > * { flex-basis: 86%; }
+  .sys-steps > li { padding: 14px 16px; }
+  .sys-steps .text-body { font-size: var(--text-small); }
+}
+@media (max-width: 767px) {
+  /* Services Outcomes tab: the outcomes and the callout as two swipe cards. */
+  .out-row > * { flex-basis: 90%; }
+  .out-row ul { gap: 10px; }
+  .out-row > :first-child { gap: 12px; padding: 20px; border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-1); }
+  [data-surface="ink"] .out-row > :first-child { background: var(--color-ink-raised); box-shadow: var(--shadow-ink-card); }
+  .out-row > :first-child li { font-size: var(--text-small); }
+  .out-row aside { height: 100%; }
 }

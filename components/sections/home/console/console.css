@@ -530,3 +530,11 @@ html[data-motion="reduced"] .flow-scan[data-on]::after { opacity: 0.9; translate
   .console-agent > p:last-child { display: none; }
   .console-stage { touch-action: pan-y pinch-zoom; }
 }
+
+/* Phones: the console fits one screen. The joint readout steps aside; the supervisor is a single row. */
+@media (max-width: 767px) {
+  .console-telemetry { display: none; }
+  .console-agent { flex-direction: row; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; }
+  .console-agent > div:first-child { flex: none; gap: 10px; }
+  .console-approve { flex: 1; min-height: 40px; font-size: var(--text-caption); }
+}

@@ -1,32 +1,45 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { ui } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
+type Tabs = { id: string; labels: readonly string[]; active: number; setActive: (i: number) => void };
+const TabsContext = createContext<Tabs | null>(null);
+
 /**
- * Phones only: a segmented switch that shows one of the following panels at a time (children marked
- * `id="{id}-{i}" data-mtab="{i}"`). From 768px the switch is hidden and every panel renders as before.
+ * Phones only: shows one panel at a time. Panels are any descendants marked `data-mtab="{i}"` (the first of each
+ * carries `id="{id}-{i}"`), so a section can keep its desktop layout and still fit one phone screen. Place
+ * `MobileTabBar` where the switch should sit; from 768px the bar is hidden and every panel renders as before.
  */
-export function MobileTabs({ id, labels, className, children }: { id: string; labels: string[]; className?: string; children: ReactNode }) {
+export function MobileTabs({ id, labels, className, children }: { id: string; labels: readonly string[]; className?: string; children: ReactNode }) {
   const [active, setActive] = useState(0);
   return (
-    <div className={cn("mobile-tabs", className)} data-active={active}>
-      <div role="group" aria-label={ui.tabs.label} className="mobile-tabs-bar md:hidden">
-        {labels.map((label, i) => (
-          <button
-            key={label}
-            type="button"
-            aria-pressed={i === active}
-            aria-controls={`${id}-${i}`}
-            onClick={() => setActive(i)}
-            className="mobile-tab press"
-          >
-            {label}
-          </button>
-        ))}
+    <TabsContext.Provider value={{ id, labels, active, setActive }}>
+      <div className={cn("mobile-tabs", className)} data-active={active}>
+        {children}
       </div>
-      {children}
+    </TabsContext.Provider>
+  );
+}
+
+export function MobileTabBar({ className }: { className?: string }) {
+  const tabs = useContext(TabsContext);
+  if (!tabs) return null;
+  return (
+    <div role="group" aria-label={ui.tabs.label} className={cn("mobile-tabs-bar md:hidden", className)}>
+      {tabs.labels.map((label, i) => (
+        <button
+          key={label}
+          type="button"
+          aria-pressed={i === tabs.active}
+          aria-controls={`${tabs.id}-${i}`}
+          onClick={() => tabs.setActive(i)}
+          className="mobile-tab press"
+        >
+          {label}
+        </button>
+      ))}
     </div>
   );
 }

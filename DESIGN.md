@@ -278,9 +278,17 @@ Phones (<768) have their own layer; every rule for it sits in a `max-width: 767p
 - **Compact console:** the terminal keeps its last lines under a top fade, and the supervisor keeps Run and Approve. A tap on the robot stage steers and grips (a scroll that starts on it never grips), a horizontal swipe on the stage switches service, and the active step scrolls into view.
 - **Reel:** the tabs sit in one scrollable row, a swipe on the card changes service, and the arrows step aside.
 - **Statement deck:** a tap deals the cards round.
-- **Section length:** no section should need much more than two screens.
-  - **Services:** each section shows its header and instrument, then a Capabilities | Outcomes switch (`MobileTabs`). Capabilities become a swipe row of cards with dots.
-  - **Long lists** fold behind "Show all N" (`MobileMore`, 2–4 shown): About industries, principles and the agent roster, the Works list (2 shown), and the legal pages (3 sections shown; a deep link opens the rest).
+- **Section length:** every section fits one phone screen (≤ 800px at 390×844). The home hero is the exception by design: it spans two screens, hero then console. Forms and legal documents are the other exceptions. Phones use a 56px section rhythm.
+  - **Tabs:** `MobileTabs` with a `MobileTabBar` under the title, and panels marked `data-mtab`.
+    - **Services sections:** Overview | Demo | Capabilities | Outcomes. Capabilities are a swipe row, and Outcomes is a two-card row of the list and the callout.
+    - **Services connect:** How it works | The layers.
+    - **About founder:** Founder | Internal agents, with the founder as a compact card (88px photo).
+  - **Swipe rows** (`.swipe-row` with `SnapDots`; `contain: inline-size` so a row never widens its column):
+    - the process phases, closing on the AI rule as an orange card;
+    - the robotics points, under a 21:9 photo strip (the sensor overlay is hidden);
+    - the roadmap stages, the principles, and the Works list.
+  - **Compact cards:** the home services bento cards are capped at `clamp(330px, 48svh, 390px)`, and their illustrations fade out first. The console drops the joint readout, and its supervisor becomes one row. The closing cards drop their minimum heights.
+  - **Long lists** fold behind "Show all N" (`MobileMore`, 2–4 shown): About industries, the agent roster, and the legal pages (3 sections shown; a deep link opens the rest).
   - **Contact:** the live brief stays on wider screens, since on phones it would sit below the send button.
   - **Footer:** the link columns fold into tap-to-open groups (`FooterGroup`).
 - **Works filters:** each group is one swipeable chip row.

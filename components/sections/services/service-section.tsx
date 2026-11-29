@@ -6,7 +6,7 @@ import { VideoLoop } from "@/components/ui/video-loop";
 import type { Service, VideoRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { ServiceInstrument } from "./service-instrument";
-import { MobileTabs } from "@/components/ui/mobile-tabs";
+import { MobileTabBar, MobileTabs } from "@/components/ui/mobile-tabs";
 import { SnapDots } from "@/components/ui/snap-dots";
 import { pagesUi } from "./strings";
 
@@ -49,19 +49,26 @@ export function ServiceSection({ service, index, video }: { service: Service; in
       )}
     >
       <div className="container-site section-y">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
+        <MobileTabs id={`${service.slug}-more`} labels={[t.overview, t.demo, t.capabilities, t.outcomes]}>
+        <div className="grid grid-cols-1 items-center gap-10 max-md:gap-5 lg:grid-cols-12 lg:gap-6">
           <div className={cn("flex flex-col items-start gap-5 lg:col-span-6", flip && "lg:order-2 lg:col-start-7")}>
             <h2 id={headingId} className="face-h2 text-h2">
               {service.title}
             </h2>
             <p className="face-h3 text-lead">{service.tagline}</p>
-            <p className={cn("max-w-[60ch]", muted)}>{service.intro}</p>
+            <MobileTabBar className="self-stretch" />
+            <p id={`${service.slug}-more-0`} data-mtab="0" className={cn("max-w-[60ch]", muted)}>
+              {service.intro}
+            </p>
           </div>
 
-          <div className={cn("relative lg:col-span-6", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7")}>
-            <ServiceInstrument mode={MODE[service.layer]} title={service.title} checkpoint={service.callout.title} />
+          <div className={cn("svc-media relative lg:col-span-6", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7")}>
+            <div id={`${service.slug}-more-1`} data-mtab="1">
+              <ServiceInstrument mode={MODE[service.layer]} title={service.title} checkpoint={service.callout.title} />
+            </div>
             {(media || service.image) && (
               // The service's own footage or photo as a small inset on the instrument's lower corner, nearest layer.
+              <div data-mtab="0">
               <Parallax
                 speed={1.12}
                 className={cn(
@@ -78,12 +85,12 @@ export function ServiceSection({ service, index, video }: { service: Service; in
                   ) : null}
                 </div>
               </Parallax>
+              </div>
             )}
           </div>
         </div>
 
-        <MobileTabs id={`${service.slug}-more`} labels={[t.capabilities, t.outcomes]}>
-        <div id={`${service.slug}-more-0`} data-mtab="0" className="mt-16 flex flex-col gap-6 md:mt-20">
+        <div id={`${service.slug}-more-2`} data-mtab="2" className="mt-16 flex flex-col gap-6 md:mt-20">
           <h3 className={cn("text-small font-[560] max-md:sr-only", muted)}>{t.capabilities}</h3>
           {index % 2 === 1 ? (
             // Alternate sections read as a dense list, so the page is not four identical card grids.
@@ -110,7 +117,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
           <SnapDots target={`${service.slug}-caps`} count={service.capabilities.length} className="-mt-2" />
         </div>
 
-        <div id={`${service.slug}-more-1`} data-mtab="1" className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
+        <div id={`${service.slug}-more-3`} data-mtab="3" className="out-row swipe-row mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col gap-6 lg:col-span-6">
             <h3 className={cn("text-small font-[560] max-md:sr-only", muted)}>{t.outcomes}</h3>
             <ul className="flex flex-col gap-4">
@@ -145,6 +152,9 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               <p className={cn("mt-3 text-small", ink ? "text-ink/80" : "text-fog")}>{service.callout.body}</p>
             </aside>
           </div>
+        </div>
+        <div data-mtab="3" className="md:hidden">
+          <SnapDots target={`${service.slug}-more-3`} count={2} className="mt-0" />
         </div>
         </MobileTabs>
       </div>

@@ -28,7 +28,7 @@ const pt = (deg: number, r = R) => {
  * drives the arc fills and the active phase cross-fades. Otherwise all six phases show at
  * once: a swipeable row on phones and tablets, a 3x2 grid on desktop.
  */
-export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
+export function ProcessStage({ phases, coda }: { phases: ProcessPhase[]; coda?: { head: string; rest: string } }) {
   const heavy = useHeavyMotion();
   const desktop = useMediaQuery("(min-width: 1024px)");
   const pin = heavy && desktop;
@@ -127,8 +127,15 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
               </ul>
             </li>
           ))}
+          {coda && (
+            // Phones: the rule closes the row as its last card; the block under the row is hidden there.
+            <li className="proc-coda md:hidden">
+              <p className="face-h3 text-h3">{coda.head}</p>
+              {coda.rest && <p className="mt-3 text-small">{coda.rest}</p>}
+            </li>
+          )}
         </ol>
-        <SnapDots target="process-phases" count={n} />
+        <SnapDots target="process-phases" count={n + (coda ? 1 : 0)} />
 
         <div aria-hidden className="proc-ring-col">
           <svg

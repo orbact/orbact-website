@@ -16,7 +16,8 @@ export function SnapDots({ target, count, className }: { target: string; count: 
   useEffect(() => {
     const row = document.getElementById(target);
     if (!row) return;
-    const items = Array.from(row.children) as HTMLElement[];
+    // Only the cards: a row can also hold decoration that phones hide (the roadmap's track, for one).
+    const items = (Array.from(row.children) as HTMLElement[]).filter((c) => getComputedStyle(c).display !== "none");
     let current = 0;
     const io = new IntersectionObserver(
       (entries) => {
@@ -54,7 +55,7 @@ export function SnapDots({ target, count, className }: { target: string; count: 
 
   const go = (i: number) => {
     const row = document.getElementById(target);
-    const item = row?.children[i] as HTMLElement | undefined;
+    const item = row ? ([...row.children] as HTMLElement[]).filter((c) => getComputedStyle(c).display !== "none")[i] : undefined;
     if (!row || !item) return;
     const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
     const left = row.scrollLeft + item.getBoundingClientRect().left - row.getBoundingClientRect().left - pad;

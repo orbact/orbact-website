@@ -164,7 +164,7 @@ export function WorkStory({ work }: { work: Work }) {
         {/* Illustrative outline built from the CMS list: a rail with one node per component, input at the top. */}
         {/* A black instrument panel: the outline as a pipeline, a signal running input to output as it scrolls by. */}
         <div data-surface="ink" className="rounded-card bg-ink p-4 text-paper shadow-ink-card md:p-6">
-        <ol aria-label={t.systemLabel} className="relative flex flex-col gap-3 pl-10">
+        <ol aria-label={t.systemLabel} className="sys-steps relative flex flex-col gap-3 pl-10">
           <span aria-hidden className="absolute top-4 bottom-4 left-[11px] w-0.5 rounded-full bg-ink-line" />
           {/* Track = the rail's height, so the dot covers the whole rail. overflow-clip, not hidden: hidden would become view()'s scroller. */}
           <span aria-hidden className="absolute top-4 bottom-4 left-[7px] w-2.5 overflow-clip">

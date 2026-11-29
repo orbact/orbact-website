@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useState, ViewTransition, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { MobileMore } from "@/components/ui/mobile-more";
+import { SnapDots } from "@/components/ui/snap-dots";
 import { cn } from "@/lib/utils";
 import { pagesUi } from "../services/strings";
 import { ALL, matchesFilters, type Filters } from "./filters";
@@ -121,8 +121,8 @@ export function WorksBrowser({
       <ViewTransition update="auto" default="none">
         <div>
           {shown.length ? (
-            <MobileMore total={shown.length} show={2}>
-            <ul className="grid gap-x-6 gap-y-14 lg:grid-cols-2">
+            <>
+            <ul id="works-list" className="works-row swipe-row grid gap-x-6 gap-y-14 lg:grid-cols-2">
               {shown.map((w, i) => (
                 // An odd last card takes the whole row, so no row is left half empty.
                 <li key={w.slug} className={cn("@container", shown.length % 2 === 1 && i === shown.length - 1 && "lg:col-span-2")}>
@@ -130,7 +130,8 @@ export function WorksBrowser({
                 </li>
               ))}
             </ul>
-            </MobileMore>
+            <SnapDots key={shown.map((w) => w.slug).join()} target="works-list" count={shown.length} className="mt-4" />
+            </>
           ) : (
             <div className="flex flex-col items-start gap-4 rounded-card bg-paper-sunk p-8 md:p-12">
               <h2 className="face-h3 text-h3">{t.emptyTitle}</h2>

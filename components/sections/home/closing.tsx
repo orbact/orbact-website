@@ -110,7 +110,7 @@ export function HomeCta({ copy, className }: { copy: HomePage["cta"]; className?
   return (
     <section aria-label={copy.title} className={cn("container-site pb-(--section-y)", className)}>
       <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
-        <div data-surface="ink" className="relative isolate flex min-h-[26rem] flex-col justify-end gap-6 overflow-hidden rounded-panel bg-ink p-8 text-surface md:p-12">
+        <div data-surface="ink" className="relative isolate flex min-h-[26rem] flex-col justify-end gap-6 overflow-hidden rounded-panel bg-ink p-8 text-surface max-md:min-h-0 max-md:gap-5 max-md:p-6 md:p-12">
           <div aria-hidden className="absolute inset-0 -z-1 opacity-30 [mask-image:linear-gradient(160deg,black,transparent_70%)]">
             <CircuitField />
           </div>
@@ -125,12 +125,12 @@ export function HomeCta({ copy, className }: { copy: HomePage["cta"]; className?
             </Button>
           </div>
         </div>
-        <div className="flex min-h-[20rem] flex-col justify-between gap-8 rounded-panel bg-surface p-8 shadow-2 md:p-12">
-          <span aria-hidden className="grid size-14 place-items-center rounded-pill bg-ink text-accent">
+        <div className="flex min-h-[20rem] flex-col justify-between gap-8 rounded-panel bg-surface p-8 shadow-2 max-md:min-h-0 max-md:flex-row max-md:items-center max-md:gap-5 max-md:p-6 md:p-12">
+          <span aria-hidden className="grid size-14 place-items-center rounded-pill bg-ink text-accent max-md:shrink-0">
             <Bot className="size-6" strokeWidth={1.5} />
           </span>
           <div className="flex flex-col items-start gap-4">
-            <p className="face-h2 text-h2 max-w-[14ch]">{homeUi.cta.askTitle}</p>
+            <p className="face-h2 text-h2 max-w-[14ch] max-md:text-h3">{homeUi.cta.askTitle}</p>
             <AskAssistant label={homeUi.cta.ask} />
           </div>
         </div>

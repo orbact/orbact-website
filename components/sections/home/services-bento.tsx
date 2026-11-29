@@ -34,7 +34,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
 
   return (
     <section id="services" className="section-y">
-      <div className="container-site flex flex-col gap-12 md:gap-16">
+      <div className="container-site flex flex-col gap-12 max-md:gap-6 md:gap-16">
         <SectionHeader tag={copy.tag} title={copy.title} intro={copy.intro} />
 
         {/* DOM order is the mobile story order: agents, automation, robotics, foundation. */}
@@ -91,7 +91,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
             </CursorGlow>
           )}
         </div>
-        <SnapDots target="services-cards" count={[agents, automation, robotics, foundation].filter(Boolean).length} className="-mt-8" />
+        <SnapDots target="services-cards" count={[agents, automation, robotics, foundation].filter(Boolean).length} className="-mt-2" />
       </div>
     </section>
   );

@@ -8,6 +8,8 @@ import type { AboutPage, ImageRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { Ecosystem } from "../home/closing";
 import { MobileMore } from "@/components/ui/mobile-more";
+import { MobileTabBar, MobileTabs } from "@/components/ui/mobile-tabs";
+import { SnapDots } from "@/components/ui/snap-dots";
 import { Play } from "../home/play";
 import { HeroTitle, HeroWords } from "../services/page-parts";
 import { pagesUi } from "../services/strings";
@@ -92,7 +94,7 @@ export function FounderCard({ name, role, note, image }: { name: string; role: s
     .slice(0, 2)
     .toUpperCase();
   return (
-    <article className="flex flex-col gap-6 rounded-card bg-surface p-6 shadow-2 md:p-8">
+    <article className="founder-card flex flex-col gap-6 rounded-card bg-surface p-6 shadow-2 md:p-8">
       <div data-surface="ink" className={cn("relative overflow-hidden rounded-card-sm bg-ink", image ? "aspect-4/5" : "aspect-square")}>
         {image ? (
           <SmartImage image={image} fill sizes="(min-width: 1024px) 30vw, (min-width: 768px) 60vw, 100vw" className="object-cover object-top" />
@@ -180,20 +182,25 @@ export function OperatingModel({
 }) {
   return (
     <section aria-labelledby="model-title" className="container-site section-y">
-      <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <MobileTabs id="model-more" labels={[t.founder, t.agents]}>
+      <div className="grid gap-6 max-md:gap-4 lg:grid-cols-12 lg:items-end">
         <h2 id="model-title" className="face-h2 text-h2 lg:col-span-5">
           {model.title}
         </h2>
-        <p className="text-lead max-w-[52ch] text-graphite lg:col-span-6 lg:col-start-7">{model.body}</p>
+        <MobileTabBar />
+        <p id="model-more-0" data-mtab="0" className="text-lead max-w-[52ch] text-graphite lg:col-span-6 lg:col-start-7">
+          {model.body}
+        </p>
       </div>
-      <div className="mt-12 grid gap-4 md:mt-16 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-4">
+      <div className="mt-12 grid gap-4 max-md:mt-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
+        <div data-mtab="0" className="lg:col-span-4">
           <FounderCard name={founder.name} role={founder.role} note={model.founderNote} image={founderImage} />
         </div>
-        <div className="lg:col-span-8">
+        <div id="model-more-1" data-mtab="1" className="lg:col-span-8">
           <AgentRoster agents={agents} />
         </div>
       </div>
+      </MobileTabs>
     </section>
   );
 }
@@ -206,7 +213,7 @@ export function Roadmap({ stages }: { stages: AboutPage["roadmap"] }) {
           {t.roadmap}
         </h2>
         <RoadmapScrub>
-          <ol className="relative mt-12 grid gap-10 pl-8 md:mt-16 lg:grid-cols-3 lg:gap-6 lg:pt-12 lg:pl-0">
+          <ol id="roadmap-stages" className="road-row swipe-row relative mt-12 grid gap-10 pl-8 max-md:mt-6 md:mt-16 lg:grid-cols-3 lg:gap-6 lg:pt-12 lg:pl-0">
             {/* Track + drawn line: vertical beside the stages below 1024, horizontal above them from 1024. */}
             <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-0.5 bg-line lg:top-[7px] lg:right-[calc(33.333%-1.5rem)] lg:bottom-auto lg:left-2 lg:h-0.5 lg:w-auto" />
             <span
@@ -233,6 +240,7 @@ export function Roadmap({ stages }: { stages: AboutPage["roadmap"] }) {
             ))}
           </ol>
         </RoadmapScrub>
+        <SnapDots target="roadmap-stages" count={stages.length} />
       </div>
     </section>
   );
@@ -268,8 +276,7 @@ export function Principles({ principles }: { principles: AboutPage["principles"]
         <h2 id="principles-title" className="face-h2 text-h2 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           {t.principles}
         </h2>
-        <MobileMore total={principles.length} className="lg:col-span-8">
-        <ol className="flex flex-col">
+        <ol id="principles-list" className="prin-row swipe-row flex flex-col lg:col-span-8">
           {principles.map((p) => (
             <li key={p.title} className="border-t border-line py-6 md:py-8">
               <div className="flex flex-col gap-2">
@@ -279,7 +286,7 @@ export function Principles({ principles }: { principles: AboutPage["principles"]
             </li>
           ))}
         </ol>
-        </MobileMore>
+        <SnapDots target="principles-list" count={principles.length} className="-mt-4" />
       </div>
     </section>
   );

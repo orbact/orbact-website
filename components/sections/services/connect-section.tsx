@@ -1,5 +1,6 @@
 import type { Service, ServicesPage } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
+import { MobileTabBar, MobileTabs } from "@/components/ui/mobile-tabs";
 import { ConnectPin } from "./connect-pin";
 import { pagesUi } from "./strings";
 
@@ -48,13 +49,17 @@ export function ConnectSection({ connect, services }: { connect: ServicesPage["c
   return (
     <section aria-labelledby="connect-title" className="container-site section-y">
       <ConnectPin>
-        <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-6">
+        <MobileTabs id="connect-more" labels={t.connectTabs} className="w-full">
+        <div className="grid w-full items-center gap-12 max-md:gap-5 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col items-start gap-6 lg:col-span-5">
             <h2 id="connect-title" className="face-h2 text-h2">
               {connect.title}
             </h2>
-            <p className="max-w-[56ch] text-graphite">{connect.body}</p>
-            <ol className="mt-2 flex w-full flex-col gap-3">
+            <MobileTabBar className="self-stretch" />
+            <p id="connect-more-0" data-mtab="0" className="max-w-[56ch] text-graphite">
+              {connect.body}
+            </p>
+            <ol data-mtab="0" className="mt-2 flex w-full flex-col gap-3">
               {connect.example.map((s, i) => (
                 <li key={s} data-step={i + 1} className="flex items-start gap-4 border-t border-line pt-3">
                   <span className="font-mono text-caption text-graphite tabular">{pad(i + 1)}</span>
@@ -64,7 +69,7 @@ export function ConnectSection({ connect, services }: { connect: ServicesPage["c
             </ol>
           </div>
 
-          <div role="img" aria-label={t.diagramLabel} className="flex flex-col lg:col-span-6 lg:col-start-7">
+          <div id="connect-more-1" data-mtab="1" role="img" aria-label={t.diagramLabel} className="flex flex-col lg:col-span-6 lg:col-start-7">
             <LayerCard service={physical} step={3} layer={3} dark />
             <Connector id="2b" />
             {/* The gap in the line: the node sits on the axis, its label hangs to the right. */}
@@ -89,6 +94,7 @@ export function ConnectSection({ connect, services }: { connect: ServicesPage["c
             )}
           </div>
         </div>
+        </MobileTabs>
       </ConnectPin>
     </section>
   );

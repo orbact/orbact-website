@@ -1,6 +1,7 @@
 import { ClipReveal } from "@/components/motion/reveal";
 import { Parallax } from "@/components/motion/parallax";
 import { Button } from "@/components/ui/button";
+import { SnapDots } from "@/components/ui/snap-dots";
 import type { HomePage } from "@/lib/content/types";
 import { Img } from "./img";
 import { homeUi } from "./strings";
@@ -21,11 +22,11 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
         className="absolute inset-0 rounded-[inherit] bg-[radial-gradient(55%_65%_at_78%_52%,color-mix(in_srgb,var(--color-accent)_38%,transparent),transparent_72%),radial-gradient(40%_40%_at_10%_100%,color-mix(in_srgb,var(--color-accent-soft)_16%,transparent),transparent_70%)]"
       />
 
-      <div className="container-site relative grid gap-12 py-(--section-y) lg:grid-cols-12 lg:items-center lg:gap-6">
-        <div className="flex flex-col items-start gap-6 lg:col-span-5">
+      <div className="container-site relative grid gap-12 py-(--section-y) max-md:gap-6 lg:grid-cols-12 lg:items-center lg:gap-6">
+        <div className="flex flex-col items-start gap-6 max-md:gap-4 lg:col-span-5">
           <h2 className="display-face text-display">{copy.title}</h2>
-          <p className="text-lead max-w-[44ch] text-fog">{copy.body}</p>
-          <ul className="mt-2 flex w-full flex-col">
+          <p className="text-lead max-w-[44ch] text-fog max-md:text-small">{copy.body}</p>
+          <ul id="robotics-points" className="pts-row swipe-row mt-2 flex w-full flex-col">
             {copy.points.map((p) => (
               <li key={p.title} className="grid grid-cols-[14px_1fr] gap-x-3 border-t border-ink-line py-4 last:border-b">
                 <span aria-hidden className="mt-2 size-1.5 rounded-full bg-accent" />
@@ -36,13 +37,14 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
               </li>
             ))}
           </ul>
+          <SnapDots target="robotics-points" count={copy.points.length} className="self-stretch" />
           <Button href={copy.cta.href} variant="ghost" className="mt-2">
             {copy.cta.label}
           </Button>
         </div>
 
-        <div className="relative lg:col-span-7">
-          <ClipReveal className="relative aspect-[4/3] rounded-card sm:aspect-[5/4]">
+        <div className="relative max-md:order-first lg:col-span-7">
+          <ClipReveal className="robo-photo relative aspect-[4/3] rounded-card sm:aspect-[5/4]">
             <div className="absolute inset-0">
               {/* One full-bleed layer; oversized only where the parallax runs (Parallax: ≥1024, ±75px), so phones keep the whole arm. */}
               <Parallax speed={0.85} className="absolute inset-0 lg:-inset-y-20">
@@ -62,7 +64,7 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
           {/* Overlay: the sensor UI card, nearest layer. */}
           <Parallax
             speed={1.12}
-            className="relative z-10 mx-4 -mt-10 sm:absolute sm:bottom-6 sm:left-6 sm:mx-0 sm:mt-0 sm:w-[min(320px,60%)]"
+            className="relative z-10 mx-4 -mt-10 max-md:hidden sm:absolute sm:bottom-6 sm:left-6 sm:mx-0 sm:mt-0 sm:w-[min(320px,60%)]"
           >
             <div aria-hidden className="flex flex-col gap-3 rounded-card-sm bg-ink-raised bg-(image:--grad-ink-sheen) p-5 shadow-ink-card">
               <div className="flex items-center justify-between">
