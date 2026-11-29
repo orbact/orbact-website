@@ -1,139 +1,30 @@
 /* Home: the statement and the services as one section (DESIGN.md › Home). The statement's deck of three cards
-   revolves into the three service cards of the bento as the page scrolls, then each card opens. CSS scroll-driven
-   animations do the motion (transform and opacity only); merge-scene.tsx measures where the deck sits and switches the
-   scene on: [data-scene="fly"] lets the cards ride along with the page on wide screens, [data-scene="deal"] deals the
-   deck out of the card row on phones and tablets. With no scene (reduced motion, no scroll timelines, no script) this is the still section:
-   the statement as before, then the bento as before. */
+   revolves into the three service cards as the page scrolls, then each card opens. CSS scroll-driven animations do all
+   the motion (transform and opacity only); merge-scene.tsx measures where the deck sits and switches the scene on:
+   [data-scene="pin"] holds the section on wide screens, [data-scene="deal"] deals the deck out of the phone row.
+   With no scene (reduced motion, no scroll timelines, no script) this is a still, compact stack. */
 
 @layer components {
   .merge { position: relative; padding-block: 48px var(--section-y); }
   @media (min-width: 768px) { .merge { padding-top: 64px; } }
+  .merge-stage,
   .merge-inner { position: relative; }
-  .merge-statement { display: flex; flex-direction: column; align-items: center; gap: 40px; text-align: center; }
-  @media (min-width: 768px) { .merge-statement { gap: 48px; } }
-  .merge-deck { display: none; }
-  /* One section gap between the statement and the services, where there used to be two. */
-  .merge-services { display: flex; flex-direction: column; gap: 48px; margin-top: var(--section-y); }
-  @media (min-width: 768px) { .merge-services { gap: 64px; } }
-
-  /* The bento: robotics 7 columns × 2 rows, agents and automation 5 columns, the foundation row under them. */
+  .merge-statement { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .merge-anchor { display: none; }
+  .merge-services { display: flex; flex-direction: column; gap: 24px; margin-top: 64px; }
   .merge-row { position: relative; display: grid; gap: 16px; }
-  @media (min-width: 768px) { .merge-row { gap: 20px; } }
-  @media (min-width: 1024px) {
-    .merge-row { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(352px, auto)); gap: 24px; }
-    .slot-agents { grid-column: 8 / span 5; grid-row: 1; }
-    .slot-automation { grid-column: 8 / span 5; grid-row: 2; }
-    .slot-robotics { grid-column: 1 / span 7; grid-row: 1 / span 2; }
-    .slot-foundation { grid-column: 1 / -1; }
-  }
   .merge-card { position: relative; display: flex; min-width: 0; }
   .merge-card > .merge-back { flex: 1; min-width: 0; }
-
-  /* Agentic AI: the run keeps its newest rows; older ones give way at the top when the card is short. */
-  .agent-run { flex: 1 1 auto; justify-content: flex-end; }
-  .agent-run > .agent-log { min-height: 0; justify-content: flex-end; overflow: hidden; mask-image: linear-gradient(to bottom, transparent, #000 24px); }
-  .log-approve {
-    min-height: 32px;
-    padding: 0 16px;
-    border-radius: var(--radius-pill);
-    background: var(--color-accent);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-caption);
-    font-weight: 600;
+  @media (min-width: 1024px) {
+    .merge-services { gap: 32px; margin-top: 96px; }
+    .merge-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .merge-row > .merge-foundation { grid-column: 1 / -1; }
+    .merge-card > .merge-back { min-height: 440px; }
   }
-  .log-replay {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    align-self: flex-start;
-    min-height: 32px;
-    padding: 0 12px;
-    border-radius: var(--radius-pill);
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: var(--text-caption);
-    font-weight: 560;
-  }
-
-  /* AI Automation: the steps are buttons over the drawn nodes. */
-  .flow-run { flex: 1 1 auto; justify-content: flex-end; }
-  .flow-node { stroke-width: 1; transition: stroke var(--dur-ui) var(--ease-out); }
-  .flow-dot { transition: transform 640ms var(--ease-in-out); }
-  .flow-step {
-    position: absolute;
-    display: grid;
-    width: 30%;
-    height: 24%;
-    place-items: center;
-    border-radius: var(--radius-pill);
-    color: var(--color-ink);
-    font-size: var(--text-caption);
-    font-weight: 560;
-    white-space: nowrap;
-  }
-  /* A larger hit area than the drawn pill. */
-  .flow-step::after { content: ""; position: absolute; inset: -8px -4px; }
-
-  /* Robotics: a reticle you aim; the box under it locks and the readout names it. */
-  .scan { container-type: size; }
-  .scan-reticle {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 2;
-    width: 64px;
-    height: 64px;
-    margin: -32px 0 0 -32px;
-    border-radius: var(--radius-pill);
-    box-shadow: inset 0 0 0 1.5px var(--color-surface);
-    opacity: 0;
-    pointer-events: none;
-    translate: calc(var(--x, 50) * 1cqw) calc(var(--y, 50) * 1cqh);
-    transition: translate 180ms var(--ease-out), opacity var(--dur-ui) var(--ease-out);
-  }
-  .scan-reticle::before,
-  .scan-reticle::after { content: ""; position: absolute; background: var(--color-surface); }
-  .scan-reticle::before { top: 50%; left: -10px; right: -10px; height: 1px; }
-  .scan-reticle::after { left: 50%; top: -10px; bottom: -10px; width: 1px; }
-  .scan-reticle[data-on] { opacity: 1; }
-  .scan-reticle[data-lock] { box-shadow: inset 0 0 0 2px var(--color-accent); }
-  .scan-reticle[data-lock]::before,
-  .scan-reticle[data-lock]::after { background: var(--color-accent); }
-  .scan .sensor g { transition: opacity var(--dur-ui) var(--ease-out); }
-  .scan[data-locking] .sensor g:not([data-lock]) { opacity: 0.35; }
-  .scan-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; }
-  .scan-btn {
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 6px;
-    min-height: 40px;
-    padding: 0 14px;
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-ink);
-    font-size: var(--text-caption);
-    font-weight: 600;
-  }
-  .scan-readout {
-    min-width: 0;
-    overflow: hidden;
-    padding: 8px 12px;
-    border-radius: var(--radius-pill);
-    background: color-mix(in srgb, var(--color-ink) 72%, transparent);
-    color: var(--color-paper);
-    font-family: var(--font-mono);
-    font-size: var(--text-caption);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  html[data-motion="reduced"] :is(.scan-reticle, .flow-dot) { transition: none; }
 }
 
-/* Phones: the cards are a swipe row of equal cards, with the foundation as the fourth. */
-@media (max-width: 767px) {
+/* Phones and tablets: the cards are a swipe row, with the foundation as its fourth card. */
+@media (max-width: 1023px) {
   .merge-row {
     display: flex;
     gap: 12px;
@@ -147,60 +38,82 @@
     contain: inline-size;
   }
   .merge-row::-webkit-scrollbar { display: none; }
-  .merge-row > * { flex: 0 0 86%; height: clamp(330px, 48svh, 390px); scroll-snap-align: start; }
+  .merge-row > * { flex: 0 0 min(84%, 400px); height: clamp(330px, 48svh, 390px); scroll-snap-align: start; }
   .merge-row > .merge-foundation,
   .merge-row .merge-back { overflow: hidden; }
-  .merge-row .tile-robotics > :first-child { min-height: 0; }
-  .merge-row :is(.tile-agents, .tile-automation) { gap: 16px; }
 }
-
-/* Unlayered: these states must beat the fill and stroke utilities on the same SVG elements. */
-.flow-node[data-on] { stroke: var(--color-accent); stroke-width: 2; }
-.scan .sensor g[data-lock] .det-label > rect { fill: var(--color-accent); }
-.scan .sensor g[data-lock] .det-label > text { fill: var(--color-ink); }
+/* Wherever a card is shorter than its contents, the illustration gives way first. */
+@media (max-width: 1023px) {
+  .merge-row :is(.tile-agents, .tile-automation) > :last-child { min-height: 0; overflow: hidden; mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .merge-row .tile-robotics > :first-child { min-height: 0; }
+}
 
 /* Unlayered: the code face also carries .statement-code (home.css), whose display would otherwise win. */
 .merge-card > .merge-front { display: none; }
 
 @supports (animation-timeline: view()) {
-  /* Each card is two-sided: the deck face on the back, the service tile in front. The card is the size reference for
-     its face (a face cannot query itself); the face keeps the deck's 4:5 shape whatever the card's own shape. */
+  /* Each card is two-sided: the deck face on the back, the service tile in front. */
+  /* The card is the size reference for its face (a face cannot query itself). */
   .merge[data-scene] .merge-card { z-index: calc(3 - var(--a)); transform-style: preserve-3d; container-type: inline-size; }
   .merge[data-scene] .merge-front {
     display: block;
     position: absolute;
-    inset-inline: 0;
-    top: calc(50% - var(--fh) / 2);
+    inset: 0;
     z-index: 1;
-    height: var(--fh);
     overflow: hidden;
     border-radius: var(--radius-card);
     background: var(--color-ink);
     box-shadow: var(--shadow-3);
-    transform: rotateY(180deg) scaleY(var(--fy));
+    transform: rotateY(180deg);
     backface-visibility: hidden;
   }
   .merge[data-scene] .merge-front.statement-code { gap: 1.8cqi; padding: 9cqi 8cqi; font-size: 5.4cqi; }
   .merge[data-scene] .merge-back { backface-visibility: hidden; }
 
-  /* Wide screens: the page scrolls at full size. The deck bursts above the sentence, then the cards ride along on
-     screen, revolving and growing while the sentence fades beneath them, and settle into their bento slots as those
-     arrive; the heading comes in behind them. merge-scene.tsx sets each card's moments (--a0..--o1, px). */
-  .merge[data-scene="fly"] { view-timeline: --merge block; }
-  .merge[data-scene="fly"] .merge-deck { display: block; position: relative; width: 100%; height: clamp(170px, 19vw, 260px); }
-  .merge[data-scene="fly"] .merge-anchor { position: absolute; top: 0; left: 50%; width: clamp(116px, 13vw, 184px); aspect-ratio: 4 / 5; translate: -50% 0; }
-  .merge[data-scene="fly"] .merge-card {
-    animation: merge-burst linear both, merge-fly linear forwards;
-    animation-timeline: --merge, --merge;
-    animation-range: cover var(--a0) cover var(--a1), cover var(--b0) cover var(--b1);
-    /* Ease-out on the flight: the cards leave the deck at once and settle softly, instead of drifting up first. */
-    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.33, 1, 0.68, 1);
+  /* Wide screens: the section holds for a short stretch while the deck becomes the cards. */
+  .merge[data-scene="pin"] { height: 185svh; padding: 0; view-timeline: --merge block; }
+  .merge[data-scene="pin"] .merge-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    padding-block: calc(var(--nav-h) + 16px) 20px;
   }
-  .merge[data-scene="fly"] .merge-statement > :not(.merge-deck) { animation: merge-lift linear both; animation-timeline: --merge; animation-range: cover var(--l0) cover var(--l1); }
-  .merge[data-scene="fly"] .merge-head { animation: merge-rise linear both; animation-timeline: --merge; animation-range: cover var(--h0) cover var(--h1); }
-  .merge[data-scene="fly"] .merge-back > * { animation: merge-open linear both; animation-timeline: --merge; animation-range: cover var(--o0) cover var(--o1); }
+  .merge[data-scene="pin"] .merge-inner { display: flex; flex: 1; flex-direction: column; }
+  .merge[data-scene="pin"] .merge-statement {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    gap: 20px;
+    pointer-events: none;
+    animation: merge-lift linear both;
+    animation-timeline: --merge;
+    animation-range: contain 26% contain 44%;
+  }
+  .merge[data-scene="pin"] .merge-anchor { display: block; width: clamp(116px, 12vw, 176px); height: clamp(128px, 21svh, 220px); }
+  .merge[data-scene="pin"] .merge-statement h2 { font-size: min(var(--text-display), 6.4svh); }
+  .merge[data-scene="pin"] .merge-services { flex: 1; gap: 24px; margin-top: 0; }
+  .merge[data-scene="pin"] .merge-card > .merge-back { height: clamp(300px, calc(100svh - 400px), 460px); min-height: 0; overflow: hidden; }
+  .merge[data-scene="pin"] :is(.tile-agents, .tile-automation) > :last-child { min-height: 0; overflow: hidden; mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .merge[data-scene="pin"] .tile-robotics > :first-child { min-height: 0; }
+  .merge[data-scene="pin"] .scroll-words > span {
+    animation-timeline: --merge;
+    animation-range: contain calc(var(--i) / var(--n) * 20%) contain calc(6% + var(--i) / var(--n) * 20%);
+  }
+  .merge[data-scene="pin"] .merge-card {
+    animation: merge-pin linear both;
+    animation-timeline: --merge;
+    animation-range: entry 40% contain calc(58% + var(--c) * 3%);
+  }
+  .merge[data-scene="pin"] .merge-head { animation: merge-rise linear both; animation-timeline: --merge; animation-range: contain 42% contain 60%; }
+  .merge[data-scene="pin"] .merge-back > * {
+    animation: merge-open linear both;
+    animation-timeline: --merge;
+    animation-range: contain calc(60% + var(--c) * 5%) contain calc(74% + var(--c) * 5%);
+  }
+  .merge[data-scene="pin"] .merge-foundation { animation: merge-rise linear both; animation-timeline: --merge; animation-range: contain 72% contain 88%; }
 
-  /* Phones and tablets: the deck sits on the card row and deals out as it scrolls in. */
+  /* Phones and tablets: the deck sits on the first card and deals out into the row as it scrolls in. */
   .merge[data-scene="deal"] .merge-row { view-timeline: --deal block; }
   .merge[data-scene="deal"] .merge-card { animation: merge-deal linear both; animation-timeline: --deal; animation-range: entry 10% cover 50%; }
   .merge[data-scene="deal"] .merge-back > * {
@@ -208,31 +121,34 @@
     animation-timeline: --deal;
     animation-range: cover calc(40% + var(--c) * 4%) cover calc(54% + var(--c) * 4%);
   }
-  .merge[data-scene="deal"] .merge-row > .merge-foundation { animation: merge-rise linear both; animation-timeline: --deal; animation-range: cover 46% cover 60%; }
+  .merge[data-scene="deal"] .merge-foundation { animation: merge-rise linear both; animation-timeline: --deal; animation-range: cover 46% cover 60%; }
 }
 
-/* Stacked → fanned (the deck bursts as it arrives) → held while the sentence reads → each card revolves and travels
-   to its slot, growing from deck size to its own shape. The fanned pose is the old deck's: 10° per step, 96% overlap,
-   the outer cards lower. */
-@keyframes merge-burst {
-  from { transform: perspective(1600px) translate(var(--dx), calc(var(--dy) + 40px)) rotate(0deg) rotateY(180deg) scale(calc(var(--sx) * 0.9), calc(var(--sy) * 0.9)); }
-  to { transform: perspective(1600px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 18px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--sx), var(--sy)); }
-}
-@keyframes merge-fly {
-  from { transform: perspective(1600px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 18px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--sx), var(--sy)); }
-  to { transform: perspective(1600px) translate(0px, 0px) rotate(0deg) rotateY(0deg) scale(1, 1); }
+/* Stacked → fanned (the deck bursts as the section arrives) → held while the sentence reads → each card revolves
+   and travels to its slot. The fanned pose mirrors the old deck: 10° per step, 96% overlap, the outer cards lower. */
+@keyframes merge-pin {
+  0% {
+    transform: perspective(1600px) translate(var(--dx), calc(var(--dy) + 40px)) rotate(0deg) rotateY(180deg) scale(calc(var(--s) * 0.9));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  52%,
+  70% {
+    transform: perspective(1600px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 18px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--s));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% { transform: perspective(1600px) translate(0px, 0px) rotate(0deg) rotateY(0deg) scale(1); }
 }
 @keyframes merge-deal {
   0% {
-    transform: perspective(1400px) translate(var(--dx), calc(var(--dy) + 28px)) rotate(0deg) rotateY(180deg) scale(calc(var(--sx) * 0.9), calc(var(--sy) * 0.9));
+    transform: perspective(1400px) translate(var(--dx), calc(var(--dy) + 28px)) rotate(0deg) rotateY(180deg) scale(calc(var(--s) * 0.9));
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
   34%,
   48% {
-    transform: perspective(1400px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 14px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--sx), var(--sy));
+    transform: perspective(1400px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 14px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--s));
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
-  100% { transform: perspective(1400px) translate(0px, 0px) rotate(0deg) rotateY(0deg) scale(1, 1); }
+  100% { transform: perspective(1400px) translate(0px, 0px) rotate(0deg) rotateY(0deg) scale(1); }
 }
 @keyframes merge-open { from { opacity: 0; transform: translateY(16px); } }
 @keyframes merge-rise { from { opacity: 0; transform: translateY(24px); } }

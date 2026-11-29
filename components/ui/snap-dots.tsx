@@ -19,21 +19,18 @@ export function SnapDots({ target, count, className }: { target: string; count: 
     // Only the cards: a row can also hold decoration that phones hide (the roadmap's track, for one).
     const items = (Array.from(row.children) as HTMLElement[]).filter((c) => getComputedStyle(c).display !== "none");
     let current = 0;
-    // The most visible card wins (cards can pass through view while they animate in, so "last one in" is not enough).
-    const ratios = items.map(() => 0);
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
+          if (!e.isIntersecting) continue;
           const i = items.indexOf(e.target as HTMLElement);
-          if (i >= 0) ratios[i] = e.intersectionRatio;
+          if (i < 0 || i === current) continue;
+          current = i;
+          setActive(i);
+          if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(6);
         }
-        const best = ratios.indexOf(Math.max(...ratios));
-        if (best < 0 || best === current || ratios[best]! < 0.6) return;
-        current = best;
-        setActive(best);
-        if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(6);
       },
-      { root: row, threshold: [0, 0.3, 0.6, 0.9, 1] },
+      { root: row, threshold: 0.6 },
     );
     items.forEach((item) => io.observe(item));
     // While the row scrolls sideways it must be reachable by keyboard; wider layouts that do not scroll keep their tab order.

@@ -140,6 +140,10 @@
     opacity: 0;
   }
 
+  /* Node graph: a pulse runs Orders → Inventory → Review → Report on a 3.2s cycle. */
+  .flow-pulse { opacity: 0; }
+  .flow-review-glow { opacity: 0; }
+
   /* Detection boxes: drawn with stroke-dashoffset (listed exception), labels fade after. */
   .det-box { stroke-dasharray: 1; stroke-dashoffset: 0; }
   @media (max-width: 639px) { .det-label { scale: 1.8; } }
@@ -261,6 +265,29 @@ html[data-motion="full"] .agent-log[data-play] .wait-dot::after { animation: pin
 @keyframes ping {
   0% { opacity: 0.8; transform: scale(0.6); }
   100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* Workflow pulse: one 3.2s cycle; the Review node lights up when the pulse reaches it. */
+html[data-motion="full"] .flow[data-play] .flow-pulse { animation: flow-pulse 3.2s linear infinite; }
+html[data-motion="full"] .flow[data-play] .flow-review-glow { animation: flow-review 3.2s linear infinite; }
+html[data-motion="full"] .flow .flow-pulse { opacity: 0; }
+html[data-motion="reduced"] .flow-review-glow { opacity: 1; }
+@keyframes flow-pulse {
+  0% { transform: translate(136px, 34px); opacity: 0; }
+  4% { opacity: 1; }
+  28% { transform: translate(264px, 34px); opacity: 1; }
+  29% { transform: translate(324px, 52px); opacity: 1; }
+  47% { transform: translate(324px, 98px); opacity: 1; }
+  48% { opacity: 0; transform: translate(324px, 98px); }
+  58% { transform: translate(264px, 116px); opacity: 0; }
+  60% { opacity: 1; }
+  86% { transform: translate(136px, 116px); opacity: 1; }
+  90%, 100% { transform: translate(136px, 116px); opacity: 0; }
+}
+@keyframes flow-review {
+  0%, 44% { opacity: 0; }
+  50%, 62% { opacity: 1; }
+  74%, 100% { opacity: 0; }
 }
 
 /* Detection boxes draw once when first in view. */
