@@ -22,11 +22,27 @@ export const homeUi = {
     ],
     awaiting: "Awaiting approval",
     chip: "Human review",
+    approve: "Approve",
+    done: { tool: "reply.send", result: "Sent after your approval" },
+    replay: "Run again",
+    announce: "Reply approved and sent.",
   },
   flow: {
     label:
       "Illustrative workflow: orders update inventory, a person reviews exceptions, and a report is sent automatically.",
     nodes: ["Orders", "Inventory", "Review", "Report"],
+    steps: [
+      "New orders arrive from the shop.",
+      "Stock is checked and reserved.",
+      "Exceptions wait for a person to review.",
+      "A summary report goes to the team.",
+    ],
+  },
+  scan: {
+    scan: "Scan",
+    button: "Scan the arm for detections",
+    idle: "Point or tap to scan",
+    tracking: (label: string) => `Tracking ${label}`,
   },
   sensor: {
     label: "Illustrative sensor view: detection boxes around the robot's camera and gripper, with confidence scores.",
