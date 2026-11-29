@@ -43,8 +43,10 @@ export function OrbactConsole() {
   const [approved, setApproved] = useState(false);
   const [visible, setVisible] = useState(false);
   const [telemetry, setTelemetry] = useState<string[]>([]);
+  // True while the visitor steers the robot arm: the run holds its step until they let go.
+  const [held, setHeld] = useState(false);
   const clock = useClock();
-  const animate = !reduced && visible && running;
+  const animate = !reduced && visible && running && !held;
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setVisible(Boolean(e?.isIntersecting)), { threshold: 0.3 });
@@ -107,6 +109,11 @@ export function OrbactConsole() {
     setStep(reduced ? scenarios.find((s) => s.id === id)!.steps.length : 0);
   };
   const onTelemetry = useCallback((t: string[]) => setTelemetry(t), []);
+  const jumpToScene = (sc: string) => {
+    const i = scenario.steps.findIndex((s) => s.scene === sc);
+    if (i >= 0) jumpTo(i);
+  };
+  const approve = () => setApproved(true);
 
   // Terminal: every finished step prints its command and output; the current one types.
   const lines: { kind: "cmd" | "out" | "wait"; text: string }[] = [];
@@ -158,7 +165,7 @@ export function OrbactConsole() {
             <span className="font-mono">{scenario.host}</span>
             <span className="flex items-center gap-1.5">
               <span aria-hidden className={cn("size-1.5 rounded-pill", current ? "bg-accent" : "bg-fog")} />
-              {!running ? "Paused" : current ? "Running" : "Complete"}
+              {!running ? "Paused" : held ? "Manual" : current ? "Running" : "Complete"}
             </span>
           </p>
           {/* Focusable: on phones this list scrolls sideways, and a finished run has no buttons inside it. */}
@@ -194,11 +201,11 @@ export function OrbactConsole() {
             </p>
             <div className="console-visual">
               {modeId === "robotics" ? (
-                <RoboticsStage scene={scene} onTelemetry={onTelemetry} />
+                <RoboticsStage scene={scene} speed={speed} onTelemetry={onTelemetry} onSteer={setHeld} />
               ) : modeId === "agents" ? (
-                <AgentStage scene={scene} />
+                <AgentStage scene={scene} onNode={jumpToScene} awaiting={awaiting} onApprove={approve} />
               ) : (
-                <FlowStage scene={scene} />
+                <FlowStage scene={scene} onNode={jumpToScene} awaiting={awaiting} onApprove={approve} />
               )}
             </div>
             {modeId === "robotics" && (

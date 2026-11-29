@@ -296,10 +296,9 @@
   @media (min-width: 1024px) { .console-note { -webkit-line-clamp: 2; } }
 
   /* Robotics stage */
-  .arm-joint { transition: transform 900ms var(--io); }
-  .arm-joint-follow { transition: transform 200ms var(--ease-out); }
-  .arm-fade { transition: opacity 300ms var(--ease-out); }
-  .arm-finger { transition: transform 300ms var(--ease-out); }
+  /* The arm itself is driven frame by frame in JS; only the cues fade and draw. */
+  .arm-fade { transition: opacity 300ms var(--ease-out), stroke 300ms var(--ease-out); }
+  .console-roller { transform-box: fill-box; transform-origin: center; }
   .arm-path { stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--io); }
   .arm-path-on { stroke-dashoffset: 0; }
 
@@ -321,6 +320,8 @@
     gap: 6px;
     translate: -50% -50%;
   }
+  .console-node[data-pick] { cursor: pointer; }
+  .console-node:hover { z-index: 3; }
   .console-node-tile {
     display: grid;
     place-items: center;
@@ -329,8 +330,12 @@
     border-radius: 12px;
     background: var(--color-ink-raised);
     color: var(--color-fog);
+    position: relative;
     box-shadow: inset 0 0 0 1px var(--color-ink-line);
     transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out), scale var(--dur-ui) var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .console-node[data-pick]:hover .console-node-tile { scale: 1.08; }
   }
   .console-node-label { font-size: 0.6875rem; color: var(--color-fog); white-space: nowrap; }
   .console-node[data-state="active"] .console-node-tile { background: var(--color-accent); color: var(--color-ink); box-shadow: none; scale: 1.08; }
@@ -370,18 +375,148 @@
     transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
   }
   .console-chip[data-on] { background: var(--color-surface); color: var(--color-ink); box-shadow: none; }
-  .console-pulse { transition: transform 600ms var(--io); }
 }
 
 /* Loops only under full motion: active beams flow, the thinking core breathes, the awaiting dot and caret blink. */
-html[data-motion="full"] .console-beam[data-state="active"] { stroke-dasharray: 14 86; animation: console-flow 1.1s linear infinite; }
 html[data-motion="full"] .console-core-on { animation: console-core 1.8s var(--ease-out) infinite; }
 html[data-motion="full"] .console-blink,
 html[data-motion="full"] .console-caret { animation: console-blink 1s steps(2, start) infinite; }
-@keyframes console-flow { to { stroke-dashoffset: -100; } }
 @keyframes console-core { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
 @keyframes console-blink { to { visibility: hidden; } }
 
-html[data-motion="reduced"] .console :is(.arm-joint, .arm-fade, .arm-finger, .arm-path, .console-beam, .console-pulse, .console-node-tile, .console-draft) {
+html[data-motion="reduced"] .console :is(.arm-fade, .arm-path, .console-beam, .console-node-tile, .console-draft, .flow-doc, .console-chip, .console-tip) {
   transition: none;
 }
+
+/* ── Interactive stages ── */
+/* Hover cards on nodes: what happens at that step, or what came out of it (fine pointers). */
+.console-tip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  z-index: 4;
+  width: max-content;
+  max-width: 13rem;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.6875rem;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition: opacity var(--dur-ui) var(--ease-out), translate var(--dur-ui) var(--ease-out);
+}
+.console-node[data-align="start"] .console-tip { left: 0; translate: 0 4px; }
+.console-node[data-align="end"] .console-tip { right: 0; left: auto; translate: 0 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .console-node[data-pick]:hover .console-tip { opacity: 1; translate: -50% 0; }
+  .console-node[data-pick][data-align]:hover .console-tip { translate: 0 0; }
+}
+/* The agent core's own hover target. */
+.console-core-hit { width: 16%; aspect-ratio: 1; border-radius: 9999px; }
+
+/* Data packets ride the active beams (positioned by JS); a waiting human node pulses until approved. */
+.console-packet { filter: drop-shadow(0 0 4px var(--color-accent)); }
+.console-node[data-awaiting] .console-node-tile { background: var(--color-accent); color: var(--color-ink); box-shadow: none; }
+.console-node[data-awaiting] .console-node-tile::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 15px;
+  border: 1.5px solid var(--color-accent);
+  opacity: 0;
+}
+.console-badge {
+  position: absolute;
+  top: -6px;
+  left: calc(50% + 12px);
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+}
+
+/* Agent: sparks orbit the core while it thinks; the draft's lines write themselves in. */
+.console-orbit { opacity: 0; transition: opacity var(--dur-ui) var(--ease-out); }
+.console-orbit[data-on] { opacity: 1; }
+.console-draft-line { transform-origin: left center; }
+
+/* Automation: the order row travels the main line; the invoice is scanned; the label slides out of the printer. */
+.flow-doc {
+  position: absolute;
+  top: 19%;
+  left: 0;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  white-space: nowrap;
+  opacity: 0;
+  translate: calc(var(--x, 56) * 100cqw / 560 - 50%) -50%;
+  transition: translate 600ms var(--io), opacity var(--dur-ui) var(--ease-out);
+}
+.flow-doc[data-on] { opacity: 1; }
+.flow-scan {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border-radius: 12px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.flow-scan::after {
+  content: "";
+  position: absolute;
+  inset: 0 4px auto;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-ink);
+  opacity: 0;
+}
+.flow-slip {
+  position: absolute;
+  top: 9px;
+  left: calc(50% + 16px);
+  width: 18px;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--color-surface);
+  box-shadow: inset 0 -6px 0 var(--color-line);
+  opacity: 0;
+  translate: -8px 0;
+  transition: opacity var(--dur-ui) var(--ease-out), translate 500ms var(--ease-out);
+}
+.flow-slip[data-on] { opacity: 1; translate: 0 0; }
+.console-chip { transition-delay: calc(var(--i, 0) * 140ms); }
+@container (max-width: 470px) {
+  .flow-scan { width: 30px; height: 30px; border-radius: 10px; }
+  .flow-slip { top: 5px; left: calc(50% + 12px); width: 13px; height: 17px; }
+  .flow-doc { top: 17%; font-size: 0.5625rem; }
+}
+
+html[data-motion="full"] .console-roller[data-on] { animation: roller-spin 0.5s linear infinite; }
+html[data-motion="full"] .console-orbit[data-on] { animation: orbit-spin 3.2s linear infinite; }
+html[data-motion="full"] .console-draft-on .console-draft-line { animation: draft-line 520ms var(--ease-out) both; animation-delay: calc(200ms + var(--i, 0) * 160ms); }
+html[data-motion="full"] .console-node[data-awaiting] .console-node-tile::after { animation: node-ring 1.4s var(--ease-out) infinite; }
+html[data-motion="full"] .flow-scan[data-on]::after { animation: invoice-scan 0.9s var(--io) infinite alternate; }
+@keyframes roller-spin { to { rotate: 360deg; } }
+@keyframes orbit-spin { to { rotate: 360deg; } }
+@keyframes draft-line { from { scale: 0 1; } }
+@keyframes node-ring { from { opacity: 0.9; scale: 0.92; } to { opacity: 0; scale: 1.25; } }
+@keyframes invoice-scan { from { opacity: 0.9; translate: 0 8px; } to { opacity: 0.9; translate: 0 30px; } }
+html[data-motion="reduced"] .flow-scan[data-on]::after { opacity: 0.9; translate: 0 18px; }

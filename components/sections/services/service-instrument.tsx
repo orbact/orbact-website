@@ -85,7 +85,7 @@ export function ServiceInstrument({ mode, title, checkpoint }: { mode: ModeId | 
             <span className="truncate">{status}</span>
           </p>
           <div className="console-visual">
-            {mode === "robotics" ? <RoboticsStage scene={scene} /> : mode === "agents" ? <AgentStage scene={scene} /> : <FlowStage scene={scene} />}
+            {mode === "robotics" ? <RoboticsStage scene={scene} speed={1.25} /> : mode === "agents" ? <AgentStage scene={scene} /> : <FlowStage scene={scene} />}
           </div>
         </div>
       )}

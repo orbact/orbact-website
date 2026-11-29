@@ -17,6 +17,8 @@ export type ConsoleStep = {
   scene: string;
   /** The run waits here for a person (the Approve button). */
   approval?: true;
+  /** Automation only: what the travelling order row shows at this step. */
+  chip?: string;
 };
 
 export type Scenario = {
@@ -66,11 +68,11 @@ export const scenarios: Scenario[] = [
     host: "flow-orders",
     idle: "Workflow idle, waiting for the next row",
     steps: [
-      { group: "Software", title: "Trigger", note: "A new row in the order sheet", cmd: 'flow.on("sheets.row")', out: "row 482 · 12 fields", ms: 1400, scene: "trigger" },
-      { group: "Software", title: "Validate", note: "Required fields and formats", cmd: "flow.validate(row)", out: "12 of 12 fields valid", ms: 1400, scene: "validate" },
-      { group: "AI", title: "Read the invoice", note: "Totals pulled from the PDF", cmd: "ai.extract(invoice.pdf)", out: "total 1,240.00 · due in 30 days", ms: 1800, scene: "extract" },
-      { group: "Software", title: "Sync three systems", note: "ERP, CRM and stock updated", cmd: 'flow.sync(["erp", "crm", "stock"])', out: "3 systems updated", ms: 1700, scene: "sync" },
-      { group: "Hardware", title: "Label printer", note: "The shipping label prints", cmd: "hw.printer.print(label)", out: "label 482 printed", ms: 1600, scene: "print" },
+      { group: "Software", title: "Trigger", note: "A new row in the order sheet", cmd: 'flow.on("sheets.row")', out: "row 482 · 12 fields", ms: 1400, scene: "trigger", chip: "row 482" },
+      { group: "Software", title: "Validate", note: "Required fields and formats", cmd: "flow.validate(row)", out: "12 of 12 fields valid", ms: 1400, scene: "validate", chip: "12 / 12 ✓" },
+      { group: "AI", title: "Read the invoice", note: "Totals pulled from the PDF", cmd: "ai.extract(invoice.pdf)", out: "total 1,240.00 · due in 30 days", ms: 1800, scene: "extract", chip: "total 1,240.00" },
+      { group: "Software", title: "Sync three systems", note: "ERP, CRM and stock updated", cmd: 'flow.sync(["erp", "crm", "stock"])', out: "3 systems updated", ms: 1700, scene: "sync", chip: "3 systems" },
+      { group: "Hardware", title: "Label printer", note: "The shipping label prints", cmd: "hw.printer.print(label)", out: "label 482 printed", ms: 1600, scene: "print", chip: "label 482" },
       { group: "Human", title: "Exceptions to you", note: "Anything unclear waits for review", cmd: "await human.review(exceptions)", out: "0 exceptions · reviewed", ms: 4200, scene: "approve", approval: true },
       { group: "Software", title: "Daily report", note: "A summary goes to the team", cmd: 'report.send("ops")', out: "summary sent · 08:00", ms: 1600, scene: "done" },
     ],
