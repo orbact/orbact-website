@@ -13,7 +13,6 @@ import { pagesUi } from "../services/strings";
 import { RoadmapScrub } from "./roadmap-scrub";
 
 const t = pagesUi.about;
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Hero: H1 + mission, then the lab bench full-bleed with a CSS clip on load and a slow parallax on desktop. */
 export function AboutHero({ hero }: { hero: AboutPage["hero"] }) {
@@ -43,36 +42,23 @@ export function AboutHero({ hero }: { hero: AboutPage["hero"] }) {
   );
 }
 
-export function MissionVision({ mission, vision }: { mission: string; vision: string }) {
-  const cards = [
-    { id: "mission", label: t.mission, text: mission, dark: false },
-    { id: "vision", label: t.vision, text: vision, dark: true },
-  ];
+/**
+ * Vision, as one wide black card with the circuit field behind it. The mission is not repeated here: the hero lead
+ * already states it. The heading names the card; the statement is its body (no label above a statement).
+ */
+export function Vision({ vision }: { vision: string }) {
   return (
-    <div className="container-site section-y grid gap-4 lg:grid-cols-2 lg:gap-6">
-      {cards.map((c) => (
-        <section
-          key={c.id}
-          aria-labelledby={`${c.id}-title`}
-          data-surface={c.dark ? "ink" : undefined}
-          className={cn(
-            "relative flex min-h-[22rem] flex-col justify-between gap-12 overflow-hidden rounded-card p-8 md:p-10 lg:min-h-[28rem] lg:p-12",
-            c.dark ? "bg-ink bg-(image:--grad-ink-sheen) text-paper shadow-ink-card" : "bg-surface shadow-2",
-          )}
-        >
-          {c.dark && (
-            <div aria-hidden className="absolute inset-0 opacity-30 [mask-image:linear-gradient(200deg,black,transparent_65%)]">
-              <CircuitField />
-            </div>
-          )}
-          <h2 id={`${c.id}-title`} className="relative flex items-center gap-2 text-small font-[560]">
-            <span aria-hidden className="size-1.5 rounded-full bg-accent" />
-            {c.label}
-          </h2>
-          <p className="face-h3 relative max-w-[30ch] text-h3">{c.text}</p>
-        </section>
-      ))}
-    </div>
+    <section aria-labelledby="vision-title" data-surface="ink" className="relative isolate mx-3 mt-(--section-y) overflow-hidden rounded-panel bg-ink text-paper md:mx-4">
+      <div aria-hidden className="absolute inset-0 -z-1 opacity-50 [mask-image:linear-gradient(200deg,black,transparent_70%)]">
+        <CircuitField />
+      </div>
+      <div className="container-site grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-6">
+        <h2 id="vision-title" className="face-h2 text-h2 lg:col-span-4">
+          {t.vision}
+        </h2>
+        <p className="face-h3 max-w-[32ch] text-h3 lg:col-span-7 lg:col-start-6">{vision}</p>
+      </div>
+    </section>
   );
 }
 
@@ -152,22 +138,16 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
         </span>
       </div>
       <Play className="agent-scan flex flex-1 flex-col justify-center" style={{ "--n": agents.length } as CSSProperties}>
-      <ul className="flex flex-col p-2">
+      <ul className="flex flex-1 flex-col justify-evenly p-2">
         {agents.map((a, i) => (
           <li key={a.name} className="agent-row flex items-center gap-4 rounded-card-sm px-3 py-3 md:px-4" style={{ "--i": i } as CSSProperties}>
-            <span
-              aria-hidden
-              className="grid size-9 shrink-0 place-items-center rounded-key bg-ink-raised font-mono text-caption text-fog shadow-ink-card"
-            >
-              {pad(i + 1)}
-            </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="text-small font-[560]">{a.name}</span>
               <span className="text-caption text-fog">{a.role}</span>
             </span>
             <span
               className={cn(
-                "shrink-0 rounded-pill px-2.5 py-1 text-caption font-[560] whitespace-nowrap",
+                "hidden shrink-0 rounded-pill px-2.5 py-1 text-caption font-[560] whitespace-nowrap sm:inline-flex",
                 a.status === "assisting" ? "bg-steel text-ink" : "border border-ink-line text-fog",
               )}
             >
@@ -282,9 +262,8 @@ export function Principles({ principles }: { principles: AboutPage["principles"]
           {t.principles}
         </h2>
         <ol className="flex flex-col lg:col-span-8">
-          {principles.map((p, i) => (
-            <li key={p.title} className="grid gap-2 border-t border-line py-6 md:grid-cols-[5rem_1fr] md:gap-6 md:py-8">
-              <span className="font-mono text-h3 leading-none text-graphite tabular xl:text-mute">{pad(i + 1)}</span>
+          {principles.map((p) => (
+            <li key={p.title} className="border-t border-line py-6 md:py-8">
               <div className="flex flex-col gap-2">
                 <h3 className="face-h3 text-h3">{p.title}</h3>
                 <p className="max-w-[56ch] text-graphite">{p.body}</p>

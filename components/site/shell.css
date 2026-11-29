@@ -147,6 +147,8 @@
     overflow: hidden;
     mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
   }
+  /* Items stay on one line while moving; the reduced (static) state lets long names wrap. */
+  .marquee-track > li { white-space: nowrap; }
   .marquee-track {
     flex: none;
     display: flex;
@@ -161,7 +163,8 @@
   .marquee:focus-within .marquee-track,
   .marquee[data-offscreen] .marquee-track { animation-play-state: paused; }
   html[data-motion="reduced"] .marquee { mask-image: none; }
-  html[data-motion="reduced"] .marquee-track { animation: none; flex-wrap: wrap; justify-content: flex-start; min-width: 0; row-gap: 0.75rem; padding: 0; }
+  html[data-motion="reduced"] .marquee-track { animation: none; flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-start; min-width: 0; row-gap: 0.75rem; padding: 0; }
+  html[data-motion="reduced"] .marquee-track > li { white-space: normal; }
   html[data-motion="reduced"] .marquee-track[aria-hidden] { display: none; }
 
   /* ── FAQ rows: pill ↔ card radius as an opacity cross-fade; content via grid-rows. ── */

@@ -22,7 +22,8 @@ function span(i: number, n: number) {
 
 /**
  * One service (DESIGN.md): tagline, H2, intro, its live instrument (with the service's footage or photo as a
- * monochrome inset), capabilities, tools, outcomes and callout.
+ * monochrome inset), capabilities (cards, or a list on alternate sections), outcomes and callout. Tools live in the
+ * page's orange band.
  * Robotics is the page's one committed ink slab; the other layers alternate paper and sunk bands.
  */
 export function ServiceSection({ service, index, video }: { service: Service; index: number; video?: VideoRef }) {
@@ -59,7 +60,14 @@ export function ServiceSection({ service, index, video }: { service: Service; in
             <ServiceInstrument mode={MODE[service.layer]} title={service.title} checkpoint={service.callout.title} />
             {(media || service.image) && (
               // The service's own footage or photo as a small inset on the instrument's lower corner, nearest layer.
-              <Parallax speed={1.12} className="relative z-10 mt-3 ml-auto w-[58%] sm:absolute sm:-right-4 sm:-bottom-10 sm:mt-0 sm:w-[40%] lg:-right-8">
+              <Parallax
+                speed={1.12}
+                className={cn(
+                  "relative z-10 mt-3 ml-auto w-[58%] sm:absolute sm:-right-4 sm:-bottom-10 sm:mt-0 sm:w-[40%]",
+                  // Reversed layout: the copy column is on the right, so the overhang stays inside the column gap.
+                  flip ? "lg:-right-3" : "lg:-right-8",
+                )}
+              >
                 <div className="relative aspect-4/3 overflow-hidden rounded-card-sm bg-ink shadow-3">
                   {media ? (
                     <VideoLoop video={media} className="size-full" />
@@ -74,16 +82,28 @@ export function ServiceSection({ service, index, video }: { service: Service; in
 
         <div className="mt-16 flex flex-col gap-6 md:mt-20">
           <h3 className={cn("text-small font-[560]", muted)}>{t.capabilities}</h3>
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {service.capabilities.map((c, i) => (
-              <li key={c.title} className={cn("flex", span(i, service.capabilities.length))}>
-                <Card glow tone={ink ? "dark" : "light"} className="flex w-full flex-col gap-3">
-                  <h4 className="face-h3 text-lead">{c.title}</h4>
-                  <p className={cn("text-small", muted)}>{c.body}</p>
-                </Card>
-              </li>
-            ))}
-          </ul>
+          {index % 2 === 1 ? (
+            // Alternate sections read as a dense list, so the page is not four identical card grids.
+            <dl className="border-t border-line">
+              {service.capabilities.map((c) => (
+                <div key={c.title} className="grid gap-2 border-b border-line py-5 lg:grid-cols-12 lg:gap-6">
+                  <dt className="face-h3 text-lead lg:col-span-4">{c.title}</dt>
+                  <dd className={cn("max-w-[60ch] text-small lg:col-span-7 lg:col-start-6", muted)}>{c.body}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+              {service.capabilities.map((c, i) => (
+                <li key={c.title} className={cn("flex", span(i, service.capabilities.length))}>
+                  <Card glow tone={ink ? "dark" : "light"} className="flex w-full flex-col gap-3">
+                    <h4 className="face-h3 text-lead">{c.title}</h4>
+                    <p className={cn("text-small", muted)}>{c.body}</p>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
@@ -109,23 +129,6 @@ export function ServiceSection({ service, index, video }: { service: Service; in
           </div>
 
           <div className="flex flex-col gap-10 lg:col-span-5 lg:col-start-8">
-            <div className="flex flex-col gap-5">
-              <h3 className={cn("text-small font-[560]", muted)}>{t.tools}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {service.technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className={cn(
-                      "rounded-pill border px-3 py-1.5 text-caption font-[560]",
-                      ink ? "border-ink-line bg-ink-raised text-fog" : "border-line bg-surface text-graphite",
-                    )}
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
             <aside
               aria-label={service.callout.title}
               data-surface={ink ? undefined : "ink"}

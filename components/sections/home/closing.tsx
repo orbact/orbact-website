@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Bot, BrainCircuit, CircuitBoard, Cpu, Radar, Workflow } from "lucide-react";
+import { Bot, BrainCircuit, CircuitBoard, Cpu, FlaskConical, Radar, ScanSearch, Workflow, Wrench } from "lucide-react";
 import { CircuitField } from "@/components/motion/circuit-field";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
@@ -50,6 +50,9 @@ export function Ecosystem({ copy, id = "ecosystem" }: { copy: HomePage["ecosyste
   );
 }
 
+// One line icon per engagement model, in CMS order: discovery, prototype, build.
+const MODEL_ICONS = [ScanSearch, FlaskConical, Wrench];
+
 /** Engagement models as a fanned trio (the reference's pricing trio, without prices): the middle card carries the orange. */
 export function Models({ copy }: { copy: HomePage["models"] }) {
   const mid = (copy.items.length - 1) / 2;
@@ -67,9 +70,14 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
                 data-lead={lead || undefined}
                 style={{ "--rot": `${(k - mid) * 4}deg`, "--lift": `${Math.abs(k - mid) * 18}px`, zIndex: lead ? 2 : 1 } as CSSProperties}
               >
-                <span aria-hidden className="font-mono text-small tabular">
-                  {String(k + 1).padStart(2, "0")}
-                </span>
+                {(() => {
+                  const Icon = MODEL_ICONS[k] ?? Wrench;
+                  return (
+                    <span aria-hidden className={cn("grid size-11 place-items-center rounded-pill", lead ? "bg-ink text-accent" : "bg-paper text-ink")}>
+                      <Icon className="size-5" strokeWidth={1.5} />
+                    </span>
+                  );
+                })()}
                 <h3 className="face-h3 mt-auto text-h3">{m.title}</h3>
                 <p className={cn("text-small", lead ? "text-ink" : "text-graphite")}>{m.body}</p>
               </li>

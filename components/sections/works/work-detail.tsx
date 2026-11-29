@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Info } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Info, UserCheck } from "lucide-react";
 import type { ReactNode } from "react";
 import { Parallax } from "@/components/motion/parallax";
 import { ClipReveal } from "@/components/motion/reveal";
@@ -187,15 +187,22 @@ export function WorkStory({ work }: { work: Work }) {
               </span>
             </li>
           ))}
+          <li className="relative flex items-center gap-3 rounded-card-sm p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]">
+            <span aria-hidden className="absolute top-1/2 -left-[34px] size-3 -translate-y-1/2 rounded-full border-2 border-ink bg-accent" />
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-ink">
+              <UserCheck className="size-4" strokeWidth={2} />
+            </span>
+            <span className="text-body">{t.approveStep}</span>
+          </li>
         </ol>
         </div>
       </StoryRow>
 
-      <StoryRow id="checkpoints" title={s.checkpoints} ink>
+      <StoryRow id="checkpoints" title={s.checkpoints}>
         <ul className="flex flex-col gap-3">
           {work.checkpoints.map((p) => (
-            <li key={p} className="flex items-start gap-4 rounded-card-sm bg-ink-raised p-5 shadow-ink-card">
-              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-steel text-ink">
+            <li key={p} className="flex items-start gap-4 rounded-card-sm bg-surface p-5 shadow-2">
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-paper">
                 <Check className="size-4" strokeWidth={2.25} />
               </span>
               <span className="text-body">{p}</span>

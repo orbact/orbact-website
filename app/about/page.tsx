@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import {
   AboutHero,
   Industries,
-  MissionVision,
   OperatingModel,
   Philosophy,
   Principles,
   Roadmap,
+  Vision,
 } from "@/components/sections/about/about-sections";
 import { pageMetadata } from "@/components/sections/services/metadata";
 import { HomeCta } from "@/components/sections/home/closing";
@@ -23,7 +23,7 @@ export default async function AboutPage() {
   return (
     <>
       <AboutHero hero={page.hero} />
-      <MissionVision mission={page.mission} vision={page.vision} />
+      <Vision vision={page.vision} />
       <Philosophy philosophy={page.philosophy} backdrop={images.roboticsBackdrop} />
       <OperatingModel model={page.model} agents={page.agents} founder={site.founder} founderImage={images.founder} />
       <Roadmap stages={page.roadmap} />

@@ -304,7 +304,15 @@
   .arm-path-on { stroke-dashoffset: 0; }
 
   /* Flow stages: HTML nodes in % of a fixed-aspect box, over SVG beams in the same 560x300 space. */
-  .console-flow { position: relative; width: 100%; aspect-ratio: 560 / 300; }
+  .console-flow { position: relative; width: 100%; aspect-ratio: 560 / 300; container-type: inline-size; }
+  /* Narrow stages (phones): smaller tiles, labels wrap under them, and the system chips step aside, so no label
+     crosses a beam and no chip overlaps a node. */
+  @container (max-width: 470px) {
+    .console-node-tile { width: 30px; height: 30px; border-radius: 10px; }
+    .console-node-tile svg { width: 14px; height: 14px; }
+    .console-node-label { max-width: 4.25rem; font-size: 0.625rem; line-height: 1.2; text-align: center; white-space: normal; }
+    .flow-systems { display: none; }
+  }
   .console-node {
     position: absolute;
     display: flex;

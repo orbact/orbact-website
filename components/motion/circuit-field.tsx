@@ -15,7 +15,7 @@ const token = (el: Element, name: string) => getComputedStyle(el).getPropertyVal
 
 /**
  * A light dot grid with a few orange signals tracing right-angle paths across it, like traces on a board. Decorative
- * (aria-hidden), drawn on a canvas that pauses off screen; reduced motion draws the grid once and nothing moves.
+ * (aria-hidden), drawn on a canvas that pauses off screen; reduced motion draws one frozen frame with full trails.
  * Callers mask it so it stays clear of text.
  */
 export function CircuitField({ className }: { className?: string }) {
@@ -86,6 +86,11 @@ export function CircuitField({ className }: { className?: string }) {
       cols = Math.ceil(w / GAP) + 1;
       rows = Math.ceil(h / GAP) + 1;
       signals = Array.from({ length: SIGNALS }, spawn);
+      // Reduced motion: advance once to full trails, then hold that frame.
+      if (reduced) {
+        for (const s of signals) s.wait = 0;
+        for (let k = 0; k < TAIL; k++) step();
+      }
       draw();
     };
 

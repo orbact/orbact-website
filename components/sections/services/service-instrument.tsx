@@ -53,7 +53,8 @@ export function ServiceInstrument({ mode, title, checkpoint }: { mode: ModeId | 
       { kind: "cmd" as const, text: s.cmd },
       { kind: "out" as const, text: s.out },
     ])
-    .slice(-TERMINAL_LINES);
+    // The terminal-only build shows its whole log; with a stage above, the terminal keeps the last few lines.
+    .slice(scenario ? -TERMINAL_LINES : 0);
 
   return (
     <figure ref={root} aria-label={t.label(title)} className="svc-instrument">

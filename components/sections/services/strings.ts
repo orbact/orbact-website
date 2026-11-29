@@ -58,6 +58,7 @@ export const pagesUi = {
       outcome: "Outcome",
       gallery: "Gallery",
     },
+    approveStep: "A person approves before anything acts",
     systemLabel: "System outline, from input to logged result",
     previous: "Previous",
     next: "Next",

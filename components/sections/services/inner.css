@@ -100,7 +100,7 @@ html[data-motion="full"] .now-dot::after {
   color: var(--color-surface);
   box-shadow: var(--shadow-3), inset 0 0 0 1px var(--color-ink-line);
 }
-.svc-term-tall { min-height: 17rem; }
+.svc-term-tall { min-height: 12.5rem; }
 
 /* ── Work card: the build's system outline slides up over the picture (fine pointers, on hover or keyboard focus) ── */
 .work-spec { transform: translateY(calc(100% + 12px)); transition: transform 420ms var(--ease-out); }

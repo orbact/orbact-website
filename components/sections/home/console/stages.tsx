@@ -273,9 +273,11 @@ export function FlowStage({ scene }: { scene: string }) {
         {FLOW_MAIN.slice(1).map((n, i) => (
           <Beam key={n.id} d={`M${FLOW_MAIN[i]!.x + 24} 110H${n.x - 24}`} state={node(n.id)} />
         ))}
-        {SYSTEMS.map((s, i) => (
-          <Beam key={s} d={`M392 134C392 170 ${336 + i * 56} 180 ${336 + i * 56} 208`} state={synced ? (scene === "sync" ? "active" : "done") : "pending"} />
-        ))}
+        <g className="flow-systems">
+          {SYSTEMS.map((s, i) => (
+            <Beam key={s} d={`M392 134C392 170 ${336 + i * 56} 180 ${336 + i * 56} 208`} state={synced ? (scene === "sync" ? "active" : "done") : "pending"} />
+          ))}
+        </g>
         <Beam d="M280 134V206" state={node("approve")} />
         <Beam d="M504 134V206" state={node("done")} />
         {at >= 0 && at < FLOW_MAIN.length && (
@@ -288,7 +290,7 @@ export function FlowStage({ scene }: { scene: string }) {
       <FlowNode x={280} y={226} label="Exceptions to you" Icon={UserCheck} state={node("approve")} />
       <FlowNode x={504} y={226} label="Daily report" Icon={Send} state={node("done")} />
       {SYSTEMS.map((s, i) => (
-        <span key={s} className="console-chip" data-on={synced || undefined} style={{ left: `${((336 + i * 56) / 560) * 100}%`, top: `${(222 / 300) * 100}%` }}>
+        <span key={s} className="console-chip flow-systems" data-on={synced || undefined} style={{ left: `${((336 + i * 56) / 560) * 100}%`, top: `${(222 / 300) * 100}%` }}>
           {s}
         </span>
       ))}
