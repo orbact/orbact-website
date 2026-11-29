@@ -7,6 +7,7 @@ import { SmartImage } from "@/components/ui/smart-image";
 import type { AboutPage, ImageRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { Ecosystem } from "../home/closing";
+import { MobileMore } from "@/components/ui/mobile-more";
 import { Play } from "../home/play";
 import { HeroTitle, HeroWords } from "../services/page-parts";
 import { pagesUi } from "../services/strings";
@@ -243,6 +244,7 @@ export function Industries({ industries }: { industries: AboutPage["industries"]
     <>
       <Ecosystem id="industries" copy={{ tag: "", title: t.industries, caption: "", rows: [names.slice(0, half), names.slice(half)] }} />
       <div className="container-site pb-(--section-y)">
+        <MobileMore total={industries.length}>
         <ul className="grid gap-px overflow-hidden rounded-card bg-line md:grid-cols-2 lg:grid-cols-3">
           {industries.map((ind) => (
             <li key={ind.name} className="flex flex-col gap-2 bg-paper p-6 md:p-8">
@@ -251,6 +253,7 @@ export function Industries({ industries }: { industries: AboutPage["industries"]
             </li>
           ))}
         </ul>
+        </MobileMore>
       </div>
     </>
   );

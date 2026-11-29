@@ -6,6 +6,7 @@ import { VideoLoop } from "@/components/ui/video-loop";
 import type { Service, VideoRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { ServiceInstrument } from "./service-instrument";
+import { MobileMore } from "@/components/ui/mobile-more";
 import { pagesUi } from "./strings";
 
 const t = pagesUi.services;
@@ -82,6 +83,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
 
         <div className="mt-16 flex flex-col gap-6 md:mt-20">
           <h3 className={cn("text-small font-[560]", muted)}>{t.capabilities}</h3>
+          <MobileMore total={service.capabilities.length}>
           {index % 2 === 1 ? (
             // Alternate sections read as a dense list, so the page is not four identical card grids.
             <dl className="border-t border-line">
@@ -104,6 +106,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               ))}
             </ul>
           )}
+          </MobileMore>
         </div>
 
         <div className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">

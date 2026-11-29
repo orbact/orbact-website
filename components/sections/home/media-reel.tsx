@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SmartImage } from "@/components/ui/smart-image";
@@ -16,6 +16,7 @@ import { homeUi } from "./strings";
 export function MediaReel({ services, roboticsVideo }: { services: Service[]; roboticsVideo?: VideoRef }) {
   const items = services.filter((s) => s.slug !== "custom-ai-engineering" && (s.video || s.image)).slice(0, 3);
   const [index, setIndex] = useState(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const item = items[index];
   if (!item) return null;
   // The robotics service has no loop of its own; it plays the home robotics loop, not the bento's photo again.
@@ -24,7 +25,25 @@ export function MediaReel({ services, roboticsVideo }: { services: Service[]; ro
 
   return (
     <section aria-label={items.map((s) => s.shortTitle).join(", ")} className="px-3 md:px-4">
-      <div className="reel reel-grow mx-auto max-w-[1600px]">
+      <div
+        className="reel reel-grow mx-auto max-w-[1600px]"
+        // Phones: swipe the card to change service.
+        onPointerDown={(e) => {
+          swipe.current = e.pointerType === "touch" && window.matchMedia("(max-width: 767px)").matches ? { x: e.clientX, y: e.clientY } : null;
+        }}
+        onPointerUp={(e) => {
+          const s = swipe.current;
+          swipe.current = null;
+          if (!s) return;
+          const dx = e.clientX - s.x;
+          if (Math.abs(dx) < 50 || Math.abs(e.clientY - s.y) > 40) return;
+          go(dx < 0 ? 1 : -1);
+          navigator.vibrate?.(8);
+        }}
+        onPointerCancel={() => {
+          swipe.current = null;
+        }}
+      >
         <div className="absolute inset-0">
           {video ? (
             <VideoLoop key={item.slug} video={video} control sizes="100vw" className="size-full" />
@@ -34,14 +53,14 @@ export function MediaReel({ services, roboticsVideo }: { services: Service[]; ro
         </div>
         <div aria-hidden className="reel-shade" />
         <div className="absolute inset-x-0 top-0 z-2 flex items-start justify-between gap-3 p-5 md:p-8">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 max-md:min-w-0 max-md:flex-nowrap max-md:overflow-x-auto max-md:[scrollbar-width:none]">
           {items.map((s, i) => (
             <button key={s.slug} type="button" aria-pressed={i === index} onClick={() => setIndex(i)} className="reel-tab">
               {s.shortTitle}
             </button>
           ))}
           </div>
-          <div className="flex shrink-0 gap-2">
+          <div className="flex shrink-0 gap-2 max-md:hidden">
             <button type="button" onClick={() => go(-1)} aria-label="Previous service" className="btn btn-icon press">
               <ArrowLeft aria-hidden className="size-4" />
             </button>

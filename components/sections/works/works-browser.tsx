@@ -31,9 +31,9 @@ function Facet({
   return (
     <fieldset className="flex min-w-0 flex-col gap-3">
       <legend className="mb-3 text-small font-[560] text-graphite">{legend}</legend>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 max-md:-mx-(--gutter) max-md:flex-nowrap max-md:overflow-x-auto max-md:px-(--gutter) max-md:[scrollbar-width:none]">
         {[{ value: ALL, label: t.all }, ...options].map((o) => (
-          <label key={o.value} className="relative">
+          <label key={o.value} className="relative max-md:shrink-0">
             <input
               type="radio"
               name={name}

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { ClipReveal } from "@/components/motion/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { SnapDots } from "@/components/ui/snap-dots";
 import { SectionHeader } from "@/components/ui/section-header";
 import type { HomePage, Service, Work } from "@/lib/content/types";
 import { Img } from "./img";
@@ -23,7 +24,7 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
           </Button>
         </div>
 
-        <ul className="works-track">
+        <ul id="home-works" className="works-track">
           {works.map((w) => (
             <li key={w.slug}>
               <article className="work-card relative flex h-full flex-col gap-5">
@@ -58,7 +59,8 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
             </li>
           ))}
         </ul>
-        <p aria-hidden className="-mt-6 flex items-center gap-2 text-caption text-graphite lg:hidden">
+        <SnapDots target="home-works" count={works.length} className="-mt-6" />
+        <p aria-hidden className="-mt-6 flex items-center gap-2 text-caption text-graphite max-md:hidden lg:hidden">
           {t.swipe}
           <ArrowRight className="size-3.5" strokeWidth={1.75} />
         </p>

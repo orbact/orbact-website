@@ -520,3 +520,13 @@ html[data-motion="full"] .flow-scan[data-on]::after { animation: invoice-scan 0.
 @keyframes node-ring { from { opacity: 0.9; scale: 0.92; } to { opacity: 0; scale: 1.25; } }
 @keyframes invoice-scan { from { opacity: 0.9; translate: 0 8px; } to { opacity: 0.9; translate: 0 30px; } }
 html[data-motion="reduced"] .flow-scan[data-on]::after { opacity: 0.9; translate: 0 18px; }
+
+/* ── Phones (<768): a compact console. The terminal keeps its last lines, the supervisor keeps Run and Approve, and
+   the stage leaves vertical pans to the page while horizontal swipes switch service. ── */
+@media (max-width: 767px) {
+  .console-term { min-height: 0; max-height: 6.75rem; mask-image: linear-gradient(to bottom, transparent 4px, #000 30px); }
+  .console-term > * { flex-shrink: 0; }
+  .console-agent :is(.console-field, .console-checklist) { display: none; }
+  .console-agent > p:last-child { display: none; }
+  .console-stage { touch-action: pan-y pinch-zoom; }
+}

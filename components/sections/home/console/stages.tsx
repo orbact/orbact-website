@@ -174,6 +174,7 @@ export function RoboticsStage({
 }) {
   const reduced = useMotionLevel() === "reduced";
   const svgRef = useRef<SVGSVGElement>(null);
+  const tap = useRef<{ x: number; y: number; t: number } | null>(null);
   const [view, setView] = useState<Sim>(() => settled(scene));
   const sim = useRef<Sim>(view);
   const live = useRef({ scene, speed, reduced, onSteer });
@@ -185,6 +186,7 @@ export function RoboticsStage({
     fall: null as { from: number; to: number; t0: number; ms: number } | null,
     target: null as Pt | null,
     act: false,
+    touch: false,
     manual: false,
     raf: 0,
     last: 0,
@@ -239,6 +241,7 @@ export function RoboticsStage({
         if (dist > 0.3) busy = true;
         if (e.act && dist < 3) {
           e.act = false;
+          if (e.touch) navigator.vibrate?.(10);
           e.armQ.push({ k: "grip", to: s.grip > 0.5 ? 0 : 1, ms: instant ? 0 : 160 });
           busy = true;
         }
@@ -381,10 +384,26 @@ export function RoboticsStage({
       }}
       onPointerLeave={(ev) => ev.pointerType === "mouse" && release(900)}
       onPointerDown={(ev) => {
+        if (ev.pointerType !== "mouse") {
+          tap.current = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp };
+          return;
+        }
+        const p = local(ev);
+        if (p) steer(p, true);
+      }}
+      onPointerUp={(ev) => {
+        const t = tap.current;
+        tap.current = null;
+        if (ev.pointerType === "mouse" || !t) return;
+        if (Math.hypot(ev.clientX - t.x, ev.clientY - t.y) > 10 || ev.timeStamp - t.t > 500) return;
         const p = local(ev);
         if (!p) return;
+        engine.current.touch = true;
         steer(p, true);
-        if (ev.pointerType !== "mouse") release(4000);
+        release(4000);
+      }}
+      onPointerCancel={() => {
+        tap.current = null;
       }}
     >
       {/* Floor, conveyor (rollers turn while a part rides in) and the bin */}

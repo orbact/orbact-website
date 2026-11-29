@@ -438,3 +438,30 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
 }
 .statement-code [data-kind="cmd"] { color: var(--color-surface); }
 .statement-code [data-kind="cmd"]::before { content: "$ "; color: var(--color-accent); }
+
+/* ── Phones (<768): swipe rows instead of tall stacks; the statement deck deals round on tap ── */
+@media (max-width: 767px) {
+  .bento,
+  .models-fan {
+    display: flex;
+    gap: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .bento::-webkit-scrollbar,
+  .models-fan::-webkit-scrollbar { display: none; }
+  .bento > *,
+  .models-fan > * { flex: 0 0 86%; scroll-snap-align: start; }
+  /* Room for the card shadows inside the scroller, taken back with negative margins so the layout does not move. */
+  .bento,
+  .models-fan { padding-block: 8px 28px; margin-block: -8px -28px; }
+  .statement-deck[data-dealt] .statement-card { animation: none; transition: translate 520ms var(--ease-out), rotate 520ms var(--ease-out); }
+  html[data-motion="reduced"] .statement-deck[data-dealt] .statement-card { transition: none; }
+  .reel { touch-action: pan-y pinch-zoom; }
+  .reel-tab { flex-shrink: 0; white-space: nowrap; }
+}

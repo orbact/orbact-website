@@ -33,6 +33,8 @@ function useClock() {
 export function OrbactConsole() {
   const reduced = useMotionLevel() === "reduced";
   const root = useRef<HTMLDivElement>(null);
+  const stepList = useRef<HTMLOListElement>(null);
+  const swipe = useRef<{ x: number; y: number; t: number } | null>(null);
   const [modeId, setModeId] = useState<ModeId>("robotics");
   const scenario = scenarios.find((s) => s.id === modeId)!;
   const total = scenario.steps.length;
@@ -96,6 +98,16 @@ export function OrbactConsole() {
     const id = window.setTimeout(next, (current.approval ? 900 : current.ms) / speed);
     return () => window.clearTimeout(id);
   }, [animate, current, awaiting, total, speed]);
+
+  // Phones: the step list is a horizontal scroller, so keep the active step in view.
+  useEffect(() => {
+    const list = stepList.current;
+    if (!list || !window.matchMedia("(max-width: 767px)").matches) return;
+    const el = list.querySelector<HTMLElement>('[aria-current="step"]');
+    if (!el) return;
+    const left = list.scrollLeft + el.getBoundingClientRect().left - list.getBoundingClientRect().left - 8;
+    list.scrollTo({ left, behavior: reduced ? "auto" : "smooth" });
+  }, [step, modeId, reduced]);
 
   const jumpTo = (i: number) => {
     setApproved(false);
@@ -169,7 +181,7 @@ export function OrbactConsole() {
             </span>
           </p>
           {/* Focusable: on phones this list scrolls sideways, and a finished run has no buttons inside it. */}
-          <ol tabIndex={0} className="console-step-list" aria-label={`${scenario.label} run steps`}>
+          <ol ref={stepList} tabIndex={0} className="console-step-list" aria-label={`${scenario.label} run steps`}>
             {scenario.steps.map((s, i) => {
               const done = i < step;
               const active = i === step;
@@ -194,7 +206,27 @@ export function OrbactConsole() {
         </div>
 
         <div className="console-main">
-          <div className="console-stage">
+          <div
+            className="console-stage"
+            // Phones: a horizontal swipe on the stage switches service.
+            onPointerDown={(e) => {
+              swipe.current =
+                e.pointerType === "touch" && window.matchMedia("(max-width: 767px)").matches ? { x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
+            }}
+            onPointerUp={(e) => {
+              const s = swipe.current;
+              swipe.current = null;
+              if (!s) return;
+              const dx = e.clientX - s.x;
+              if (Math.abs(dx) < 60 || Math.abs(e.clientY - s.y) > 45 || e.timeStamp - s.t > 650) return;
+              const i = scenarios.findIndex((x) => x.id === modeId);
+              switchMode(scenarios[(i + (dx < 0 ? 1 : -1) + scenarios.length) % scenarios.length]!.id);
+              navigator.vibrate?.(8);
+            }}
+            onPointerCancel={() => {
+              swipe.current = null;
+            }}
+          >
             <p className="console-status" aria-live="polite">
               <span aria-hidden className={cn("size-1.5 shrink-0 rounded-pill", awaiting ? "bg-accent console-blink" : current ? "bg-accent" : "bg-fog")} />
               <span className="truncate">{status}</span>

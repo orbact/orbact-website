@@ -11,6 +11,7 @@ import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { VisualEditing } from "@/components/sanity/visual-editing";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Footer } from "@/components/site/footer";
+import { MobileDock } from "@/components/site/mobile-dock";
 import { Header } from "@/components/site/header";
 import { Loader } from "@/components/site/loader";
 import { PageTransition } from "@/components/site/page-transition";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           {children}
         </main>
         <Footer />
+        <MobileDock links={settings.nav} />
         <CommandListener data={palette} />
         <ChatLauncher />
         {draft.isEnabled && <VisualEditing />}

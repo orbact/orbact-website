@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { Bot, BrainCircuit } from "lucide-react";
 import { images } from "@/lib/content/media";
 import type { HomePage } from "@/lib/content/types";
+import { DeckShuffle } from "./deck-shuffle";
 import { Img } from "./img";
 import { homeUi } from "./strings";
 
@@ -21,7 +22,7 @@ export function Statement({ copy, id }: { copy: HomePage["statement"]; id: strin
   return (
     <section id={id} tabIndex={-1} className="pt-12 pb-(--section-y) focus:outline-none md:pt-16">
       <div className="container-site flex flex-col items-center gap-10 text-center md:gap-12">
-        <div aria-hidden className="statement-deck">
+        <DeckShuffle className="statement-deck">
           <div className="statement-card statement-code" style={{ "--k": -1, "--a": 1 } as CSSProperties}>
             {homeUi.deckCode.map(([kind, text]) => (
               <p key={text} data-kind={kind}>
@@ -34,7 +35,7 @@ export function Statement({ copy, id }: { copy: HomePage["statement"]; id: strin
               <Img image={image} alt="" sizes="184px" className="object-cover" />
             </div>
           ))}
-        </div>
+        </DeckShuffle>
         <h2 className="scroll-words display-face text-display max-w-[20ch]" style={{ "--n": words.length } as CSSProperties}>
           {words.map((w, i) => (
             <Fragment key={i}>

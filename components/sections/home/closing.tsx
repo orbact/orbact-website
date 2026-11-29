@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { Marquee } from "@/components/ui/marquee";
 import { SectionHeader } from "@/components/ui/section-header";
+import { SnapDots } from "@/components/ui/snap-dots";
 import type { Faq, HomePage } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { AskAssistant } from "./ask-assistant";
@@ -60,7 +61,7 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
     <section id="ways-to-work" className="section-y">
       <div className="container-site flex flex-col gap-12 md:gap-16">
         <SectionHeader title={copy.title} align="center" />
-        <ol className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-0">
+        <ol id="ways-cards" className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-0">
           {copy.items.map((m, k) => {
             const lead = k === Math.round(mid);
             return (
@@ -84,6 +85,7 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
             );
           })}
         </ol>
+        <SnapDots target="ways-cards" count={copy.items.length} className="-mt-8" />
       </div>
     </section>
   );

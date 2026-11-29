@@ -74,7 +74,8 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
         </div>
         <p className="console-hint">
           <MousePointerClick aria-hidden className="size-4 shrink-0" />
-          {homeUi.consoleHint}
+          <span className="max-md:hidden">{homeUi.consoleHint}</span>
+          <span className="md:hidden">{homeUi.consoleHintTouch}</span>
         </p>
       </div>
     </section>

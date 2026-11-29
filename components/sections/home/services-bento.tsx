@@ -1,6 +1,7 @@
 import { CursorGlow } from "@/components/motion/cursor-glow";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
+import { SnapDots } from "@/components/ui/snap-dots";
 import { images } from "@/lib/content/media";
 import type { HomePage, Service, ServiceSlug } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
@@ -37,7 +38,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
         <SectionHeader tag={copy.tag} title={copy.title} intro={copy.intro} />
 
         {/* DOM order is the mobile story order: agents, automation, robotics, foundation. */}
-        <div className="bento">
+        <div id="services-cards" className="bento">
           {agents && (
             <CursorGlow className={cn(light, "tile-agents justify-between")}>
               <TileText service={agents} />
@@ -90,6 +91,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
             </CursorGlow>
           )}
         </div>
+        <SnapDots target="services-cards" count={[agents, automation, robotics, foundation].filter(Boolean).length} className="-mt-8" />
       </div>
     </section>
   );

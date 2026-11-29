@@ -7,6 +7,7 @@ import {
   useHeavyMotion,
   useMediaQuery,
 } from "@/lib/motion/hooks";
+import { SnapDots } from "@/components/ui/snap-dots";
 import { homeUi } from "./strings";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -98,7 +99,7 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
     <div ref={root}>
       <div className="proc" data-mode={pin ? "pin" : "stack"}>
         {/* Focusable: on phones the list scrolls sideways and holds no controls. */}
-        <ol tabIndex={0} aria-label={homeUi.process.listLabel} className="proc-list">
+        <ol id="process-phases" tabIndex={0} aria-label={homeUi.process.listLabel} className="proc-list">
           {phases.map((p, i) => (
             <li
               key={p.title}
@@ -127,6 +128,7 @@ export function ProcessStage({ phases }: { phases: ProcessPhase[] }) {
             </li>
           ))}
         </ol>
+        <SnapDots target="process-phases" count={n} />
 
         <div aria-hidden className="proc-ring-col">
           <svg

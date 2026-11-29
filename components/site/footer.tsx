@@ -13,7 +13,7 @@ const linkCls = "text-small text-fog transition-colors duration-(--dur-hover) ho
 export async function Footer() {
   const s = await getSiteSettings();
   return (
-    <footer data-surface="ink" className="relative mx-3 mt-(--section-y) overflow-hidden rounded-t-panel bg-ink text-paper md:mx-4">
+    <footer data-surface="ink" className="relative mx-3 mt-(--section-y) overflow-hidden rounded-t-panel bg-ink text-paper max-md:pb-[calc(84px+env(safe-area-inset-bottom))] md:mx-4">
       <div className="container-site grid gap-14 pt-16 md:pt-24 lg:grid-cols-12 lg:gap-6">
         <div className="flex flex-col gap-6 lg:col-span-5">
           <div className="flex flex-col gap-2">

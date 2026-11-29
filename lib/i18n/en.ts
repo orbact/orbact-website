@@ -142,6 +142,9 @@ export const en = {
     facebook: "Facebook",
     x: "X",
   },
+  dock: { label: "Quick navigation", ask: "Ask Orbact" },
+  snap: { label: "Cards", goTo: (i: number, n: number) => `Show card ${i} of ${n}` },
+  more: { all: (n: number) => `Show all ${n}`, less: "Show fewer" },
 } as const;
 
 export type Dictionary = typeof en;

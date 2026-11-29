@@ -272,6 +272,15 @@ Home runs: Hero (headline, pills, Orbact Console overhanging the fold) → State
 
 Responsive: breakpoints 480 / 768 / 1024 / 1280 / 1536. Below 1024 every multi-column composition collapses to a single column, and horizontal sets (process phases, works, console steps) become scroll-snap rows that bleed to the viewport edge with gutter padding. The console reorders on phones: stage first, steps as a horizontal scroller, supervisor panel last. Usable from 360px.
 
+Phones (<768) have their own layer; every rule for it sits in a `max-width: 767px` query or on `md:hidden` elements, so 768 and up render unchanged (verified by pixel diff):
+- **Thumb dock:** a black pill fixed at the bottom with the four sections and an orange Ask button. It replaces the floating chat button and hides on scroll down, while a field has focus and while the chat is open.
+- **Swipe rows with dots:** the services bento, process phases, works and the engagement trio become 86%-wide scroll-snap rows. `SnapDots` follows the snapped card, jumps on tap and makes the row focusable while it scrolls. A 6ms haptic tick plays where supported.
+- **Compact console:** the terminal keeps its last lines under a top fade, and the supervisor keeps Run and Approve. A tap on the robot stage steers and grips (a scroll that starts on it never grips), a horizontal swipe on the stage switches service, and the active step scrolls into view.
+- **Reel:** the tabs sit in one scrollable row, a swipe on the card changes service, and the arrows step aside.
+- **Statement deck:** a tap deals the cards round.
+- **Long lists:** service capabilities and About industries show three items plus "Show all N" (`MobileMore`).
+- **Works filters:** each group is one swipeable chip row.
+
 Inner pages (Services, Works, About, Contact) open with a page hero carrying the `PageField` circuit canvas: full viewport width, at most `min(70svh, 620px)` tall, masked to fade out before the headline. Each has one authored moment and closes on the Home closing cards (Contact closes on its FAQ):
 - **Services:** hero media panel → sticky service sub-nav → one section per layer, each with its live service instrument and the CMS footage or photo as a parallax inset; capability cards and dense capability lists alternate so the page is never four identical grids → how the layers connect → the Home process stage → the tools band → FAQ.
 - **Works:** filterable cards whose system outline slides up over the picture on hover or focus (fine pointers) → the ways-to-work trio.
@@ -332,7 +341,7 @@ Pills that press. The primary carries the decision; the secondary is the quiet a
 - **Segmented control:** native radios in a sunk-grey pill track; the checked option is a black pill.
 
 ### Navigation
-A floating pill (max 760px) centred 12–16px below the top: 72% white with the page's single `backdrop-filter: blur(16px)` and rest lift. On scroll it rises 4px, gains the float shadow (pre-rendered, faded in) and the wordmark fades out; it hides on scroll down and returns on scroll up or focus. Links are Graphite, the active route takes an orange dot, the right end holds a ⌘K keycap and a black "Start a project" pill. Phones get a sheet that enters with opacity + 12px rise. A 2px orange scroll-progress bar sits at the very top.
+A floating pill (max 760px) centred 12–16px below the top: 72% white with the page's single `backdrop-filter: blur(16px)` and rest lift. On scroll it rises 4px, gains the float shadow (pre-rendered, faded in) and the wordmark fades out; it hides on scroll down and returns on scroll up or focus. Links are Graphite, the active route takes an orange dot, the right end holds a ⌘K keycap and a black "Start a project" pill. Phones get a sheet that enters with opacity + 12px rise, plus the bottom thumb dock (see Layout). A 2px orange scroll-progress bar sits at the very top.
 
 ### Orbact Console (signature)
 A black desktop-style frame (padding 10/14px, radius 28/40px) with a menu bar (the Orbact mark, service tabs in a raised-black pill track with a white active tab, a mono live clock), a left steps panel that overhangs the frame's bottom edge by 56px on desktop, a centre dot-grid stage with an SVG robot arm or node flow plus four telemetry cells, a terminal (orange prompt, white commands, fog output, orange block caret), and a light supervisor panel that overhangs the right edge at ≥1280px (supervised-autonomy switch, speed range, checklist, Approve). The active step gets a 14% orange wash with a 45% orange inset ring and an orange step code; pending steps sit at 62% opacity. Approve is orange when actionable, grey when disabled, black once done.
