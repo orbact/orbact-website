@@ -21,7 +21,7 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 /**
  * First viewport: a circuit field behind a centred headline whose words resolve from blur, an orange highlight behind
  * the second line, the CMS pills, then the Orbact Console overhanging the fold. Three pills float around the headline
- * from 1024px; a longer set sits as a balanced row under it.
+ * from 1024px; four to ten float in two loose columns beside it, and below 1024 they float as a tilted cluster under it.
  */
 export function Hero({ hero }: { hero: HomePage["hero"] }) {
   const [first, second] = splitTitle(hero.title);
@@ -48,7 +48,7 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
               <span className="hero-mark">{words(second)}</span>
             </span>
           </h1>
-          <ul className="hero-pills" data-layout={pills.length > 3 ? "row" : "float"} aria-label={homeUi.pillsLabel}>
+          <ul className="hero-pills" data-layout={pills.length <= 3 ? "float" : pills.length <= 10 ? "cloud" : "row"} aria-label={homeUi.pillsLabel}>
             {pills.map((p, k) => (
               <li key={p} className="hero-pill" data-pos={k} style={i(k)}>
                 <span aria-hidden className="hero-pill-dot" />

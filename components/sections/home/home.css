@@ -34,13 +34,32 @@
   }
   .hero-pill-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-accent); }
   @media (min-width: 1024px) {
-    .hero-pills[data-layout="float"] { position: absolute; inset: 0; display: block; pointer-events: none; }
-    [data-layout="float"] > .hero-pill { position: absolute; pointer-events: auto; }
+    .hero-pills:is([data-layout="float"], [data-layout="cloud"]) { position: absolute; inset: 0; display: block; pointer-events: none; }
+    :is([data-layout="float"], [data-layout="cloud"]) > .hero-pill { position: absolute; pointer-events: auto; }
     [data-layout="float"] > .hero-pill[data-pos="0"] { top: 4%; left: -4%; rotate: -5deg; }
     [data-layout="float"] > .hero-pill[data-pos="1"] { top: -2%; right: -2%; rotate: 4deg; }
     [data-layout="float"] > .hero-pill[data-pos="2"] { bottom: 8%; right: -6%; rotate: -3deg; }
+    /* Four to ten pills float in two loose columns beside the headline, alternating sides, clear of the words. */
+    [data-layout="cloud"] > .hero-pill[data-pos="0"] { top: -14%; left: 1%; rotate: -6deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="1"] { top: -10%; right: 0%; rotate: 5deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="2"] { top: 30%; left: -4%; rotate: 4deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="3"] { top: 34%; right: -4%; rotate: -4deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="4"] { top: 74%; left: 2%; rotate: -3deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="5"] { top: 78%; right: 1%; rotate: 6deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="6"] { top: 116%; left: -2%; rotate: 3deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="7"] { top: 120%; right: -2%; rotate: -5deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="8"] { top: 158%; left: 1%; rotate: -2deg; }
+    [data-layout="cloud"] > .hero-pill[data-pos="9"] { top: 162%; right: 1%; rotate: 4deg; }
   }
-  /* More than three pills: one set under the headline, four over four from 768px. */
+  /* Below 1024 there is no room beside the headline: the set floats as a loose, tilted cluster under it. */
+  @media (max-width: 1023px) {
+    .hero-pills[data-layout="cloud"] { row-gap: 12px; }
+    [data-layout="cloud"] > .hero-pill:nth-child(3n + 1) { rotate: -4deg; }
+    [data-layout="cloud"] > .hero-pill:nth-child(3n + 2) { rotate: 3deg; margin-top: 8px; }
+    [data-layout="cloud"] > .hero-pill:nth-child(3n) { rotate: -1.5deg; margin-top: -2px; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) { .hero-pills[data-layout="cloud"] { max-width: 34rem; } }
+  /* More than ten pills: one tidy set under the headline, four per row from 768px. */
   @media (min-width: 768px) { .hero-pills[data-layout="row"] { max-width: 34rem; } }
   .console-hint {
     display: flex;
@@ -470,6 +489,6 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
 
 /* Phones: a longer pill set stays compact (about three rows under the headline). */
 @media (max-width: 767px) {
-  .hero-pills[data-layout="row"] { gap: 6px; }
-  [data-layout="row"] > .hero-pill { gap: 6px; padding: 6px 11px 6px 9px; }
+  .hero-pills:is([data-layout="row"], [data-layout="cloud"]) { column-gap: 6px; }
+  :is([data-layout="row"], [data-layout="cloud"]) > .hero-pill { gap: 6px; padding: 6px 11px 6px 9px; }
 }
