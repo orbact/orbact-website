@@ -320,7 +320,7 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
 
 @media (max-width: 767px) {
   /* Position dots under swipe rows. */
-  .snap-dots { display: flex; justify-content: center; margin-top: 14px; color: var(--color-graphite); }
+  .snap-dots { display: flex; justify-content: center; color: var(--color-graphite); }
   [data-surface="ink"] .snap-dots { color: var(--color-fog); }
   .snap-dot { position: relative; width: 24px; height: 24px; }
   .snap-dot::after {
@@ -333,8 +333,10 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
     transition: opacity var(--dur-ui) var(--ease-out), scale var(--dur-ui) var(--ease-out);
   }
   .snap-dot[aria-current]::after { background: var(--color-accent); opacity: 1; scale: 1.4; }
-  /* Long lists: the first three, then "Show all". */
-  .mobile-more:not([data-open]) > :is(ul, ol, dl) > :nth-child(n + 4) { display: none; }
+  /* Long lists: the first 2–4 items (data-show), then "Show all". */
+  .mobile-more[data-show="2"]:not([data-open]) > :is(ul, ol, dl, [data-more-list]) > :nth-child(n + 3),
+  .mobile-more[data-show="3"]:not([data-open]) > :is(ul, ol, dl, [data-more-list]) > :nth-child(n + 4),
+  .mobile-more[data-show="4"]:not([data-open]) > :is(ul, ol, dl, [data-more-list]) > :nth-child(n + 5) { display: none; }
   .mobile-more-toggle {
     display: inline-flex;
     min-height: 44px;
@@ -350,4 +352,83 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
     font-weight: 560;
   }
   [data-surface="ink"] .mobile-more-toggle { background: var(--color-ink-raised); color: var(--color-surface); box-shadow: var(--shadow-ink-card); }
+}
+
+/* ── Phones (<768): section lengths. Lists show a few items, services switch between panels, the footer folds. ── */
+@media (max-width: 767px) {
+  .mobile-tabs-bar {
+    display: flex;
+    gap: 4px;
+    margin-top: 48px;
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-1);
+  }
+  [data-surface="ink"] .mobile-tabs-bar { background: var(--color-ink-raised); box-shadow: inset 0 0 0 1px var(--color-ink-line); }
+  .mobile-tab {
+    flex: 1;
+    min-height: 44px;
+    border-radius: var(--radius-pill);
+    color: var(--color-graphite);
+    font-size: var(--text-small);
+    font-weight: 560;
+    transition: background-color var(--dur-ui) var(--ease-out), color var(--dur-ui) var(--ease-out);
+  }
+  [data-surface="ink"] .mobile-tab { color: var(--color-fog); }
+  .mobile-tab[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+  [data-surface="ink"] .mobile-tab[aria-pressed="true"] { background: var(--color-surface); color: var(--color-ink); }
+  .mobile-tabs > [data-mtab] { margin-top: 24px; }
+  .mobile-tabs[data-active="0"] > [data-mtab]:not([data-mtab="0"]),
+  .mobile-tabs[data-active="1"] > [data-mtab]:not([data-mtab="1"]),
+  .mobile-tabs[data-active="2"] > [data-mtab]:not([data-mtab="2"]) { display: none; }
+  html[data-motion="full"] .mobile-tabs > [data-mtab] { animation: tab-in var(--dur-panel) var(--ease-out); }
+
+  /* Service capabilities as a swipe row of cards. */
+  .cap-row {
+    display: flex;
+    gap: 12px;
+    margin: -8px calc(-1 * var(--gutter)) -28px;
+    padding: 8px var(--gutter) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .cap-row::-webkit-scrollbar { display: none; }
+  .cap-row > * { flex: 0 0 84%; scroll-snap-align: start; }
+  .cap-row-list { border-top: 0; }
+  .cap-row-list > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-1);
+  }
+
+  /* Footer columns fold into toggles. */
+  .foot-group { gap: 0; border-bottom: 1px solid var(--color-ink-line); }
+  .foot-group:not([data-open]) > ul { display: none; }
+  .foot-group > ul { padding-bottom: 18px; }
+  .foot-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--text-small);
+  }
+}
+@keyframes tab-in { from { opacity: 0; translate: 0 8px; } }
+/* Layered so a margin utility on the dots (spacing under its row) wins over this default. */
+@layer components {
+  @media (max-width: 767px) { .snap-dots { margin-top: 14px; } }
+}
+@media (max-width: 767px) {
+  /* The roster's toggle sits inside the black card, in line with the rows. */
+  .agent-scan .mobile-more-toggle { align-self: flex-start; margin: 4px 0 14px 18px; }
 }

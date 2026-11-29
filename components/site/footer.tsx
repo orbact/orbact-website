@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Keycap } from "@/components/ui/keycap";
 import { getSiteSettings } from "@/lib/content";
 import { ui } from "@/lib/i18n";
+import { FooterGroup } from "./footer-group";
 import { MotionToggle } from "./motion-toggle";
 import { NewsletterForm } from "./newsletter-form";
 import { PaletteTrigger } from "./palette-trigger";
@@ -23,38 +24,32 @@ export async function Footer() {
           <NewsletterForm />
         </div>
 
-        <nav aria-label={ui.footer.columnsLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 lg:col-span-6 lg:col-start-7">
+        <nav aria-label={ui.footer.columnsLabel} className="grid grid-cols-2 gap-x-6 gap-y-10 max-md:grid-cols-1 max-md:gap-y-0 max-md:border-t max-md:border-ink-line sm:grid-cols-4 lg:col-span-6 lg:col-start-7">
           {s.footerColumns.map((col) => (
-            <div key={col.title} className="flex flex-col gap-4">
-              <h2 className="text-caption font-[560] text-paper">{col.title}</h2>
-              <ul className="flex flex-col gap-2.5">
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={linkCls}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <div className="flex flex-col gap-4">
-            <h2 className="text-caption font-[560] text-paper">{ui.footer.social}</h2>
-            <ul className="flex flex-col gap-2.5">
-              {s.socials.map((so) => (
-                <li key={so.platform}>
-                  <a href={so.url} rel="me noopener" className={linkCls}>
-                    {ui.social[so.platform]}
-                  </a>
+            <FooterGroup key={col.title} title={col.title}>
+              {col.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkCls}>
+                    {l.label}
+                  </Link>
                 </li>
               ))}
-            </ul>
-          </div>
+            </FooterGroup>
+          ))}
+          <FooterGroup title={ui.footer.social}>
+            {s.socials.map((so) => (
+              <li key={so.platform}>
+                <a href={so.url} rel="me noopener" className={linkCls}>
+                  {ui.social[so.platform]}
+                </a>
+              </li>
+            ))}
+          </FooterGroup>
         </nav>
       </div>
 
-      <div className="container-site mt-16 md:mt-24">
-        <div className="flex flex-col gap-6 border-t border-ink-line pt-6 md:flex-row md:flex-wrap md:items-center md:justify-between">
+      <div className="container-site mt-16 max-md:mt-8 md:mt-24">
+        <div className="flex flex-col gap-6 border-t border-ink-line pt-6 max-md:border-t-0 max-md:pt-0 md:flex-row md:flex-wrap md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={`mailto:${s.contactEmail}`} className={linkCls}>
               {s.contactEmail}

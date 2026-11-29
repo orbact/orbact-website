@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LegalPage } from "@/lib/content/types";
+import { MobileMore } from "@/components/ui/mobile-more";
 import { defaultLocale, ui } from "@/lib/i18n";
 
 const anchor = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -84,6 +85,8 @@ export function LegalDocument({ page }: { page: LegalPage }) {
           </div>
         )}
 
+        <MobileMore total={sections.length} label={ui.more.sections(sections.length)}>
+        <div data-more-list>
         {sections.map((s) => (
           <section key={s.id} aria-labelledby={s.id} className="mt-14 first-of-type:mt-12">
             {/* tabIndex lets in-page links (and Lenis, which focuses tabbable targets) move focus here. */}
@@ -97,6 +100,8 @@ export function LegalDocument({ page }: { page: LegalPage }) {
             </div>
           </section>
         ))}
+        </div>
+        </MobileMore>
       </div>
     </article>
   );

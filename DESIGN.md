@@ -278,7 +278,11 @@ Phones (<768) have their own layer; every rule for it sits in a `max-width: 767p
 - **Compact console:** the terminal keeps its last lines under a top fade, and the supervisor keeps Run and Approve. A tap on the robot stage steers and grips (a scroll that starts on it never grips), a horizontal swipe on the stage switches service, and the active step scrolls into view.
 - **Reel:** the tabs sit in one scrollable row, a swipe on the card changes service, and the arrows step aside.
 - **Statement deck:** a tap deals the cards round.
-- **Long lists:** service capabilities and About industries show three items plus "Show all N" (`MobileMore`).
+- **Section length:** no section should need much more than two screens.
+  - **Services:** each section shows its header and instrument, then a Capabilities | Outcomes switch (`MobileTabs`). Capabilities become a swipe row of cards with dots.
+  - **Long lists** fold behind "Show all N" (`MobileMore`, 2–4 shown): About industries, principles and the agent roster, the Works list (2 shown), and the legal pages (3 sections shown; a deep link opens the rest).
+  - **Contact:** the live brief stays on wider screens, since on phones it would sit below the send button.
+  - **Footer:** the link columns fold into tap-to-open groups (`FooterGroup`).
 - **Works filters:** each group is one swipeable chip row.
 
 Inner pages (Services, Works, About, Contact) open with a page hero carrying the `PageField` circuit canvas: full viewport width, at most `min(70svh, 620px)` tall, masked to fade out before the headline. Each has one authored moment and closes on the Home closing cards (Contact closes on its FAQ):

@@ -6,7 +6,8 @@ import { VideoLoop } from "@/components/ui/video-loop";
 import type { Service, VideoRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { ServiceInstrument } from "./service-instrument";
-import { MobileMore } from "@/components/ui/mobile-more";
+import { MobileTabs } from "@/components/ui/mobile-tabs";
+import { SnapDots } from "@/components/ui/snap-dots";
 import { pagesUi } from "./strings";
 
 const t = pagesUi.services;
@@ -81,12 +82,12 @@ export function ServiceSection({ service, index, video }: { service: Service; in
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-6 md:mt-20">
-          <h3 className={cn("text-small font-[560]", muted)}>{t.capabilities}</h3>
-          <MobileMore total={service.capabilities.length}>
+        <MobileTabs id={`${service.slug}-more`} labels={[t.capabilities, t.outcomes]}>
+        <div id={`${service.slug}-more-0`} data-mtab="0" className="mt-16 flex flex-col gap-6 md:mt-20">
+          <h3 className={cn("text-small font-[560] max-md:sr-only", muted)}>{t.capabilities}</h3>
           {index % 2 === 1 ? (
             // Alternate sections read as a dense list, so the page is not four identical card grids.
-            <dl className="border-t border-line">
+            <dl id={`${service.slug}-caps`} className="cap-row cap-row-list border-t border-line">
               {service.capabilities.map((c) => (
                 <div key={c.title} className="grid gap-2 border-b border-line py-5 lg:grid-cols-12 lg:gap-6">
                   <dt className="face-h3 text-lead lg:col-span-4">{c.title}</dt>
@@ -95,7 +96,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               ))}
             </dl>
           ) : (
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            <ul id={`${service.slug}-caps`} className="cap-row grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
               {service.capabilities.map((c, i) => (
                 <li key={c.title} className={cn("flex", span(i, service.capabilities.length))}>
                   <Card glow tone={ink ? "dark" : "light"} className="flex w-full flex-col gap-3">
@@ -106,12 +107,12 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               ))}
             </ul>
           )}
-          </MobileMore>
+          <SnapDots target={`${service.slug}-caps`} count={service.capabilities.length} className="-mt-2" />
         </div>
 
-        <div className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
+        <div id={`${service.slug}-more-1`} data-mtab="1" className="mt-16 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-6">
           <div className="flex flex-col gap-6 lg:col-span-6">
-            <h3 className={cn("text-small font-[560]", muted)}>{t.outcomes}</h3>
+            <h3 className={cn("text-small font-[560] max-md:sr-only", muted)}>{t.outcomes}</h3>
             <ul className="flex flex-col gap-4">
               {service.outcomes.map((o) => (
                 <li key={o} className="flex items-start gap-3">
@@ -145,6 +146,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
             </aside>
           </div>
         </div>
+        </MobileTabs>
       </div>
     </section>
   );

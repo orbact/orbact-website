@@ -69,7 +69,7 @@ export function BriefTerminal({ panelId }: { panelId: string }) {
     : [];
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3 max-md:hidden">
       <div aria-hidden data-surface="ink" className="overflow-hidden rounded-card bg-ink text-paper shadow-ink-card">
         <div className="flex items-center justify-between gap-3 border-b border-ink-line px-5 py-3">
           <span className="text-small font-[560]">{t.title}</span>

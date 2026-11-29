@@ -141,6 +141,7 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
         </span>
       </div>
       <Play className="agent-scan flex flex-1 flex-col justify-center" style={{ "--n": agents.length } as CSSProperties}>
+      <MobileMore total={agents.length} className="flex flex-1 flex-col">
       <ul className="flex flex-1 flex-col justify-evenly p-2">
         {agents.map((a, i) => (
           <li key={a.name} className="agent-row flex items-center gap-4 rounded-card-sm px-3 py-3 md:px-4" style={{ "--i": i } as CSSProperties}>
@@ -159,6 +160,7 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
           </li>
         ))}
       </ul>
+      </MobileMore>
       </Play>
       <p className="border-t border-ink-line px-5 py-4 text-caption text-fog md:px-6">{t.agentsCaption}</p>
     </div>
@@ -266,7 +268,8 @@ export function Principles({ principles }: { principles: AboutPage["principles"]
         <h2 id="principles-title" className="face-h2 text-h2 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
           {t.principles}
         </h2>
-        <ol className="flex flex-col lg:col-span-8">
+        <MobileMore total={principles.length} className="lg:col-span-8">
+        <ol className="flex flex-col">
           {principles.map((p) => (
             <li key={p.title} className="border-t border-line py-6 md:py-8">
               <div className="flex flex-col gap-2">
@@ -276,6 +279,7 @@ export function Principles({ principles }: { principles: AboutPage["principles"]
             </li>
           ))}
         </ol>
+        </MobileMore>
       </div>
     </section>
   );
