@@ -1,0 +1,155 @@
+/* Home: the statement and the services as one section (DESIGN.md › Home). The statement's deck of three cards
+   revolves into the three service cards as the page scrolls, then each card opens. CSS scroll-driven animations do all
+   the motion (transform and opacity only); merge-scene.tsx measures where the deck sits and switches the scene on:
+   [data-scene="pin"] holds the section on wide screens, [data-scene="deal"] deals the deck out of the phone row.
+   With no scene (reduced motion, no scroll timelines, no script) this is a still, compact stack. */
+
+@layer components {
+  .merge { position: relative; padding-block: 48px var(--section-y); }
+  @media (min-width: 768px) { .merge { padding-top: 64px; } }
+  .merge-stage,
+  .merge-inner { position: relative; }
+  .merge-statement { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .merge-anchor { display: none; }
+  .merge-services { display: flex; flex-direction: column; gap: 24px; margin-top: 64px; }
+  .merge-row { position: relative; display: grid; gap: 16px; }
+  .merge-card { position: relative; display: flex; min-width: 0; }
+  .merge-card > .merge-back { flex: 1; min-width: 0; }
+  @media (min-width: 1024px) {
+    .merge-services { gap: 32px; margin-top: 96px; }
+    .merge-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .merge-row > .merge-foundation { grid-column: 1 / -1; }
+    .merge-card > .merge-back { min-height: 440px; }
+  }
+}
+
+/* Phones and tablets: the cards are a swipe row, with the foundation as its fourth card. */
+@media (max-width: 1023px) {
+  .merge-row {
+    display: flex;
+    gap: 12px;
+    margin: -8px calc(-1 * var(--gutter)) -28px;
+    padding: 8px var(--gutter) 28px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    contain: inline-size;
+  }
+  .merge-row::-webkit-scrollbar { display: none; }
+  .merge-row > * { flex: 0 0 min(84%, 400px); height: clamp(330px, 48svh, 390px); scroll-snap-align: start; }
+  .merge-row > .merge-foundation,
+  .merge-row .merge-back { overflow: hidden; }
+}
+/* Wherever a card is shorter than its contents, the illustration gives way first. */
+@media (max-width: 1023px) {
+  .merge-row :is(.tile-agents, .tile-automation) > :last-child { min-height: 0; overflow: hidden; mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .merge-row .tile-robotics > :first-child { min-height: 0; }
+}
+
+/* Unlayered: the code face also carries .statement-code (home.css), whose display would otherwise win. */
+.merge-card > .merge-front { display: none; }
+
+@supports (animation-timeline: view()) {
+  /* Each card is two-sided: the deck face on the back, the service tile in front. */
+  /* The card is the size reference for its face (a face cannot query itself). */
+  .merge[data-scene] .merge-card { z-index: calc(3 - var(--a)); transform-style: preserve-3d; container-type: inline-size; }
+  .merge[data-scene] .merge-front {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--color-ink);
+    box-shadow: var(--shadow-3);
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+  }
+  .merge[data-scene] .merge-front.statement-code { gap: 1.8cqi; padding: 9cqi 8cqi; font-size: 5.4cqi; }
+  .merge[data-scene] .merge-back { backface-visibility: hidden; }
+
+  /* Wide screens: the section holds for a short stretch while the deck becomes the cards. */
+  .merge[data-scene="pin"] { height: 185svh; padding: 0; view-timeline: --merge block; }
+  .merge[data-scene="pin"] .merge-stage {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    padding-block: calc(var(--nav-h) + 16px) 20px;
+  }
+  .merge[data-scene="pin"] .merge-inner { display: flex; flex: 1; flex-direction: column; }
+  .merge[data-scene="pin"] .merge-statement {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    gap: 20px;
+    pointer-events: none;
+    animation: merge-lift linear both;
+    animation-timeline: --merge;
+    animation-range: contain 26% contain 44%;
+  }
+  .merge[data-scene="pin"] .merge-anchor { display: block; width: clamp(116px, 12vw, 176px); height: clamp(128px, 21svh, 220px); }
+  .merge[data-scene="pin"] .merge-statement h2 { font-size: min(var(--text-display), 6.4svh); }
+  .merge[data-scene="pin"] .merge-services { flex: 1; gap: 24px; margin-top: 0; }
+  .merge[data-scene="pin"] .merge-card > .merge-back { height: clamp(300px, calc(100svh - 400px), 460px); min-height: 0; overflow: hidden; }
+  .merge[data-scene="pin"] :is(.tile-agents, .tile-automation) > :last-child { min-height: 0; overflow: hidden; mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+  .merge[data-scene="pin"] .tile-robotics > :first-child { min-height: 0; }
+  .merge[data-scene="pin"] .scroll-words > span {
+    animation-timeline: --merge;
+    animation-range: contain calc(var(--i) / var(--n) * 20%) contain calc(6% + var(--i) / var(--n) * 20%);
+  }
+  .merge[data-scene="pin"] .merge-card {
+    animation: merge-pin linear both;
+    animation-timeline: --merge;
+    animation-range: entry 40% contain calc(58% + var(--c) * 3%);
+  }
+  .merge[data-scene="pin"] .merge-head { animation: merge-rise linear both; animation-timeline: --merge; animation-range: contain 42% contain 60%; }
+  .merge[data-scene="pin"] .merge-back > * {
+    animation: merge-open linear both;
+    animation-timeline: --merge;
+    animation-range: contain calc(60% + var(--c) * 5%) contain calc(74% + var(--c) * 5%);
+  }
+  .merge[data-scene="pin"] .merge-foundation { animation: merge-rise linear both; animation-timeline: --merge; animation-range: contain 72% contain 88%; }
+
+  /* Phones and tablets: the deck sits on the first card and deals out into the row as it scrolls in. */
+  .merge[data-scene="deal"] .merge-row { view-timeline: --deal block; }
+  .merge[data-scene="deal"] .merge-card { animation: merge-deal linear both; animation-timeline: --deal; animation-range: entry 10% cover 50%; }
+  .merge[data-scene="deal"] .merge-back > * {
+    animation: merge-open linear both;
+    animation-timeline: --deal;
+    animation-range: cover calc(40% + var(--c) * 4%) cover calc(54% + var(--c) * 4%);
+  }
+  .merge[data-scene="deal"] .merge-foundation { animation: merge-rise linear both; animation-timeline: --deal; animation-range: cover 46% cover 60%; }
+}
+
+/* Stacked → fanned (the deck bursts as the section arrives) → held while the sentence reads → each card revolves
+   and travels to its slot. The fanned pose mirrors the old deck: 10° per step, 96% overlap, the outer cards lower. */
+@keyframes merge-pin {
+  0% {
+    transform: perspective(1600px) translate(var(--dx), calc(var(--dy) + 40px)) rotate(0deg) rotateY(180deg) scale(calc(var(--s) * 0.9));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  52%,
+  70% {
+    transform: perspective(1600px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 18px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--s));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% { transform: perspective(1600px) translate(0px, 0px) rotate(0deg) rotateY(0deg) scale(1); }
+}
+@keyframes merge-deal {
+  0% {
+    transform: perspective(1400px) translate(var(--dx), calc(var(--dy) + 28px)) rotate(0deg) rotateY(180deg) scale(calc(var(--s) * 0.9));
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  34%,
+  48% {
+    transform: perspective(1400px) translate(calc(var(--dx) + var(--k) * var(--fan)), calc(var(--dy) + var(--a) * 14px)) rotate(calc(var(--k) * 10deg)) rotateY(180deg) scale(var(--s));
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% { transform: perspective(1400px) translate(0px, 0px) rotate(0deg) rotateY(0deg) scale(1); }
+}
+@keyframes merge-open { from { opacity: 0; transform: translateY(16px); } }
+@keyframes merge-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes merge-lift { to { opacity: 0; transform: translateY(-48px); } }

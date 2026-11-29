@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-28T19:26:43.952Z",
         "reason": "agent-verified false positive: <Img> is the server image helper (components/sections/home/img.tsx) whose src comes from images.* in lib/content/media; the deck renders real photos in .impeccable/review/desktop-01.png"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "components/sections/home/statement-services.tsx"
+        ],
+        "createdAt": "2026-11-29T16:08:45.969Z",
+        "reason": "Img is the project's next/image wrapper (img.tsx); its src comes from the ImageRef prop"
       }
     ]
   }

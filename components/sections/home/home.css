@@ -117,17 +117,6 @@
     white-space: nowrap;
   }
 
-  /* ── Bento ── */
-  .bento { display: grid; gap: 16px; }
-  @media (min-width: 768px) { .bento { gap: 20px; } }
-  @media (min-width: 1024px) {
-    .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(352px, auto)); gap: 24px; }
-    .tile-agents { grid-column: 8 / span 5; grid-row: 1; }
-    .tile-automation { grid-column: 8 / span 5; grid-row: 2; }
-    .tile-robotics { grid-column: 1 / span 7; grid-row: 1 / span 2; }
-    .tile-foundation { grid-column: 1 / -1; }
-  }
-
   .illus {
     font-size: 0.75rem;
     line-height: 1;
@@ -422,30 +411,7 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
 @keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }
 
-/* Statement deck: three photo cards fanned above the sentence; under full motion they burst open as it scrolls in. */
-.statement-deck { position: relative; width: 100%; height: clamp(170px, 19vw, 260px); }
-.statement-card {
-  --w: clamp(116px, 13vw, 184px);
-  position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: calc(2 - var(--a));
-  width: var(--w);
-  aspect-ratio: 4 / 5;
-  margin-left: calc(var(--w) / -2);
-  overflow: hidden;
-  border-radius: var(--radius-card-sm);
-  background: var(--color-ink);
-  box-shadow: var(--shadow-3);
-  rotate: calc(var(--k) * 10deg);
-  translate: calc(var(--k) * 96%) calc(var(--a) * 18px);
-}
-@supports (animation-timeline: view()) {
-  html[data-motion="full"] .statement-card { animation: deck-burst linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-}
-@keyframes deck-burst { from { rotate: 0deg; translate: 0 32px; scale: 0.92; } }
-
-/* The deck's code card. */
+/* The deck's code card (its face in the statement → services scene, merge.css). */
 .statement-code {
   display: flex;
   flex-direction: column;
@@ -460,9 +426,8 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
 .statement-code [data-kind="cmd"] { color: var(--color-surface); }
 .statement-code [data-kind="cmd"]::before { content: "$ "; color: var(--color-accent); }
 
-/* ── Phones (<768): swipe rows instead of tall stacks; the statement deck deals round on tap ── */
+/* ── Phones (<768): swipe rows instead of tall stacks ── */
 @media (max-width: 767px) {
-  .bento,
   .models-fan {
     display: flex;
     gap: 12px;
@@ -474,15 +439,10 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
-  .bento::-webkit-scrollbar,
   .models-fan::-webkit-scrollbar { display: none; }
-  .bento > *,
   .models-fan > * { flex: 0 0 86%; scroll-snap-align: start; }
   /* Room for the card shadows inside the scroller, taken back with negative margins so the layout does not move. */
-  .bento,
   .models-fan { padding-block: 8px 28px; margin-block: -8px -28px; }
-  .statement-deck[data-dealt] .statement-card { animation: none; transition: translate 520ms var(--ease-out), rotate 520ms var(--ease-out); }
-  html[data-motion="reduced"] .statement-deck[data-dealt] .statement-card { transition: none; }
   .reel { touch-action: pan-y pinch-zoom; }
   .reel-tab { flex-shrink: 0; white-space: nowrap; }
 }
