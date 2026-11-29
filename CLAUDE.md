@@ -20,6 +20,7 @@ The Orbact company website: a multi-page marketing site (Home, Services, Works, 
 ## Deployment (live since 2026-11-28)
 
 - **Site:** https://orbact.vercel.app (Vercel project `orbact-website`, Hobby, functions in `fra1` via `vercel.json`). `orbact-website.vercel.app` 308-redirects to it. Production deploys: `vercel deploy --prod --yes` (user-approved); later previews: `vercel deploy --environment preview`. The CLI uploads the working tree: `.vercelignore` keeps `.env*` and `Resources/` out.
+- **Redesign live 2026-11-29:** the white/black/#FF5C00 world (Orbact Console hero with the pick-and-place cell, inner pages in the same grammar) is in production. The retired home `facts` field was unset in Sanity and removed from the Studio schema after promotion.
 - **Hidden from search until launch:** Sanity Site settings → SEO → `noindex` is on. Flip it in the Studio at launch (robots.txt already allows production).
 - **Repo:** https://github.com/orbact/orbact-website (private), CI = lint/typecheck/unit/audit + Playwright smoke/axe. Vercel is not git-connected: deploy with the CLI.
 - **Studio:** https://orbact.sanity.studio (project `dfuo0zr3`; CLI login `--provider vercel`). Publish webhook "Revalidate orbact.vercel.app" → `/api/revalidate` (signed with `SANITY_REVALIDATE_SECRET`, rotated 2026-11-28 in all Vercel envs + `.env.local`).

@@ -103,9 +103,6 @@ export const homePage = defineType({
         description: "How a project can start, from the company profile's business model. The middle card is orange. No prices.",
       }),
     ]),
-    // Retired: production before the "Ways to work" release still reads it. Once production runs that code, unset
-    // `facts` in the content and delete this field and the `fact` type.
-    { ...section("facts", "Facts (retired)", [tag(), heading(), items("items", "Facts", "fact")]), hidden: true },
     section("faq", "FAQ intro", [tag(), heading()], "Questions are edited under FAQ; tick “Home” on a question to show it here."),
     field("cta", "Closing call to action", "ctaBlock", { required: true }),
     seo,
