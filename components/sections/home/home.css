@@ -34,12 +34,14 @@
   }
   .hero-pill-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--color-accent); }
   @media (min-width: 1024px) {
-    .hero-pills { position: absolute; inset: 0; display: block; pointer-events: none; }
-    .hero-pill { position: absolute; pointer-events: auto; }
-    .hero-pill[data-pos="0"] { top: 4%; left: -4%; rotate: -5deg; }
-    .hero-pill[data-pos="1"] { top: -2%; right: -2%; rotate: 4deg; }
-    .hero-pill[data-pos="2"] { bottom: 8%; right: -6%; rotate: -3deg; }
+    .hero-pills[data-layout="float"] { position: absolute; inset: 0; display: block; pointer-events: none; }
+    [data-layout="float"] > .hero-pill { position: absolute; pointer-events: auto; }
+    [data-layout="float"] > .hero-pill[data-pos="0"] { top: 4%; left: -4%; rotate: -5deg; }
+    [data-layout="float"] > .hero-pill[data-pos="1"] { top: -2%; right: -2%; rotate: 4deg; }
+    [data-layout="float"] > .hero-pill[data-pos="2"] { bottom: 8%; right: -6%; rotate: -3deg; }
   }
+  /* More than three pills: one set under the headline, four over four from 768px. */
+  @media (min-width: 768px) { .hero-pills[data-layout="row"] { max-width: 34rem; } }
   .console-hint {
     display: flex;
     align-items: center;
@@ -464,4 +466,10 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
   html[data-motion="reduced"] .statement-deck[data-dealt] .statement-card { transition: none; }
   .reel { touch-action: pan-y pinch-zoom; }
   .reel-tab { flex-shrink: 0; white-space: nowrap; }
+}
+
+/* Phones: a longer pill set stays compact (about three rows under the headline). */
+@media (max-width: 767px) {
+  .hero-pills[data-layout="row"] { gap: 6px; }
+  [data-layout="row"] > .hero-pill { gap: 6px; padding: 6px 11px 6px 9px; }
 }

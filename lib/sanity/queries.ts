@@ -21,7 +21,7 @@ export const siteSettingsQuery = `*[_id == "siteSettings"][0]{
 }`;
 
 export const homePageQuery = `*[_id == "homePage"][0]{
-  hero{ tag, title, lead, "primaryCta": primaryCta${LINK}, "secondaryCta": secondaryCta${LINK} },
+  hero{ pills, tag, title, lead, "primaryCta": primaryCta${LINK}, "secondaryCta": secondaryCta${LINK} },
   statement{ quote, body },
   services{ tag, title, intro, foundationNote },
   process{ tag, title, intro, rule },

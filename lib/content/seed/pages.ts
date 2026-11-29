@@ -6,7 +6,7 @@ const startProject = { label: "Start a project", href: "/contact" };
 
 export const homePage: HomePage = {
   hero: {
-    tag: "Robotics · Agentic AI · AI Automation",
+    pills: ["Robotics", "Agentic AI", "AI Automation", "Computer Vision", "ML/DL", "Engineering", "Circuit Design", "Embedded Systems"],
     title: "Intelligence. Engineered.",
     lead: "Orbact builds robots, AI agents and automation workflows that turn complex processes into simple, connected systems, on screen and in the real world.",
     primaryCta: startProject,

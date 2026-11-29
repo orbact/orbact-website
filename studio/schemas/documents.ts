@@ -57,7 +57,16 @@ export const homePage = defineType({
   type: "document",
   fields: [
     section("hero", "Hero", [
-      tag(),
+      defineField({
+        name: "pills",
+        title: "Hero pills",
+        type: "array",
+        description: "Short labels shown as pills with the headline. Add, remove, edit or drag to reorder. Three pills float around the headline on wide screens; more sit in a row under it.",
+        of: [defineArrayMember({ type: "string", validation: (r) => r.required().max(24) })],
+        validation: (r) => [r.required().min(1), r.max(10).warning("More than 10 pills crowds the headline."), r.unique()],
+      }),
+      // Legacy one-line pills ("Robotics · Agentic AI · AI Automation"); read only when Hero pills is empty.
+      { ...str("tag", "Legacy pills", { max: 40 }), hidden: true },
       str("title", "Heading", { required: true, max: 60 }),
       lead(),
       field("primaryCta", "Primary button", "link", { required: true }),

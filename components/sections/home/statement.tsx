@@ -20,7 +20,7 @@ export function Statement({ copy, id }: { copy: HomePage["statement"]; id: strin
   const last = words.length - 1;
   // Shorter top padding: the deck itself separates this from the console above.
   return (
-    <section id={id} tabIndex={-1} className="pt-12 pb-(--section-y) focus:outline-none md:pt-16">
+    <section id={id} tabIndex={-1} className="pt-12 pb-(--section-y) focus:outline-none max-md:overflow-x-clip md:pt-16">
       <div className="container-site flex flex-col items-center gap-10 text-center md:gap-12">
         <DeckShuffle className="statement-deck">
           <div className="statement-card statement-code" style={{ "--k": -1, "--a": 1 } as CSSProperties}>

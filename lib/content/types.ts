@@ -101,7 +101,7 @@ export type Industry = { name: string; body: string };
 export type Principle = { title: string; body: string };
 
 export type HomePage = {
-  hero: { tag: string; title: string; lead: string; primaryCta: Link; secondaryCta: Link };
+  hero: { pills?: string[] | null; tag?: string | null; title: string; lead: string; primaryCta: Link; secondaryCta: Link };
   statement: { quote: string; body: string };
   services: { tag: string; title: string; intro: string; foundationNote: string };
   process: { tag: string; title: string; intro: string; rule: string };
