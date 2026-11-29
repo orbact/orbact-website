@@ -16,6 +16,22 @@ export const pagesUi = {
     checkpoint: "Human checkpoint",
     layers: { flow: "Moves information", reasoning: "Reasons and decides", physical: "Acts in the world", foundation: "Foundation" },
     diagramLabel: "Diagram: AI Automation feeds Agentic AI, a human checkpoint sits between Agentic AI and Robotics, and Custom AI Engineering runs underneath all three.",
+    instrument: {
+      label: (service: string) => `Illustrative run for ${service}, playing step by step`,
+      illustrative: "Illustrative",
+      pause: "Pause the demo",
+      play: "Play the demo",
+      engineering: {
+        host: "api-01",
+        idle: "Ready for the next release",
+        steps: [
+          { cmd: "design api --spec orders", out: "endpoints and data model agreed", note: "Designing the API" },
+          { cmd: "connect crm erp", out: "systems linked with scoped keys", note: "Integrating existing tools" },
+          { cmd: "test --edge-cases", out: "failures handled, retries logged", note: "Testing the edge cases" },
+          { cmd: "deploy --monitor", out: "live, with alerts and rollback", note: "Deploying with monitoring" },
+        ],
+      },
+    },
   },
   works: {
     filtersLabel: "Filter work",
@@ -65,5 +81,17 @@ export const pagesUi = {
     email: "Email us directly",
     socials: "Follow Orbact",
     nextSteps: "What happens next",
+    frame: "New enquiry",
+    brief: {
+      title: "Your brief",
+      draft: "Draft",
+      ready: "Ready",
+      idle: "Your brief builds here as you fill in the form.",
+      fields: { service: "service", budget: "budget", contact: "contact", name: "name", email: "email", message: "message" },
+      words: (n: number) => `${n} word${n === 1 ? "" : "s"}`,
+      readyLine: "ready to send",
+      waiting: (what: string) => `waiting for ${what}`,
+      note: "A live summary for you only. Nothing is sent until you press send.",
+    },
   },
 } as const;

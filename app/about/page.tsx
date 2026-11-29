@@ -9,7 +9,7 @@ import {
   Roadmap,
 } from "@/components/sections/about/about-sections";
 import { pageMetadata } from "@/components/sections/services/metadata";
-import { CtaPanel } from "@/components/sections/services/page-parts";
+import { HomeCta } from "@/components/sections/home/closing";
 import { getAboutPage, getSiteSettings } from "@/lib/content";
 import { images } from "@/lib/content/media";
 
@@ -29,7 +29,7 @@ export default async function AboutPage() {
       <Roadmap stages={page.roadmap} />
       <Industries industries={page.industries} />
       <Principles principles={page.principles} />
-      <CtaPanel cta={page.cta} />
+      <HomeCta copy={page.cta} />
     </>
   );
 }

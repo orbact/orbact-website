@@ -30,9 +30,23 @@ export function WorkCard({
   ];
   // Wrapper takes the reveal scale; the img inside takes the hover zoom.
   const media = (priority: boolean) => (
-    <div className="absolute inset-0">
-      <SmartImage image={work.hero} fill priority={priority} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover grayscale contrast-[1.06]" />
-    </div>
+    <>
+      <div className="absolute inset-0">
+        <SmartImage image={work.hero} fill priority={priority} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+      </div>
+      {/* Fine pointers: the build's system outline slides up over the picture on hover or keyboard focus (inner.css). */}
+      <div aria-hidden className="work-spec absolute inset-x-2 bottom-2 z-2 rounded-card-sm bg-ink p-4 text-paper shadow-ink-card">
+        <p className="mb-2 text-caption text-fog">{t.sections.system}</p>
+        <ol className="flex flex-col gap-1.5">
+          {work.system.slice(0, 3).map((s, i) => (
+            <li key={s} className="flex items-start gap-2.5 text-small">
+              <span className={cn("mt-2 size-1.5 shrink-0 rounded-full", i === 0 ? "bg-accent" : "bg-fog")} />
+              <span className="line-clamp-1">{s}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </>
   );
   return (
     // Container query: a card given the full row (odd count) lays out media left, details right.

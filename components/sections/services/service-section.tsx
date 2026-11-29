@@ -1,14 +1,16 @@
 import { Check } from "lucide-react";
-import { ClipReveal } from "@/components/motion/reveal";
-import { RING_PATH } from "@/components/site/logo";
+import { Parallax } from "@/components/motion/parallax";
 import { Card } from "@/components/ui/card";
 import { SmartImage } from "@/components/ui/smart-image";
 import { VideoLoop } from "@/components/ui/video-loop";
 import type { Service, VideoRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
+import { ServiceInstrument } from "./service-instrument";
 import { pagesUi } from "./strings";
 
 const t = pagesUi.services;
+// Each layer plays its own run of the hero console; the foundation layer runs a terminal-only build.
+const MODE = { physical: "robotics", reasoning: "agents", flow: "automation", foundation: "engineering" } as const;
 
 /** Lead capability spans two columns so the 3-col grid always closes its rows (never an even template grid). */
 function span(i: number, n: number) {
@@ -19,7 +21,8 @@ function span(i: number, n: number) {
 }
 
 /**
- * One service (DESIGN.md Services): tagline, H2, intro, capabilities, tools, outcomes, callout and media.
+ * One service (DESIGN.md): tagline, H2, intro, its live instrument (with the service's footage or photo as a
+ * monochrome inset), capabilities, tools, outcomes and callout.
  * Robotics is the page's one committed ink slab; the other layers alternate paper and sunk bands.
  */
 export function ServiceSection({ service, index, video }: { service: Service; index: number; video?: VideoRef }) {
@@ -43,7 +46,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
       )}
     >
       <div className="container-site section-y">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-6">
           <div className={cn("flex flex-col items-start gap-5 lg:col-span-6", flip && "lg:order-2 lg:col-start-7")}>
             <h2 id={headingId} className="face-h2 text-h2">
               {service.title}
@@ -53,23 +56,19 @@ export function ServiceSection({ service, index, video }: { service: Service; in
           </div>
 
           <div className={cn("relative lg:col-span-6", flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7")}>
-            <ClipReveal className="relative aspect-4/3 rounded-card lg:aspect-5/4">
-              {media ? (
-                <VideoLoop video={media} control className="size-full" />
-              ) : service.image ? (
-                <SmartImage
-                  image={service.image}
-                  fill
-                  sizes="(min-width: 1024px) 45vw, 100vw"
-                  className="object-cover"
-                />
-              ) : null}
-            </ClipReveal>
-            {/* The callout's name pinned on the picture: the human checkpoint stays visible (PRODUCT.md principle 2). */}
-            <span className="pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-pill bg-steel px-3 py-1.5 text-caption font-[560] text-ink shadow-1">
-              <span aria-hidden className="size-1.5 rounded-full bg-steel-ink" />
-              {service.callout.title}
-            </span>
+            <ServiceInstrument mode={MODE[service.layer]} title={service.title} checkpoint={service.callout.title} />
+            {(media || service.image) && (
+              // The service's own footage or photo as a small inset on the instrument's lower corner, nearest layer.
+              <Parallax speed={1.12} className="relative z-10 mt-3 ml-auto w-[58%] sm:absolute sm:-right-4 sm:-bottom-10 sm:mt-0 sm:w-[40%] lg:-right-8">
+                <div className="relative aspect-4/3 overflow-hidden rounded-card-sm bg-ink shadow-3">
+                  {media ? (
+                    <VideoLoop video={media} className="size-full" />
+                  ) : service.image ? (
+                    <SmartImage image={service.image} fill sizes="(min-width: 1024px) 20vw, 60vw" className="object-cover" />
+                  ) : null}
+                </div>
+              </Parallax>
+            )}
           </div>
         </div>
 
@@ -117,7 +116,7 @@ export function ServiceSection({ service, index, video }: { service: Service; in
                   <li
                     key={tech}
                     className={cn(
-                      "rounded-pill border px-3 py-1.5 font-mono text-caption",
+                      "rounded-pill border px-3 py-1.5 text-caption font-[560]",
                       ink ? "border-ink-line bg-ink-raised text-fog" : "border-line bg-surface text-graphite",
                     )}
                   >
@@ -135,13 +134,6 @@ export function ServiceSection({ service, index, video }: { service: Service; in
                 ink ? "bg-steel text-ink" : "bg-ink bg-(image:--grad-ink-sheen) text-paper shadow-ink-card",
               )}
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 200 200"
-                className={cn("absolute -top-10 -right-10 size-40", ink ? "text-ink/10" : "text-steel/15")}
-              >
-                <path d={RING_PATH} fill="currentColor" />
-              </svg>
               <h4 className="face-h3 text-h3">{service.callout.title}</h4>
               <p className={cn("mt-3 text-small", ink ? "text-ink/80" : "text-fog")}>{service.callout.body}</p>
             </aside>

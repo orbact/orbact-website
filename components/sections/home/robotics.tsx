@@ -45,7 +45,7 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
           <ClipReveal className="relative aspect-[4/3] rounded-card sm:aspect-[5/4]">
             <div className="absolute inset-0">
               {/* One full-bleed layer; oversized only where the parallax runs (Parallax: ≥1024, ±75px), so phones keep the whole arm. */}
-              <Parallax speed={0.85} className="media-mono absolute inset-0 lg:-inset-y-20">
+              <Parallax speed={0.85} className="absolute inset-0 lg:-inset-y-20">
                 <Img image={copy.image} sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
                 <div aria-hidden className="absolute inset-0 bg-linear-to-br from-accent/20 via-transparent to-ink/70" />
                 <SensorBoxes

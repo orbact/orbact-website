@@ -9,6 +9,7 @@ import type { Faq, HomePage } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { AskAssistant } from "./ask-assistant";
 import { homeUi } from "./strings";
+import "./home.css";
 
 // Decorative icons drifting in the band's empty right-hand corners (centre in %, drift period).
 const BAND_ICONS = [
@@ -21,13 +22,16 @@ const BAND_ICONS = [
 ];
 
 /** Tools we work with, on the one drenched orange band: text names only, two rows in opposite directions. */
-export function Ecosystem({ copy }: { copy: HomePage["ecosystem"] }) {
+/** Also About's "Who we serve" band (industries), hence `id`; an empty caption is left out. */
+export function Ecosystem({ copy, id = "ecosystem" }: { copy: HomePage["ecosystem"]; id?: string }) {
   // The CMS caption opens with the heading again; show only what it adds.
   const caption = copy.caption.startsWith(copy.title) ? copy.caption.slice(copy.title.length).trim() : copy.caption;
+  // The lower discs sit beside the caption; a band without one keeps only the upper cluster, clear of the rows.
+  const icons = caption ? BAND_ICONS : BAND_ICONS.filter((b) => b.y < 50);
   return (
-    <section id="ecosystem" className="section-y px-3 md:px-4">
+    <section id={id} className="section-y px-3 md:px-4">
       <div className="relative isolate overflow-hidden rounded-panel bg-accent text-ink">
-        {BAND_ICONS.map(({ Icon, x, y, d }) => (
+        {icons.map(({ Icon, x, y, d }) => (
           <span key={x} aria-hidden className="band-icon" style={{ left: `${x}%`, top: `${y}%`, "--d": d } as CSSProperties}>
             <Icon className="size-6" strokeWidth={1.5} />
           </span>
@@ -39,7 +43,7 @@ export function Ecosystem({ copy }: { copy: HomePage["ecosystem"] }) {
               <Marquee key={row.join()} items={row} reverse={i % 2 === 1} duration={i % 2 ? 52 : 44} itemClassName="text-ink! xl:text-ink! hover:text-surface!" />
             ))}
           </div>
-          <p className="text-small text-ink">{caption}</p>
+          {caption && <p className="text-small text-ink">{caption}</p>}
         </div>
       </div>
     </section>
@@ -92,9 +96,9 @@ export function HomeFaq({ copy, faqs }: { copy: HomePage["faq"]; faqs: Faq[] }) 
 }
 
 /** The close: a black project card (circuit field behind) and a white card for the assistant. */
-export function HomeCta({ copy }: { copy: HomePage["cta"] }) {
+export function HomeCta({ copy, className }: { copy: HomePage["cta"]; className?: string }) {
   return (
-    <section aria-label={copy.title} className="container-site pb-(--section-y)">
+    <section aria-label={copy.title} className={cn("container-site pb-(--section-y)", className)}>
       <div className="grid gap-4 lg:grid-cols-[1.45fr_1fr]">
         <div data-surface="ink" className="relative isolate flex min-h-[26rem] flex-col justify-end gap-6 overflow-hidden rounded-panel bg-ink p-8 text-surface md:p-12">
           <div aria-hidden className="absolute inset-0 -z-1 opacity-30 [mask-image:linear-gradient(160deg,black,transparent_70%)]">

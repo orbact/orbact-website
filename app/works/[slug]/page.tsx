@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/components/sections/services/metadata";
-import { CtaPanel } from "@/components/sections/services/page-parts";
+import { HomeCta } from "@/components/sections/home/closing";
 import { WorkHeader, WorkHeroMedia, WorkMeta, WorkNeighbours, WorkStory } from "@/components/sections/works/work-detail";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getHomePage, getServices, getWork, getWorks, getWorksPage } from "@/lib/content";
@@ -43,7 +43,7 @@ export default async function WorkPage({ params }: Props) {
       <WorkMeta work={work} serviceLabels={serviceLabels} />
       <WorkStory work={work} />
       <WorkNeighbours prev={prev} next={next} />
-      <CtaPanel cta={home.cta} />
+      <HomeCta copy={home.cta} className="pt-14 md:pt-20" />
     </article>
   );
 }

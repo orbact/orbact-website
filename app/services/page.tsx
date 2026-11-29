@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { ConnectSection } from "@/components/sections/services/connect-section";
 import { pageMetadata } from "@/components/sections/services/metadata";
-import { CtaPanel, FaqSection } from "@/components/sections/services/page-parts";
-import { ProcessStrip } from "@/components/sections/services/process-strip";
+import { Ecosystem, HomeCta } from "@/components/sections/home/closing";
+import { Process } from "@/components/sections/home/process";
+import { FaqSection } from "@/components/sections/services/page-parts";
 import { ServiceSection } from "@/components/sections/services/service-section";
 import { ServiceSubnav } from "@/components/sections/services/service-subnav";
 import { ServicesHero } from "@/components/sections/services/services-hero";
@@ -41,9 +42,10 @@ export default async function ServicesPage() {
       </div>
 
       <ConnectSection connect={page.connect} services={ordered} />
-      <ProcessStrip phases={phases} process={home.process} />
+      <Process copy={home.process} phases={phases} />
+      <Ecosystem copy={home.ecosystem} />
       <FaqSection tag={home.faq.tag} title={home.faq.title} items={faqs} />
-      <CtaPanel cta={page.cta} />
+      <HomeCta copy={page.cta} />
     </>
   );
 }

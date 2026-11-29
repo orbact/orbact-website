@@ -4,8 +4,9 @@ import { WorkCard } from "@/components/sections/works/work-card";
 import { ALL, facetSlug as slug, matchesFilters } from "@/components/sections/works/filters";
 import { WorksBrowser } from "@/components/sections/works/works-browser";
 import { PageField } from "@/components/motion/circuit-field";
-import { SectionHeader } from "@/components/ui/section-header";
-import { getServices, getWorks, getWorksPage } from "@/lib/content";
+import { HomeCta, Models } from "@/components/sections/home/closing";
+import { HeroTitle, HeroWords } from "@/components/sections/services/page-parts";
+import { getHomePage, getServices, getWorks, getWorksPage } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getWorksPage();
@@ -13,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function WorksPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [page, works, services, sp] = await Promise.all([getWorksPage(), getWorks(), getServices(), searchParams]);
+  const [page, works, services, home, sp] = await Promise.all([getWorksPage(), getWorks(), getServices(), getHomePage(), searchParams]);
 
   const serviceOptions = [...services].sort((a, b) => a.order - b.order).map((s) => ({ value: s.slug, label: s.shortTitle }));
   const industryOptions = [...new Set(works.map((w) => w.industry))].map((name) => ({ value: slug(name), label: name }));
@@ -30,22 +31,29 @@ export default async function WorksPage({ searchParams }: { searchParams: Promis
     .map((w) => w.slug);
 
   return (
-    <section aria-labelledby="works-title" className="container-site relative isolate pt-32 pb-(--section-y) md:pt-44">
-      <PageField />
-      <SectionHeader as="h1" tag={page.hero.tag} title={<span id="works-title">{page.hero.title}</span>} intro={page.hero.lead} />
-      <div className="mt-12 md:mt-16">
-        <WorksBrowser
-          services={serviceOptions}
-          industries={industryOptions}
-          initial={initial}
-          items={works.map((w) => ({
-            slug: w.slug,
-            services: w.services,
-            industry: slug(w.industry),
-            card: <WorkCard work={w} serviceLabels={serviceLabels} aboveFold={firstRow.includes(w.slug)} />,
-          }))}
-        />
-      </div>
-    </section>
+    <>
+      <section aria-labelledby="works-title" className="container-site relative isolate pt-32 pb-(--section-y) md:pt-44">
+        <PageField />
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
+          <HeroTitle id="works-title" text={page.hero.title} className="lg:col-span-7" />
+          <HeroWords text={page.hero.lead} className="text-lead max-w-[46ch] text-graphite lg:col-span-5 lg:pb-2" />
+        </div>
+        <div className="mt-12 md:mt-16">
+          <WorksBrowser
+            services={serviceOptions}
+            industries={industryOptions}
+            initial={initial}
+            items={works.map((w) => ({
+              slug: w.slug,
+              services: w.services,
+              industry: slug(w.industry),
+              card: <WorkCard work={w} serviceLabels={serviceLabels} aboveFold={firstRow.includes(w.slug)} />,
+            }))}
+          />
+        </div>
+      </section>
+      <Models copy={home.models} />
+      <HomeCta copy={home.cta} />
+    </>
   );
 }

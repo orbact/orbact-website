@@ -255,5 +255,27 @@ html[data-motion="full"].js [data-clip][data-revealed] > * { transform: none; }
   mask-composite: intersect;
 }
 
-/* Footage and photos in monochrome so the orange UI stays the only colour in a frame (a static filter, never animated). */
-.media-mono :is(img, video) { filter: grayscale(1) contrast(1.06); }
+/* Every photo and video in the page body is monochrome, so the orange UI stays the only colour in a frame
+   (DESIGN.md Monochrome Footage Rule). A static filter, never animated; [data-color] opts an image out. */
+main :is(img, video):not([data-color]) { filter: grayscale(1) contrast(1.06); }
+
+/* ── Title grammar (home hero and every inner-page H1): words resolve from blur in reading order and an orange bar
+   wipes in behind the marked word. CSS-only, so titles are complete before hydration and under reduced motion. ── */
+.blur-in { display: inline-block; }
+.hero-mark { position: relative; display: inline-block; isolation: isolate; padding: 0 0.14em; }
+.hero-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0.1em 0 0.04em;
+  z-index: -1;
+  border-radius: 0.06em;
+  background: var(--color-accent);
+}
+html[data-motion="full"] .blur-in {
+  animation: blur-in 700ms var(--ease-editorial) both;
+  animation-delay: calc(120ms + var(--i, 0) * 70ms);
+}
+/* The bar follows its word: the home hero's mark has no --i and keeps the 520ms beat. */
+html[data-motion="full"] .hero-mark::before { animation: mark-wipe 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(240ms + var(--i, 4) * 70ms) both; }
+@keyframes blur-in { from { opacity: 0; translate: 0 10px; filter: blur(4px); } }
+@keyframes mark-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

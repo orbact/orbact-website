@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { SmartImage } from "@/components/ui/smart-image";
 import type { Work } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
+import { HeroTitle } from "../services/page-parts";
 import { pagesUi } from "../services/strings";
 import "../services/inner.css";
 
@@ -40,7 +41,7 @@ export function WorkHeader({ work }: { work: Work }) {
             <ArrowLeft aria-hidden className="size-4 transition-transform duration-(--dur-hover) ease-out group-hover:-translate-x-0.5" strokeWidth={1.75} />
             {t.back}
           </Link>
-          <h1 className="display-face text-display">{work.title}</h1>
+          <HeroTitle id="work-title" text={work.title} />
         </div>
         <p className="text-lead max-w-[46ch] text-graphite lg:col-span-4 lg:pb-2">{work.summary}</p>
       </div>
@@ -55,7 +56,7 @@ export function WorkHeroMedia({ work }: { work: Work }) {
       <div className="media-enter relative aspect-4/3 overflow-hidden rounded-panel bg-ink sm:aspect-video lg:aspect-21/9">
         <div className="absolute inset-0">
           <Parallax speed={0.9} className="absolute inset-x-0 -inset-y-[8%]">
-            <SmartImage image={work.hero} fill priority sizes="100vw" className="object-cover grayscale contrast-[1.06]" />
+            <SmartImage image={work.hero} fill priority sizes="100vw" className="object-cover" />
           </Parallax>
         </div>
       </div>
@@ -96,7 +97,7 @@ export function WorkMeta({ work, serviceLabels }: { work: Work; serviceLabels: R
       value: (
         <ul className="flex flex-wrap gap-1.5">
           {work.stack.map((s) => (
-            <li key={s} className={cn(chip, "font-mono text-graphite")}>
+            <li key={s} className={cn(chip, "font-[560] text-graphite")}>
               {s}
             </li>
           ))}
@@ -161,8 +162,10 @@ export function WorkStory({ work }: { work: Work }) {
 
       <StoryRow id="system" title={s.system}>
         {/* Illustrative outline built from the CMS list: a rail with one node per component, input at the top. */}
+        {/* A black instrument panel: the outline as a pipeline, a signal running input to output as it scrolls by. */}
+        <div data-surface="ink" className="rounded-card bg-ink p-4 text-paper shadow-ink-card md:p-6">
         <ol aria-label={t.systemLabel} className="relative flex flex-col gap-3 pl-10">
-          <span aria-hidden className="absolute top-4 bottom-4 left-[11px] w-0.5 rounded-full bg-line" />
+          <span aria-hidden className="absolute top-4 bottom-4 left-[11px] w-0.5 rounded-full bg-ink-line" />
           {/* Track = the rail's height, so the dot covers the whole rail. overflow-clip, not hidden: hidden would become view()'s scroller. */}
           <span aria-hidden className="absolute top-4 bottom-4 left-[7px] w-2.5 overflow-clip">
             <span className="rail-pulse absolute inset-0 opacity-0">
@@ -170,18 +173,22 @@ export function WorkStory({ work }: { work: Work }) {
             </span>
           </span>
           {work.system.map((p, i) => (
-            <li key={p} className="relative rounded-card-sm bg-surface p-5 shadow-2">
+            <li key={p} className="relative rounded-card-sm bg-ink-raised p-5 shadow-ink-card">
               <span
                 aria-hidden
                 className={cn(
-                  "absolute top-6 -left-[34px] size-3 rounded-full border-2 border-paper",
-                  i === 0 ? "bg-accent" : "bg-ink",
+                  "absolute top-6 -left-[34px] size-3 rounded-full border-2 border-ink",
+                  i === 0 ? "bg-accent" : "bg-fog",
                 )}
               />
-              <span className="text-body">{p}</span>
+              <span className="flex items-baseline gap-3">
+                <span className="font-mono text-caption text-fog tabular">S{pad(i + 1)}</span>
+                <span className="text-body">{p}</span>
+              </span>
             </li>
           ))}
         </ol>
+        </div>
       </StoryRow>
 
       <StoryRow id="checkpoints" title={s.checkpoints} ink>
@@ -217,7 +224,7 @@ export function WorkStory({ work }: { work: Work }) {
               <li key={img.src}>
                 <ClipReveal className="relative aspect-16/10 rounded-card">
                   <div className="absolute inset-0">
-                    <SmartImage image={img} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover grayscale contrast-[1.06]" />
+                    <SmartImage image={img} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
                   </div>
                 </ClipReveal>
               </li>
@@ -234,7 +241,7 @@ function NeighbourCard({ work, dir }: { work: Work; dir: "previous" | "next" }) 
   return (
     <article className="stretched-host zoom-host lift-host group relative flex items-center gap-5 rounded-card bg-surface p-3 pr-6 shadow-2">
       <div className="zoom-media relative aspect-square w-24 shrink-0 overflow-hidden rounded-card-sm md:w-32">
-        <SmartImage image={work.hero} alt="" fill sizes="128px" className="object-cover grayscale contrast-[1.06]" />
+        <SmartImage image={work.hero} alt="" fill sizes="128px" className="object-cover" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <span className="flex items-center gap-2 text-caption text-graphite">

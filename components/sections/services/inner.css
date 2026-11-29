@@ -91,3 +91,44 @@ html[data-motion="full"] .now-dot::after {
 
 .roadmap-fill { transform-origin: 0 50%; }
 @media (max-width: 1023px) { .roadmap-fill { transform-origin: 50% 0; } }
+
+/* ── Service instrument: a console stage in its own black frame (the hairline also separates it on the robotics slab) ── */
+.svc-instrument {
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  padding: 10px;
+  color: var(--color-surface);
+  box-shadow: var(--shadow-3), inset 0 0 0 1px var(--color-ink-line);
+}
+.svc-term-tall { min-height: 17rem; }
+
+/* ── Work card: the build's system outline slides up over the picture (fine pointers, on hover or keyboard focus) ── */
+.work-spec { transform: translateY(calc(100% + 12px)); transition: transform 420ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .zoom-host:hover .work-spec,
+  .zoom-host:focus-within .work-spec { transform: none; }
+}
+@media not ((hover: hover) and (pointer: fine)) { .work-spec { display: none; } }
+html[data-motion="reduced"] .work-spec { transition: none; }
+
+/* ── About: an orange wash steps down the internal-agent roster while it is on screen (opacity only) ── */
+.agent-row { position: relative; isolation: isolate; }
+.agent-row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 45%, transparent);
+  opacity: 0;
+}
+html[data-motion="full"] .agent-scan[data-play] .agent-row::before {
+  animation: agent-scan calc(var(--n, 7) * 1.4s) linear infinite;
+  animation-delay: calc(var(--i, 0) * 1.4s);
+}
+@keyframes agent-scan {
+  0% { opacity: 0; }
+  2%, 11% { opacity: 1; }
+  14%, 100% { opacity: 0; }
+}

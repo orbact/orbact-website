@@ -25,7 +25,7 @@ export function MediaReel({ services, roboticsVideo }: { services: Service[]; ro
   return (
     <section aria-label={items.map((s) => s.shortTitle).join(", ")} className="px-3 md:px-4">
       <div className="reel reel-grow mx-auto max-w-[1600px]">
-        <div className="media-mono absolute inset-0">
+        <div className="absolute inset-0">
           {video ? (
             <VideoLoop key={item.slug} video={video} control sizes="100vw" className="size-full" />
           ) : item.image ? (

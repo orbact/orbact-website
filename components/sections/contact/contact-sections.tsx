@@ -4,9 +4,12 @@ import type { ReactNode } from "react";
 import { RING_PATH } from "@/components/site/logo";
 import type { ContactPage, SiteSettings } from "@/lib/content/types";
 import { ui } from "@/lib/i18n";
+import { HeroTitle } from "../services/page-parts";
 import { pagesUi } from "../services/strings";
+import { BriefTerminal } from "./brief-terminal";
 
 const t = pagesUi.contact;
+const PANEL_ID = "contact-panel";
 
 /**
  * Operate mode (DESIGN.md Contact): calm and task-first. The form follows the intro in the DOM, so on phones
@@ -18,25 +21,24 @@ export function ContactLayout({ page, site, form }: { page: ContactPage; site: S
       <PageField />
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-16">
         <div className="flex flex-col items-start gap-6 lg:col-span-5">
-          <h1 id="contact-title" className="display-face text-display">
-            {page.hero.title}
-          </h1>
+          <HeroTitle id="contact-title" text={page.hero.title} />
           <p className="text-lead max-w-[46ch] text-graphite">{page.hero.lead}</p>
         </div>
 
-        <div className="relative isolate overflow-hidden rounded-panel bg-paper-sunk p-3 sm:p-6 md:p-10 lg:col-span-7 lg:row-span-2 lg:self-start">
-          <div aria-hidden className="absolute inset-0 -z-10 bg-(image:--grad-hero) opacity-70 blur-[60px]" />
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 200 200"
-            className="pointer-events-none absolute -top-24 -right-24 -z-10 size-[28rem] text-surface/60"
-          >
-            <path d={RING_PATH} fill="currentColor" />
-          </svg>
-          <div className="rounded-card bg-surface p-6 shadow-2 md:p-10">{form}</div>
+        {/* The form in a black instrument frame, like the console's white supervisor panel. No data-surface here:
+            the white card inside keeps its light controls. */}
+        <div id={PANEL_ID} className="rounded-panel bg-ink p-2 shadow-3 sm:p-3 lg:col-span-7 lg:row-span-2 lg:self-start">
+          <p className="flex items-center gap-2 px-3 pt-1.5 pb-3 text-caption font-[560] text-paper sm:px-4">
+            <svg viewBox="0 0 192 192" aria-hidden className="size-4 fill-accent">
+              <path d={RING_PATH} />
+            </svg>
+            {t.frame}
+          </p>
+          <div className="rounded-card bg-surface p-6 md:p-10">{form}</div>
         </div>
 
         <div className="flex flex-col gap-12 lg:col-span-5">
+          <BriefTerminal panelId={PANEL_ID} />
           <section aria-labelledby="next-title" className="flex flex-col gap-5">
             <h2 id="next-title" className="text-small font-[560] text-graphite">
               {t.nextSteps}

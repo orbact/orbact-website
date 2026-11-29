@@ -1,11 +1,14 @@
 import { Parallax } from "@/components/motion/parallax";
-import { PageField } from "@/components/motion/circuit-field";
+import type { CSSProperties } from "react";
+import { CircuitField, PageField } from "@/components/motion/circuit-field";
 import { WordReveal } from "@/components/motion/word-reveal";
 import { RING_PATH } from "@/components/site/logo";
 import { SmartImage } from "@/components/ui/smart-image";
 import type { AboutPage, ImageRef } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
-import { HeroWords } from "../services/page-parts";
+import { Ecosystem } from "../home/closing";
+import { Play } from "../home/play";
+import { HeroTitle, HeroWords } from "../services/page-parts";
 import { pagesUi } from "../services/strings";
 import { RoadmapScrub } from "./roadmap-scrub";
 
@@ -20,9 +23,7 @@ export function AboutHero({ hero }: { hero: AboutPage["hero"] }) {
         <PageField />
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-6">
           <div className="flex flex-col items-start gap-6 lg:col-span-8">
-            <h1 id="about-title" className="display-face text-display">
-              {hero.title}
-            </h1>
+            <HeroTitle id="about-title" text={hero.title} />
           </div>
           <HeroWords text={hero.lead} className="text-lead max-w-[46ch] text-graphite lg:col-span-4 lg:pb-2" />
         </div>
@@ -59,13 +60,11 @@ export function MissionVision({ mission, vision }: { mission: string; vision: st
             c.dark ? "bg-ink bg-(image:--grad-ink-sheen) text-paper shadow-ink-card" : "bg-surface shadow-2",
           )}
         >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 200 200"
-            className={cn("absolute -right-16 -bottom-16 size-72", c.dark ? "text-accent/25" : "text-accent/10")}
-          >
-            <path d={RING_PATH} fill="currentColor" />
-          </svg>
+          {c.dark && (
+            <div aria-hidden className="absolute inset-0 opacity-30 [mask-image:linear-gradient(200deg,black,transparent_65%)]">
+              <CircuitField />
+            </div>
+          )}
           <h2 id={`${c.id}-title`} className="relative flex items-center gap-2 text-small font-[560]">
             <span aria-hidden className="size-1.5 rounded-full bg-accent" />
             {c.label}
@@ -152,9 +151,10 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
           {summary}
         </span>
       </div>
-      <ul className="flex flex-1 flex-col justify-center p-2">
+      <Play className="agent-scan flex flex-1 flex-col justify-center" style={{ "--n": agents.length } as CSSProperties}>
+      <ul className="flex flex-col p-2">
         {agents.map((a, i) => (
-          <li key={a.name} className="flex items-center gap-4 rounded-card-sm px-3 py-3 md:px-4">
+          <li key={a.name} className="agent-row flex items-center gap-4 rounded-card-sm px-3 py-3 md:px-4" style={{ "--i": i } as CSSProperties}>
             <span
               aria-hidden
               className="grid size-9 shrink-0 place-items-center rounded-key bg-ink-raised font-mono text-caption text-fog shadow-ink-card"
@@ -176,6 +176,7 @@ export function AgentRoster({ agents }: { agents: AboutPage["agents"] }) {
           </li>
         ))}
       </ul>
+      </Play>
       <p className="border-t border-ink-line px-5 py-4 text-caption text-fog md:px-6">{t.agentsCaption}</p>
     </div>
   );
@@ -252,21 +253,24 @@ export function Roadmap({ stages }: { stages: AboutPage["roadmap"] }) {
   );
 }
 
+/** Who we serve: the page's one orange band (industry names in two marquee rows), then what we do for each. */
 export function Industries({ industries }: { industries: AboutPage["industries"] }) {
+  const names = industries.map((ind) => ind.name);
+  const half = Math.ceil(names.length / 2);
   return (
-    <section aria-labelledby="industries-title" className="container-site section-y">
-      <h2 id="industries-title" className="face-h2 text-h2">
-        {t.industries}
-      </h2>
-      <ul className="mt-12 grid gap-px overflow-hidden rounded-card bg-line md:mt-16 md:grid-cols-2 lg:grid-cols-3">
-        {industries.map((ind) => (
-          <li key={ind.name} className="flex flex-col gap-2 bg-paper p-6 md:p-8">
-            <h3 className="face-h3 text-lead">{ind.name}</h3>
-            <p className="text-small text-graphite">{ind.body}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <>
+      <Ecosystem id="industries" copy={{ tag: "", title: t.industries, caption: "", rows: [names.slice(0, half), names.slice(half)] }} />
+      <div className="container-site pb-(--section-y)">
+        <ul className="grid gap-px overflow-hidden rounded-card bg-line md:grid-cols-2 lg:grid-cols-3">
+          {industries.map((ind) => (
+            <li key={ind.name} className="flex flex-col gap-2 bg-paper p-6 md:p-8">
+              <h3 className="face-h3 text-lead">{ind.name}</h3>
+              <p className="text-small text-graphite">{ind.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }
 

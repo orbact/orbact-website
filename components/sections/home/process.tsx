@@ -1,6 +1,7 @@
 import { SectionHeader } from "@/components/ui/section-header";
 import type { HomePage, ProcessPhase } from "@/lib/content/types";
 import { ProcessStage } from "./process-stage";
+import "./home.css";
 
 /** "How we work": ink slab with a notch tab, the six phases, and the rule callout (DESIGN.md Home 5). */
 export function Process({ copy, phases }: { copy: HomePage["process"]; phases: ProcessPhase[] }) {
