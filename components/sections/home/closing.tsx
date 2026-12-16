@@ -9,7 +9,6 @@ import { SnapDots } from "@/components/ui/snap-dots";
 import type { Faq, HomePage } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { AskAssistant } from "./ask-assistant";
-import { InkGlow } from "./ink-glow";
 import { homeUi } from "./strings";
 import "./home.css";
 
@@ -115,7 +114,6 @@ export function HomeCta({ copy, className }: { copy: HomePage["cta"]; className?
           <div aria-hidden className="absolute inset-0 -z-1 opacity-30 [mask-image:linear-gradient(160deg,black,transparent_70%)]">
             <CircuitField />
           </div>
-          <InkGlow />
           <h2 className="display-face text-display max-w-[14ch]">{copy.title}</h2>
           <p className="text-lead max-w-[40ch] text-fog">{copy.body}</p>
           <div className="flex flex-wrap gap-3">

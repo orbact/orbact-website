@@ -10,17 +10,15 @@ type ImgProps = {
   className?: string;
   /** LCP image: preload in <head> with high fetch priority. */
   priority?: boolean;
-  /** Show the photo in its own colours: opts out of the global monochrome grade (data-color). */
-  color?: boolean;
 };
 
 /**
  * Optimised <img> filling its positioned parent, built on the server with getImageProps, so the home page ships
  * no next/image client code (budget: DESIGN.md). Same srcset/sizes/AVIF output as <Image fill>.
  */
-export function Img({ image, sizes, alt = image.alt, className, priority, color }: ImgProps) {
+export function Img({ image, sizes, alt = image.alt, className, priority }: ImgProps) {
   const { props } = getImageProps({ src: image.src, alt, fill: true, sizes, ...(priority && { loading: "eager", fetchPriority: "high" }) });
   if (priority) preload(props.src, { as: "image", imageSrcSet: props.srcSet, imageSizes: sizes, fetchPriority: "high" });
   // eslint-disable-next-line @next/next/no-img-element -- getImageProps output is the optimised next/image markup
-  return <img {...props} alt={alt} className={className} data-color={color || undefined} />;
+  return <img {...props} alt={alt} className={className} />;
 }

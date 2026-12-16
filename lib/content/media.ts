@@ -13,12 +13,8 @@ const photo = (key: string, alt: string, credit: string): ImageRef => ({
   credit,
 });
 
-/** Phones: the `-sm` files (640 wide, about a quarter of the size) come first and match below 768px. */
-const PHONE = "(max-width: 767px)";
 const loop = (key: string, label: string, posterAlt: string, credit: string): VideoRef => ({
   sources: [
-    { src: `/media/${key}-sm.webm`, type: "video/webm", media: PHONE },
-    { src: `/media/${key}-sm.mp4`, type: "video/mp4", media: PHONE },
     { src: `/media/${key}.webm`, type: "video/webm" },
     { src: `/media/${key}.mp4`, type: "video/mp4" },
   ],

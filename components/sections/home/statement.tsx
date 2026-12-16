@@ -32,7 +32,7 @@ export function Statement({ copy, id }: { copy: HomePage["statement"]; id: strin
           </div>
           {PHOTOS.map((image, k) => (
             <div key={image.src} className="statement-card" style={{ "--k": k, "--a": k } as CSSProperties}>
-              <Img image={image} alt="" sizes="184px" className="object-cover" color />
+              <Img image={image} alt="" sizes="184px" className="object-cover" />
             </div>
           ))}
         </DeckShuffle>

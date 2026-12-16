@@ -21,12 +21,12 @@ export function applyMotionAttrs() {
   const saveData = !!(n.connection && n.connection.saveData);
   const reduced = stored === "reduced" || mq("(prefers-reduced-motion: reduce)") || saveData;
   // Only genuinely weak or data-constrained devices: 4-core / 4GB laptops are ordinary and keep the heavy tier.
-  // Phones are not low power by screen size alone: they get the loops too, with lighter video files (media.ts).
   const low =
     saveData ||
     mq("(prefers-reduced-data: reduce)") ||
     (n.deviceMemory !== undefined && n.deviceMemory <= 2) ||
-    (n.hardwareConcurrency !== undefined && n.hardwareConcurrency <= 2);
+    (n.hardwareConcurrency !== undefined && n.hardwareConcurrency <= 2) ||
+    (mq("(pointer: coarse)") && window.innerWidth < 768);
   d.classList.add("js");
   d.setAttribute("data-motion", reduced ? "reduced" : "full");
   if (low) d.setAttribute("data-power", "low");

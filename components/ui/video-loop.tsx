@@ -72,7 +72,7 @@ export function VideoLoop({
         className={cn("relative size-full object-cover transition-opacity duration-(--dur-ui)", !playing && "opacity-0", videoClassName)}
       >
         {video.sources.map((s) => (
-          <source key={s.src} src={s.src} type={s.type} media={s.media} />
+          <source key={s.src} src={s.src} type={s.type} />
         ))}
       </video>
       {control && canPlay && (
