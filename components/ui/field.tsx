@@ -77,7 +77,7 @@ export function SegmentedControl({
             className={cn(
               "flex h-10 cursor-pointer items-center rounded-pill px-4 text-small font-[560] text-graphite transition-colors duration-(--dur-hover) select-none",
               "hover:text-ink peer-checked:bg-ink peer-checked:text-paper peer-checked:shadow-btn-ink peer-checked:hover:text-paper",
-              "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+              "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink in-data-[surface=ink]:peer-focus-visible:outline-steel",
               "in-data-[surface=ink]:text-fog in-data-[surface=ink]:peer-checked:bg-paper in-data-[surface=ink]:peer-checked:text-ink",
             )}
           >

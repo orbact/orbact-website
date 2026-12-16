@@ -283,7 +283,7 @@ export function ContactForm({
                     className={cn(
                       "press flex h-10 cursor-pointer items-center rounded-pill bg-surface px-4 text-small font-[560] text-ink shadow-1 transition-colors duration-(--dur-hover) select-none",
                       "peer-checked:bg-ink peer-checked:text-paper peer-checked:shadow-btn-ink",
-                      "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+                      "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink in-data-[surface=ink]:peer-focus-visible:outline-steel",
                     )}
                   >
                     {d}

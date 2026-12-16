@@ -37,7 +37,7 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
                 <h3 className="face-h3 text-h3 line-clamp-2">
                   <Link
                     href={`/works/${w.slug}`}
-                    className="rounded-[4px] after:absolute after:inset-0 after:rounded-card-sm after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent"
+                    className="rounded-[4px] after:absolute after:inset-0 after:rounded-card-sm after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent-ink"
                   >
                     {w.title}
                     <ArrowRight aria-hidden className="work-arrow ml-2 inline size-5 align-[-0.1em] text-accent-ink" strokeWidth={1.75} />

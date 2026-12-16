@@ -47,7 +47,7 @@ function Facet({
               className={cn(
                 "press flex h-11 cursor-pointer items-center gap-2 rounded-pill bg-surface pr-3 pl-4 text-small font-[560] text-ink shadow-1 transition-colors duration-(--dur-hover) select-none",
                 "peer-checked:bg-ink peer-checked:text-paper peer-checked:shadow-btn-ink",
-                "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+                "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink in-data-[surface=ink]:peer-focus-visible:outline-steel",
               )}
             >
               {o.label}
