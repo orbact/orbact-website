@@ -38,6 +38,13 @@ const schema = z.object({
   /** "true" while on the free tier: Gemini's terms bar serving EEA/UK/CH users from unpaid keys. */
   CHAT_FREE_TIER: z.enum(["true", "false"]).catch("true"),
   VERCEL_ENV: str,
+  // Direct enquiry email (lib/notify/email.ts), so leads arrive even when n8n is off. All three or nothing.
+  RESEND_API_KEY: str,
+  NOTIFY_EMAIL: z.email().optional().catch(undefined),
+  /** Sender, e.g. "Orbact <hello@orbact.com>"; its domain must be verified in Resend. */
+  NOTIFY_FROM: str,
+  /** Optional public booking page (Cal.com, Calendly). When set, the discovery-call form links to it. https only. */
+  BOOKING_URL: z.url({ protocol: /^https$/ }).optional().catch(undefined),
 });
 
 export type ServerEnv = z.infer<typeof schema>;

@@ -37,20 +37,8 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
       <div className="container-site flex flex-col gap-12 max-md:gap-6 md:gap-16">
         <SectionHeader tag={copy.tag} title={copy.title} intro={copy.intro} />
 
-        {/* DOM order is the mobile story order: agents, automation, robotics, foundation. */}
+        {/* DOM order is the phone swipe order: robotics leads, then agents, automation, foundation. Desktop placement is set in home.css. */}
         <div id="services-cards" className="bento">
-          {agents && (
-            <CursorGlow className={cn(light, "tile-agents justify-between")}>
-              <TileText service={agents} />
-              <AgentLog />
-            </CursorGlow>
-          )}
-          {automation && (
-            <CursorGlow className={cn(light, "tile-automation justify-between")}>
-              <TileText service={automation} />
-              <FlowGraph />
-            </CursorGlow>
-          )}
           {robotics && (
             <CursorGlow data-surface="ink" className={cn(tile, "tile-robotics group bg-ink p-2! text-paper shadow-ink-card md:p-2! lg:p-2!")}>
               <div className="relative isolate min-h-64 flex-1 overflow-hidden rounded-card-sm sm:min-h-80">
@@ -66,11 +54,22 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
                     { x: 1310, y: 560, w: 690, h: 300, label: homeUi.sensor.boxes[1] },
                   ]}
                 />
-                <span className="illus absolute top-4 right-4 rounded-pill bg-ink/70 px-2.5 py-1.5">{homeUi.illustrative}</span>
               </div>
               <div className="px-4 pt-2 pb-4 md:px-6 md:pb-6 lg:px-8 lg:pb-8">
                 <TileText service={robotics} tone="ink" />
               </div>
+            </CursorGlow>
+          )}
+          {agents && (
+            <CursorGlow className={cn(light, "tile-agents justify-between")}>
+              <TileText service={agents} />
+              <AgentLog />
+            </CursorGlow>
+          )}
+          {automation && (
+            <CursorGlow className={cn(light, "tile-automation justify-between")}>
+              <TileText service={automation} />
+              <FlowGraph />
             </CursorGlow>
           )}
           {foundation && (
@@ -91,7 +90,7 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
             </CursorGlow>
           )}
         </div>
-        <SnapDots target="services-cards" count={[agents, automation, robotics, foundation].filter(Boolean).length} className="-mt-2" />
+        <SnapDots target="services-cards" count={[robotics, agents, automation, foundation].filter(Boolean).length} className="-mt-2" />
       </div>
     </section>
   );

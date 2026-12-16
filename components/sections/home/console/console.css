@@ -538,3 +538,8 @@ html[data-motion="reduced"] .flow-scan[data-on]::after { opacity: 0.9; translate
   .console-agent > div:first-child { flex: none; gap: 10px; }
   .console-approve { flex: 1; min-height: 40px; font-size: var(--text-caption); }
 }
+
+/* Phones: stage and steps only, so the console fits about one screen. */
+@media (max-width: 767px) {
+  .console-term, .console-agent { display: none; }
+}

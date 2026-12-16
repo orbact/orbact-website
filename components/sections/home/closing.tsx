@@ -54,14 +54,14 @@ export function Ecosystem({ copy, id = "ecosystem" }: { copy: HomePage["ecosyste
 // One line icon per engagement model, in CMS order: discovery, prototype, build.
 const MODEL_ICONS = [ScanSearch, FlaskConical, Wrench];
 
-/** Engagement models as a fanned trio (the reference's pricing trio, without prices): the middle card carries the orange. */
+/** Engagement models as a straight trio (the reference's pricing trio, without prices): the middle card carries the orange. */
 export function Models({ copy }: { copy: HomePage["models"] }) {
   const mid = (copy.items.length - 1) / 2;
   return (
     <section id="ways-to-work" className="section-y">
       <div className="container-site flex flex-col gap-12 md:gap-16">
         <SectionHeader title={copy.title} align="center" />
-        <ol id="ways-cards" className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-0">
+        <ol id="ways-cards" className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-6">
           {copy.items.map((m, k) => {
             const lead = k === Math.round(mid);
             return (
@@ -69,7 +69,7 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
                 key={m.title}
                 className="model-card"
                 data-lead={lead || undefined}
-                style={{ "--rot": `${(k - mid) * 4}deg`, "--lift": `${Math.abs(k - mid) * 18}px`, zIndex: lead ? 2 : 1 } as CSSProperties}
+                style={{ zIndex: lead ? 2 : 1 } as CSSProperties}
               >
                 {(() => {
                   const Icon = MODEL_ICONS[k] ?? Wrench;

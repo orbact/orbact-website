@@ -50,14 +50,13 @@ export const homePage: HomePage = {
       },
     ],
     image: images.roboticsArm,
-    video: videos.roboticsLoop,
     cta: { label: "Explore robotics", href: "/services#robotics" },
   },
   works: {
     tag: "Selected work",
-    title: "How we'd build it.",
+    title: "What we've built.",
     intro:
-      "Early concept and sample builds while our client portfolio grows. Each one marks where a person stays in charge.",
+      "Systems we've built ourselves, plus a few concept builds, while our client portfolio grows. Each one is labelled.",
   },
   ecosystem: {
     tag: "Ecosystem",
@@ -116,7 +115,7 @@ export const homePage: HomePage = {
 export const servicesPage: ServicesPage = {
   hero: {
     tag: "Services",
-    title: "Intelligence, engineered across software and the physical world.",
+    title: "Robots, AI agents and automation, engineered as one system.",
     lead: "Three core services designed as one system, on a foundation of custom AI engineering. Start with one layer and add the others as you grow.",
     video: videos.servicesHero,
   },

@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { ContactLayout } from "@/components/sections/contact/contact-sections";
 import { pageMetadata } from "@/components/sections/services/metadata";
 import { FaqSection } from "@/components/sections/services/page-parts";
+import { serverEnv } from "@/lib/env";
 import { getContactPage, getFaqs, getHomePage, getServices, getSiteSettings } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,6 +32,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             services={Object.fromEntries(services.map((s) => [s.slug, s.title]))}
             contactEmail={site.contactEmail}
             nextSteps={page.nextSteps.map((s) => s.title)}
+            bookingUrl={serverEnv().BOOKING_URL}
           />
         }
       />

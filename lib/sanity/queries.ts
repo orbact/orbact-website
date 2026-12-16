@@ -25,7 +25,7 @@ export const homePageQuery = `*[_id == "homePage"][0]{
   statement{ quote, body },
   services{ tag, title, intro, foundationNote },
   process{ tag, title, intro, rule },
-  robotics{ tag, title, body, "points": coalesce(points[]${PRINCIPLE}, []), "image": image${IMAGE}, "video": video${VIDEO}, "cta": cta${LINK} },
+  robotics{ tag, title, body, "points": coalesce(points[]${PRINCIPLE}, []), "image": image${IMAGE}, "cta": cta${LINK} },
   works{ tag, title, intro },
   ecosystem{ tag, title, caption, "rows": coalesce(rows[].items, []) },
   models{ title, "items": coalesce(items[]${PRINCIPLE}, []) },
@@ -102,3 +102,9 @@ export const legalPageQuery = `*[_type == "legalPage" && slug.current == $slug][
 }`;
 
 export const kbDocumentsQuery = `*[_type == "kbDocument" && defined(body)] | order(title asc){ "id": _id, title, body }`;
+
+/** Last edit time per page document and per work, for sitemap lastModified. */
+export const updatedAtQuery = `{
+  "pages": *[_id in ["homePage", "servicesPage", "worksPage", "aboutPage", "contactPage"]]{ _id, _updatedAt },
+  "works": *[_type == "work" && defined(slug.current)]{ "slug": slug.current, _updatedAt }
+}`;

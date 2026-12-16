@@ -1,4 +1,5 @@
-import type { NextRequest } from "next/server";
+import { after, type NextRequest } from "next/server";
+import { enquiryText, sendNotice } from "@/lib/notify/email";
 import { saltedHash } from "@/lib/security/ip-hash";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { errorCode, fail, guardMutation, json, logError } from "@/lib/security/request";
@@ -8,6 +9,7 @@ import { contactSchema } from "@/lib/validation/contact";
 export const runtime = "nodejs";
 
 // The insert is the source of truth: a trigger enqueues the n8n job, so this succeeds whether or not n8n is up.
+// With Resend set (lib/notify/email.ts) the founder also gets an email straight away, n8n or not.
 export async function POST(request: NextRequest) {
   const g = await guardMutation(request, { route: "contact", schema: contactSchema, limit: { max: 5, windowSeconds: 600 } });
   if ("response" in g) return g.response;
@@ -44,6 +46,14 @@ export async function POST(request: NextRequest) {
       logError("contact", error?.code ?? "insert_failed");
       return fail(503, "unavailable");
     }
+    // Straight to the founder's inbox as well, after the response, so the visitor never waits on email.
+    after(() =>
+      sendNotice({
+        subject: `${d.discoveryCall ? "Discovery call" : "Enquiry"}: ${d.name}${d.company ? ` (${d.company})` : ""}`,
+        text: enquiryText({ ...d, id: String(data.id) }),
+        replyTo: d.email,
+      }),
+    );
     return json({ ok: true, id: data.id }, 201);
   } catch (e) {
     logError("contact", errorCode(e));

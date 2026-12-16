@@ -5,7 +5,10 @@ import { ChevronDown, CircleCheck } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, SegmentedControl, Textarea } from "@/components/ui/field";
-import { BUDGET_RANGES, contactSchema, SERVICE_INTERESTS, type ContactInput } from "@/lib/validation/contact";
+import type { ContactInput } from "@/lib/validation/contact";
+import { contactClientSchema } from "@/lib/validation/contact-client";
+import { BUDGET_RANGES, SERVICE_INTERESTS } from "@/lib/validation/contact-options";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { contactFormUi as t } from "./strings";
 import { TurnstileSlot } from "./turnstile-slot";
@@ -27,7 +30,7 @@ const prefillZone = (el: HTMLInputElement | null) => {
 };
 
 const selectCls = cn(
-  "h-12 w-full appearance-none rounded-field border border-line bg-paper-sunk pr-10 pl-4 text-body text-ink transition-colors duration-(--dur-hover)",
+  "h-12 w-full appearance-none rounded-field border border-line bg-paper-sunk pr-10 pl-4 text-small text-ink sm:text-body transition-colors duration-(--dur-hover)",
   "focus:bg-surface aria-invalid:border-accent-ink",
 );
 
@@ -57,12 +60,15 @@ export function ContactForm({
   services,
   contactEmail,
   nextSteps,
+  bookingUrl,
 }: {
   defaultType?: EnquiryType;
   /** Labels for the CMS services, keyed by slug; "not-sure" is added here. */
   services: Partial<Record<ServiceValue, string>>;
   contactEmail: string;
   nextSteps: string[];
+  /** Optional booking page; shown in the discovery-call panel only when set. */
+  bookingUrl?: string;
 }) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -118,7 +124,7 @@ export function ContactForm({
     if (attempt.current?.body !== body) attempt.current = { key: crypto.randomUUID(), body };
     const payload: ContactInput = { ...fields, turnstileToken: token || undefined, idempotencyKey: attempt.current.key };
 
-    const parsed = contactSchema.safeParse(payload);
+    const parsed = contactClientSchema.safeParse(payload);
     if (!parsed.success) {
       const errs: Errors = {};
       for (const issue of parsed.error.issues) {
@@ -144,6 +150,7 @@ export function ContactForm({
       if (res.ok && data?.ok) {
         setReference(data.id ? data.id.slice(0, 8).toUpperCase() : null);
         attempt.current = null;
+        trackEvent("Contact sent", { type: discovery ? "discovery" : "message", service: fields.service || "unspecified" });
         setStatus("success");
         return;
       }
@@ -276,7 +283,7 @@ export function ContactForm({
                     className={cn(
                       "press flex h-10 cursor-pointer items-center rounded-pill bg-surface px-4 text-small font-[560] text-ink shadow-1 transition-colors duration-(--dur-hover) select-none",
                       "peer-checked:bg-ink peer-checked:text-paper peer-checked:shadow-btn-ink",
-                      "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent",
+                      "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-ink in-data-[surface=ink]:peer-focus-visible:outline-steel",
                     )}
                   >
                     {d}
@@ -298,6 +305,15 @@ export function ContactForm({
               className="bg-surface"
             />
           </Field>
+          {bookingUrl && (
+            <p className="text-caption text-graphite">
+              {t.bookingLead}{" "}
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="text-accent-ink underline underline-offset-4">
+                {t.bookingLink}
+                <span className="sr-only"> {t.opensNewTab}</span>
+              </a>
+            </p>
+          )}
         </div>
       )}
 

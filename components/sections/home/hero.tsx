@@ -3,6 +3,7 @@ import { MousePointerClick } from "lucide-react";
 import { CircuitField } from "@/components/motion/circuit-field";
 import { Button } from "@/components/ui/button";
 import type { HomePage } from "@/lib/content/types";
+import { cn } from "@/lib/utils";
 import { OrbactConsole } from "./console/orbact-console";
 import { homeUi } from "./strings";
 import "./console/console.css";
@@ -50,7 +51,7 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
           </h1>
           <ul className="hero-pills" data-layout={pills.length <= 3 ? "float" : pills.length <= 10 ? "cloud" : "row"} aria-label={homeUi.pillsLabel}>
             {pills.map((p, k) => (
-              <li key={p} className="hero-pill" data-pos={k} style={i(k)}>
+              <li key={p} className={cn("hero-pill", k >= 3 && "max-lg:hidden")} data-pos={k} style={i(k)}>
                 <span aria-hidden className="hero-pill-dot" />
                 {p}
               </li>

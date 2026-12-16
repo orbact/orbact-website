@@ -15,7 +15,9 @@ import { MobileDock } from "@/components/site/mobile-dock";
 import { Header } from "@/components/site/header";
 import { Loader } from "@/components/site/loader";
 import { PageTransition } from "@/components/site/page-transition";
+import { chatAvailableFor } from "@/lib/ai/regions";
 import { getSiteSettings } from "@/lib/content";
+import { serverEnv } from "@/lib/env";
 import { defaultLocale, ui } from "@/lib/i18n";
 import { motionScript } from "@/lib/motion/level";
 import { siteUrl } from "@/lib/seo";
@@ -49,7 +51,10 @@ export const viewport: Viewport = { themeColor: "#f2f2f2", colorScheme: "light" 
 
 export default async function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   // proxy.ts sets a per-request nonce; the pre-paint motion script must carry it under the strict CSP.
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const h = await headers();
+  const nonce = h.get("x-nonce") ?? undefined;
+  // Where the assistant cannot answer (free Gemini key + EU/UK/CH visitor), its entry points lead to the contact form instead.
+  const chatAvailable = chatAvailableFor(h.get("x-vercel-ip-country"), serverEnv());
   const [settings, palette, draft] = await Promise.all([getSiteSettings(), getPaletteData(), draftMode()]);
   return (
     <html lang={defaultLocale} className={cn(mona.variable, martian.variable)} suppressHydrationWarning>
@@ -68,13 +73,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MotionProvider />
         <PageTransition />
         <Header />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">
           {children}
         </main>
         <Footer />
         <MobileDock links={settings.nav} />
         <CommandListener data={palette} />
-        <ChatLauncher />
+        <ChatLauncher available={chatAvailable} />
         {draft.isEnabled && <VisualEditing />}
         <JsonLd data={siteJsonLd(settings)} />
         <Analytics />

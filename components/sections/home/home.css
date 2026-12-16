@@ -5,7 +5,7 @@
  */
 @layer components {
   /* ── Hero (FIRST VIEWPORT): circuit field behind a centred headline; the console overhangs the fold ── */
-  .hero { position: relative; isolation: isolate; padding-bottom: clamp(88px, 10vw, 136px); }
+  .hero { position: relative; isolation: isolate; padding-bottom: clamp(56px, 6vw, 88px); }
   .hero-field {
     position: absolute;
     inset: 0 0 auto;
@@ -54,9 +54,6 @@
   /* Below 1024 there is no room beside the headline: the set floats as a loose, tilted cluster under it. */
   @media (max-width: 1023px) {
     .hero-pills[data-layout="cloud"] { row-gap: 12px; }
-    [data-layout="cloud"] > .hero-pill:nth-child(3n + 1) { rotate: -4deg; }
-    [data-layout="cloud"] > .hero-pill:nth-child(3n + 2) { rotate: 3deg; margin-top: 8px; }
-    [data-layout="cloud"] > .hero-pill:nth-child(3n) { rotate: -1.5deg; margin-top: -2px; }
   }
   @media (min-width: 768px) and (max-width: 1023px) { .hero-pills[data-layout="cloud"] { max-width: 34rem; } }
   /* More than ten pills: one tidy set under the headline, four per row from 768px. */
@@ -261,18 +258,18 @@ html[data-motion="full"] .hero-pill {
   animation-delay: calc(760ms + var(--i, 0) * 120ms), calc(1.4s + var(--i, 0) * 0.9s);
 }
 html[data-motion="full"] .hero-console { animation: card-rise 900ms var(--ease-editorial) 420ms both; }
-@keyframes pill-pop { from { opacity: 0; scale: 0.86; filter: blur(4px); } }
+@keyframes pill-pop { from { opacity: 0; scale: 0.86; } }
 @keyframes pill-drift { to { translate: 0 -6px; } }
-@keyframes card-rise { from { opacity: 0; translate: 0 24px; scale: 0.985; filter: blur(6px); } }
+@keyframes card-rise { from { opacity: 0; translate: 0 24px; scale: 0.985; } }
 
 /* Agent run: rows tick in once per view (restarted on re-entry or hover) and hold on "Awaiting approval". */
-html[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0; }
+html[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0.35; }
 html[data-motion="full"] .agent-log[data-play] :is(.log-row, .log-wait) {
   animation: log-in 520ms var(--ease-out) both;
   animation-delay: calc(200ms + var(--i) * 650ms);
 }
 html[data-motion="full"] .agent-log[data-play] .wait-dot::after { animation: ping 1.6s var(--ease-out) 3s infinite; }
-@keyframes log-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes log-in { from { opacity: 0.35; transform: translateY(6px); } }
 @keyframes ping {
   0% { opacity: 0.8; transform: scale(0.6); }
   100% { opacity: 0; transform: scale(1.6); }
@@ -326,9 +323,9 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
       cover calc(36vh + var(--i) / var(--n) * 34vh);
   }
 }
-@keyframes word-in { from { opacity: 0.5; } }
+@keyframes word-in { from { opacity: 0.8; } }
 
-/* ── Redesign sections (2026-11-28): statement chips, media reel, fanned facts, orange band ── */
+/* ── Redesign sections (2026-11-28): statement chips, fanned facts, orange band ── */
 @layer components {
   .statement-chip {
     display: inline-grid;
@@ -344,41 +341,6 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   .statement-chip svg { width: 0.46em; height: 0.46em; }
   .statement-chip[data-tone="accent"] { background: var(--color-accent); color: var(--color-ink); }
 
-  .reel {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    aspect-ratio: 4 / 5;
-    max-height: 88svh;
-    border-radius: var(--radius-panel);
-    background: var(--color-ink);
-    color: var(--color-surface);
-  }
-  @media (min-width: 768px) { .reel { aspect-ratio: 16 / 9; } }
-  .reel-shade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 30%, transparent 50%, rgb(0 0 0 / 0.72));
-  }
-  .reel-tab {
-    min-height: 40px;
-    padding: 0 16px;
-    border-radius: var(--radius-pill);
-    background: rgb(0 0 0 / 0.45);
-    backdrop-filter: blur(10px);
-    font-size: var(--text-small);
-    font-weight: 560;
-    color: var(--color-surface);
-    transition: background-color var(--dur-hover) var(--ease-out), color var(--dur-hover) var(--ease-out);
-  }
-  .reel-tab[aria-pressed="true"] { background: var(--color-surface); color: var(--color-ink); }
-  /* Position in the reel: one segment per service, filled up to the current one. */
-  .reel-seg { position: relative; height: 3px; flex: 1; overflow: hidden; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.28); }
-  .reel-seg::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); transform-origin: left; transform: scaleX(0); transition: transform 600ms var(--ease-out); }
-  .reel-seg[data-on]::after { transform: scaleX(1); }
-
   .model-card {
     display: flex;
     flex-direction: column;
@@ -393,8 +355,8 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   @media (min-width: 768px) { .model-card { min-height: 20rem; } }
   @media (min-width: 1024px) {
     .models-fan { display: flex; justify-content: center; padding-block: 32px; }
-    .model-card { width: 21rem; margin-inline: -4px; rotate: var(--rot); translate: 0 var(--lift); }
-    .model-card:hover { z-index: 3; rotate: 0deg; translate: 0 -14px; }
+    .model-card { width: 21rem; }
+    .model-card:hover { translate: 0 -6px; }
   }
 
   .band-icon {
@@ -411,14 +373,6 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   }
   @media (max-width: 767px) { .band-icon { display: none; } }
 }
-@supports (animation-timeline: view()) {
-  html[data-motion="full"] .reel-grow {
-    animation: reel-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 45%;
-  }
-}
-@keyframes reel-grow { from { scale: 0.86; } }
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
 @keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }
 
@@ -483,8 +437,6 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
   .models-fan { padding-block: 8px 28px; margin-block: -8px -28px; }
   .statement-deck[data-dealt] .statement-card { animation: none; transition: translate 520ms var(--ease-out), rotate 520ms var(--ease-out); }
   html[data-motion="reduced"] .statement-deck[data-dealt] .statement-card { transition: none; }
-  .reel { touch-action: pan-y pinch-zoom; }
-  .reel-tab { flex-shrink: 0; white-space: nowrap; }
 }
 
 /* Phones: a longer pill set stays compact (about three rows under the headline). */

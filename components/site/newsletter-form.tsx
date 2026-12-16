@@ -4,6 +4,7 @@ import { CircleCheck } from "lucide-react";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label } from "@/components/ui/field";
+import { trackEvent } from "@/lib/analytics";
 import { ui } from "@/lib/i18n";
 
 type Status = "idle" | "submitting" | "success" | "invalid" | "rate_limited" | "error";
@@ -44,7 +45,10 @@ export function NewsletterForm() {
         }),
       });
       const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
-      if (res.ok && body?.ok) next = "success";
+      if (res.ok && body?.ok) {
+        next = "success";
+        trackEvent("Newsletter signup");
+      }
       else if (res.status === 400 && body?.error === "invalid") next = "invalid";
       else if (res.status === 429) next = "rate_limited";
     } catch {}

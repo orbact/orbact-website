@@ -14,7 +14,7 @@ import "../services/inner.css";
 const t = pagesUi.works;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Top-of-page notice that the entry is a concept or sample, not a delivered client project (CLAUDE.md claims rules). */
+/** Top-of-page notice that the entry is a concept, sample or Orbact build, not a delivered client project (CLAUDE.md claims rules). */
 export function WorkBanner({ status }: { status: Work["status"] }) {
   if (status === "client") return null;
   return (
@@ -139,26 +139,30 @@ export function WorkStory({ work }: { work: Work }) {
   const s = t.sections;
   return (
     <div className="flex flex-col">
-      <StoryRow id="challenge" title={s.challenge}>
-        <div className="flex flex-col gap-6">
-          {work.challenge.map((p) => (
-            <p key={p} className="face-h3 text-h3">
-              {p}
-            </p>
-          ))}
-        </div>
-      </StoryRow>
+      {!!work.challenge.length && (
+        <StoryRow id="challenge" title={s.challenge}>
+          <div className="flex flex-col gap-6">
+            {work.challenge.map((p) => (
+              <p key={p} className="face-h3 text-h3">
+                {p}
+              </p>
+            ))}
+          </div>
+        </StoryRow>
+      )}
 
-      <StoryRow id="approach" title={s.approach}>
-        <ol className="flex flex-col">
-          {work.approach.map((p, i) => (
-            <li key={p} className="flex gap-5 border-t border-line py-5 first:border-t-0 first:pt-0">
-              <span className="pt-1 font-mono text-caption text-graphite tabular">{pad(i + 1)}</span>
-              <span className="text-lead">{p}</span>
-            </li>
-          ))}
-        </ol>
-      </StoryRow>
+      {!!work.approach.length && (
+        <StoryRow id="approach" title={s.approach}>
+          <ol className="flex flex-col">
+            {work.approach.map((p, i) => (
+              <li key={p} className="flex gap-5 border-t border-line py-5 first:border-t-0 first:pt-0">
+                <span className="pt-1 font-mono text-caption text-graphite tabular">{pad(i + 1)}</span>
+                <span className="text-lead">{p}</span>
+              </li>
+            ))}
+          </ol>
+        </StoryRow>
+      )}
 
       <StoryRow id="system" title={s.system}>
         {/* Illustrative outline built from the CMS list: a rail with one node per component, input at the top. */}
@@ -187,39 +191,46 @@ export function WorkStory({ work }: { work: Work }) {
               </span>
             </li>
           ))}
-          <li className="relative flex items-center gap-3 rounded-card-sm p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]">
-            <span aria-hidden className="absolute top-1/2 -left-[34px] size-3 -translate-y-1/2 rounded-full border-2 border-ink bg-accent" />
-            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-ink">
-              <UserCheck className="size-4" strokeWidth={2} />
-            </span>
-            <span className="text-body">{t.approveStep}</span>
-          </li>
+          {/* Only where the work names a human checkpoint: the closing step is a claim about the build. */}
+          {!!work.checkpoints.length && (
+            <li className="relative flex items-center gap-3 rounded-card-sm p-5 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--color-accent)_45%,transparent)]">
+              <span aria-hidden className="absolute top-1/2 -left-[34px] size-3 -translate-y-1/2 rounded-full border-2 border-ink bg-accent" />
+              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-accent text-ink">
+                <UserCheck className="size-4" strokeWidth={2} />
+              </span>
+              <span className="text-body">{t.approveStep}</span>
+            </li>
+          )}
         </ol>
         </div>
       </StoryRow>
 
-      <StoryRow id="checkpoints" title={s.checkpoints}>
-        <ul className="flex flex-col gap-3">
-          {work.checkpoints.map((p) => (
-            <li key={p} className="flex items-start gap-4 rounded-card-sm bg-surface p-5 shadow-2">
-              <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-paper">
-                <Check className="size-4" strokeWidth={2.25} />
-              </span>
-              <span className="text-body">{p}</span>
-            </li>
-          ))}
-        </ul>
-      </StoryRow>
+      {!!work.checkpoints.length && (
+        <StoryRow id="checkpoints" title={s.checkpoints}>
+          <ul className="flex flex-col gap-3">
+            {work.checkpoints.map((p) => (
+              <li key={p} className="flex items-start gap-4 rounded-card-sm bg-surface p-5 shadow-2">
+                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-paper">
+                  <Check className="size-4" strokeWidth={2.25} />
+                </span>
+                <span className="text-body">{p}</span>
+              </li>
+            ))}
+          </ul>
+        </StoryRow>
+      )}
 
-      <StoryRow id="outcome" title={s.outcome}>
-        <ul className="flex flex-col gap-6">
-          {work.outcome.map((p) => (
-            <li key={p} className="face-h3 text-h3">
-              {p}
-            </li>
-          ))}
-        </ul>
-      </StoryRow>
+      {!!work.outcome.length && (
+        <StoryRow id="outcome" title={s.outcome}>
+          <ul className="flex flex-col gap-6">
+            {work.outcome.map((p) => (
+              <li key={p} className="face-h3 text-h3">
+                {p}
+              </li>
+            ))}
+          </ul>
+        </StoryRow>
+      )}
 
       {!!work.gallery?.length && (
         <section aria-labelledby="gallery-title" className="container-site py-14 md:py-20">
