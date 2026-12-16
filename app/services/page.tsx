@@ -43,7 +43,7 @@ export default async function ServicesPage() {
 
       <ConnectSection connect={page.connect} services={ordered} />
       <Process copy={home.process} phases={phases} />
-      <Ecosystem copy={home.ecosystem} />
+      <Ecosystem copy={home.ecosystem} logos />
       <FaqSection tag={home.faq.tag} title={home.faq.title} items={faqs} />
       <HomeCta copy={page.cta} />
     </>

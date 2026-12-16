@@ -33,7 +33,7 @@ export default async function Home() {
       <Robotics copy={home.robotics} />
       <Process copy={home.process} phases={phases} />
       <Works copy={home.works} works={works.slice(0, 3)} services={services} />
-      <Ecosystem copy={home.ecosystem} />
+      <Ecosystem copy={home.ecosystem} logos />
       <Models copy={home.models} />
       <HomeFaq copy={home.faq} faqs={faqs} />
       <HomeCta copy={home.cta} />
