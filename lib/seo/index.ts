@@ -23,6 +23,8 @@ export const DEFAULT_OG_IMAGE = "/opengraph-image";
 type SeoInput = {
   /** Page title without the site name; the layout's template adds " · Orbact". Omit for the home page. */
   title?: string;
+  /** A full title used as-is (the home page's own search title). Wins over `title`. */
+  absoluteTitle?: string;
   description?: string;
   /** Route path, e.g. "/services". Becomes the canonical URL. */
   path: string;
@@ -35,9 +37,9 @@ type SeoInput = {
  * replaces the layout's whole object: this always sets images (the default OG route when none is given) and
  * leaves `robots` out unless noindex, so the site-wide setting from the layout still applies.
  */
-export async function buildMetadata({ title, description, path, image, noindex }: SeoInput): Promise<Metadata> {
+export async function buildMetadata({ title, absoluteTitle, description, path, image, noindex }: SeoInput): Promise<Metadata> {
   const s = await getSiteSettings();
-  const fullTitle = title ? `${title} · ${s.name}` : (s.seo.title ?? s.name);
+  const fullTitle = absoluteTitle ?? (title ? `${title} · ${s.name}` : (s.seo.title ?? s.name));
   const desc = description ?? s.seo.description ?? s.description;
   const images = [
     image
@@ -45,7 +47,7 @@ export async function buildMetadata({ title, description, path, image, noindex }
       : { url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: `${s.name}: ${s.tagline}` },
   ];
   return {
-    title: title ?? { absolute: fullTitle },
+    title: !absoluteTitle && title ? title : { absolute: fullTitle },
     description: desc,
     alternates: { canonical: path },
     openGraph: { type: "website", siteName: s.name, locale: "en_US", url: path, title: fullTitle, description: desc, images },

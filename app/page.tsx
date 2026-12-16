@@ -12,8 +12,8 @@ import "@/components/sections/home/home.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getHomePage();
-  // No title: the home page uses the site title as-is (lib/seo), without the " · Orbact" template.
-  return buildMetadata({ description: seo.description, path: "/" });
+  // The home page's own search title (CMS: Home page > SEO), used as-is; the site title is the fallback.
+  return buildMetadata({ absoluteTitle: seo.title, description: seo.description, path: "/" });
 }
 
 export default async function Home() {

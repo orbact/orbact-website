@@ -102,3 +102,9 @@ export const legalPageQuery = `*[_type == "legalPage" && slug.current == $slug][
 }`;
 
 export const kbDocumentsQuery = `*[_type == "kbDocument" && defined(body)] | order(title asc){ "id": _id, title, body }`;
+
+/** Last edit time per page document and per work, for sitemap lastModified. */
+export const updatedAtQuery = `{
+  "pages": *[_id in ["homePage", "servicesPage", "worksPage", "aboutPage", "contactPage"]]{ _id, _updatedAt },
+  "works": *[_type == "work" && defined(slug.current)]{ "slug": slug.current, _updatedAt }
+}`;

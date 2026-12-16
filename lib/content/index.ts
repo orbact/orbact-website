@@ -116,6 +116,19 @@ export async function getContactPage(): Promise<ContactPage> {
   return singleton("contactPage", q.contactPageQuery, seed.contactPage);
 }
 
+export type UpdatedAt = { pages: Record<string, string>; works: Record<string, string> };
+
+/** CMS edit times for the sitemap (page path or work slug → ISO date). Empty without Sanity: the sitemap omits dates. */
+export async function getUpdatedAt(): Promise<UpdatedAt> {
+  type Row = { pages?: { _id: string; _updatedAt: string }[]; works?: { slug: string; _updatedAt: string }[] };
+  const r = await fetchSanity<Row>("updatedAt", q.updatedAtQuery, ["sanity"]);
+  const path: Record<string, string> = { homePage: "/", servicesPage: "/services", worksPage: "/works", aboutPage: "/about", contactPage: "/contact" };
+  return {
+    pages: Object.fromEntries((r?.pages ?? []).filter((p) => path[p._id]).map((p) => [path[p._id]!, p._updatedAt])),
+    works: Object.fromEntries((r?.works ?? []).map((w) => [w.slug, w._updatedAt])),
+  };
+}
+
 export async function getLegalPage(slug: LegalPage["slug"]): Promise<LegalPage> {
   const fallback = seed.legalPages.find((p) => p.slug === slug) ?? seed.legalPages[0]!;
   return singleton("legalPage", q.legalPageQuery, fallback, slug);
