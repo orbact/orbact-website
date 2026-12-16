@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Ecosystem, HomeCta, HomeFaq, Models } from "@/components/sections/home/closing";
 import { Hero } from "@/components/sections/home/hero";
+import { Robotics } from "@/components/sections/home/robotics";
 import { Process } from "@/components/sections/home/process";
 import { ServicesBento } from "@/components/sections/home/services-bento";
 import { Statement } from "@/components/sections/home/statement";
@@ -29,6 +30,7 @@ export default async function Home() {
       <Hero hero={home.hero} />
       <Statement copy={home.statement} id="intro" />
       <ServicesBento copy={home.services} services={services} />
+      <Robotics copy={home.robotics} />
       <Process copy={home.process} phases={phases} />
       <Works copy={home.works} works={works.slice(0, 3)} services={services} />
       <Ecosystem copy={home.ecosystem} />

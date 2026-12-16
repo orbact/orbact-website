@@ -35,7 +35,7 @@ export function OrbactConsole() {
   const root = useRef<HTMLDivElement>(null);
   const stepList = useRef<HTMLOListElement>(null);
   const swipe = useRef<{ x: number; y: number; t: number } | null>(null);
-  const [modeId, setModeId] = useState<ModeId>("automation");
+  const [modeId, setModeId] = useState<ModeId>("robotics");
   const scenario = scenarios.find((s) => s.id === modeId)!;
   const total = scenario.steps.length;
   const [step, setStep] = useState(total); // the finished run until the console comes on screen
