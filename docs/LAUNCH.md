@@ -77,6 +77,11 @@ in the Studio is overwritten. The image paths in the file point at
 Studio, give the three concept works a higher Order (for example 200) so the
 builds show first, or delete them.
 
+If you imported the builds before their illustrated covers existed, `--missing`
+skips them, so their cover stays "Visual coming soon". Either change each
+build's Hero image in the Studio, or run the same import with `--replace`
+instead, which overwrites the 12 build documents (and any Studio edits to them).
+
 ## 5. Ask Orbact assistant
 
 On Gemini's free tier the assistant is hidden for visitors in the EU/EEA, UK

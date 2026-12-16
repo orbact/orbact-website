@@ -85,7 +85,56 @@ export const images = {
     "Screenshot of the Robot Pathfinding Simulator: a grid with a wall of obstacles and the robot's path drawn around them",
     "Screenshot: Orbact",
   ),
-  buildPlaceholder: photo("buildPlaceholder", "Placeholder: a black panel reading Visual coming soon", "Orbact"),
+  buildJobCrew: photo(
+    "buildJobCrew",
+    "Illustration, not a screenshot: a diagram of the job application crew, where a job posting, resume, GitHub link and write-up feed a research, profiler, resume and interview agent that produce a tailored resume and interview prep",
+    "Illustration: Orbact",
+  ),
+  buildSupport: photo(
+    "buildSupport",
+    "Illustration, not a screenshot: a diagram of a customer question going to a support agent that reads the docs, then a quality agent, then the reply, with shared memory under both agents",
+    "Illustration: Orbact",
+  ),
+  buildMeetingNotes: photo(
+    "buildMeetingNotes",
+    "Illustration, not a screenshot: a diagram of an MP3 or WAV recording going through Whisper for a transcript, then a local LLaMA model that writes a summary, action items and key topics",
+    "Illustration: Orbact",
+  ),
+  buildCodeReview: photo(
+    "buildCodeReview",
+    "Illustration, not a screenshot: a diagram of pasted code, a choice of review type (bugs, quality, performance, security or general), a local CodeLlama model and the review with Markdown export",
+    "Illustration: Orbact",
+  ),
+  buildProductReviews: photo(
+    "buildProductReviews",
+    "Illustration, not a screenshot: a diagram of reviews, one or a CSV, going to a local Mistral model that labels sentiment, topic and summary, shown as charts",
+    "Illustration: Orbact",
+  ),
+  buildMedicalNotes: photo(
+    "buildMedicalNotes",
+    "Illustration, not a screenshot: a diagram of notes, one or a CSV, going to a local LLaMA model that structures symptoms, diagnoses, medications and follow-up, exported as CSV or JSON",
+    "Illustration: Orbact",
+  ),
+  buildQuadBike: photo(
+    "buildQuadBike",
+    "Illustration, not a photo: a top-down line drawing of an electric quad bike with a Raspberry Pi on board and a camera's field of view for computer vision",
+    "Illustration: Orbact",
+  ),
+  buildRobotCar: photo(
+    "buildRobotCar",
+    "Illustration, not a photo: a top-down line drawing of a four-wheel robot car with four gear motors, an ESP32-S3 controller and a breadboard for sensors and LEDs",
+    "Illustration: Orbact",
+  ),
+  buildDrone: photo(
+    "buildDrone",
+    "Illustration, not a photo: a top-down line drawing of a four-rotor drone built around an ESP32-C board, with a camera module and its field of view",
+    "Illustration: Orbact",
+  ),
+  buildSmartHome: photo(
+    "buildSmartHome",
+    "Illustration, not a photo: a line drawing of a house with an Arduino inside running the home automation",
+    "Illustration: Orbact",
+  ),
   founder: {
     src: "/images/founder.webp",
     alt: "Portrait of Saad Toor, founder of Orbact, in black and white against a dark background",
