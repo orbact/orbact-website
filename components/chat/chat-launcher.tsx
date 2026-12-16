@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageSquareText, X } from "lucide-react";
 import { ui } from "@/lib/i18n";
@@ -9,20 +10,30 @@ import { cn } from "@/lib/utils";
 // The panel, its logic and Turnstile load on first open (DESIGN.md: chat is lazy on launcher click).
 const ChatPanel = dynamic(() => import("./chat-panel"), { ssr: false });
 
-/** Always-present launcher; also opened by the "orbact:open-chat" event (⌘K palette, home CTA). */
-export function ChatLauncher() {
+/**
+ * Floating launcher; also opened by the "orbact:open-chat" event (⌘K palette, home CTA, phone dock).
+ * When the assistant cannot answer here (available=false), the button is hidden and the event leads to /contact.
+ */
+export function ChatLauncher({ available = true }: { available?: boolean }) {
   const [open, setOpen] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const show = () => {
+      if (!available) {
+        router.push("/contact");
+        // The dock hides while the chat is open; no panel opens, so tell it once its own listener has run.
+        setTimeout(() => window.dispatchEvent(new CustomEvent("orbact:chat-closed")), 0);
+        return;
+      }
       setLoaded(true);
       setOpen(true);
     };
     window.addEventListener("orbact:open-chat", show);
     return () => window.removeEventListener("orbact:open-chat", show);
-  }, []);
+  }, [available, router]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -30,6 +41,8 @@ export function ChatLauncher() {
     // On phones this button is hidden (the dock's Ask opens the chat), so the dock takes focus back.
     window.dispatchEvent(new CustomEvent("orbact:chat-closed"));
   }, []);
+
+  if (!available) return null;
 
   return (
     <>

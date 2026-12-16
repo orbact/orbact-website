@@ -3,6 +3,7 @@ import { embed, stepCountIs, streamText, tool, type ModelMessage } from "ai";
 import { z } from "zod";
 import { chatModel, embeddingModel, embeddingOptions } from "@/lib/ai/model";
 import { referenceBlock, systemPrompt } from "@/lib/ai/prompt";
+import { FREE_TIER_BLOCKED } from "@/lib/ai/regions";
 import { getSiteSettings } from "@/lib/content";
 import { serverEnv } from "@/lib/env";
 import { ui } from "@/lib/i18n";
@@ -14,8 +15,6 @@ import { CHAT_MAX_TURNS, chatSchema } from "@/lib/validation/chat";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-// EU + EEA (IS, LI, NO), UK and Switzerland: Gemini's terms allow only paid keys for users there.
-const FREE_TIER_BLOCKED = new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "));
 
 type Reason = "offline" | "region" | "daily_limit" | "session_limit" | "error";
 /** The client maps the reason to a message (lib/i18n) and always offers the contact form. */
