@@ -5,7 +5,9 @@ import { ChevronDown, CircleCheck } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, SegmentedControl, Textarea } from "@/components/ui/field";
-import { BUDGET_RANGES, contactSchema, SERVICE_INTERESTS, type ContactInput } from "@/lib/validation/contact";
+import type { ContactInput } from "@/lib/validation/contact";
+import { contactClientSchema } from "@/lib/validation/contact-client";
+import { BUDGET_RANGES, SERVICE_INTERESTS } from "@/lib/validation/contact-options";
 import { cn } from "@/lib/utils";
 import { contactFormUi as t } from "./strings";
 import { TurnstileSlot } from "./turnstile-slot";
@@ -118,7 +120,7 @@ export function ContactForm({
     if (attempt.current?.body !== body) attempt.current = { key: crypto.randomUUID(), body };
     const payload: ContactInput = { ...fields, turnstileToken: token || undefined, idempotencyKey: attempt.current.key };
 
-    const parsed = contactSchema.safeParse(payload);
+    const parsed = contactClientSchema.safeParse(payload);
     if (!parsed.success) {
       const errs: Errors = {};
       for (const issue of parsed.error.issues) {

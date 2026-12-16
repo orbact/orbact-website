@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { email, honeypot, idempotencyKey, text, turnstileToken } from "./shared";
 
-export const SERVICE_INTERESTS = ["robotics", "agentic-ai", "ai-automation", "custom-ai-engineering", "not-sure"] as const;
-export const BUDGET_RANGES = ["undisclosed", "under-5k", "5k-15k", "15k-50k", "50k-plus"] as const;
+import { BUDGET_RANGES, SERVICE_INTERESTS } from "./contact-options";
+
+export { BUDGET_RANGES, SERVICE_INTERESTS };
 
 /** Contact form and discovery-call request (discoveryCall: true). Maps 1:1 to public.contact_submissions. */
 export const contactSchema = z.object({
