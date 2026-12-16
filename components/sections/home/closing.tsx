@@ -61,7 +61,7 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
     <section id="ways-to-work" className="section-y">
       <div className="container-site flex flex-col gap-12 md:gap-16">
         <SectionHeader title={copy.title} align="center" />
-        <ol id="ways-cards" className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-0">
+        <ol id="ways-cards" className="models-fan grid gap-4 md:grid-cols-3 lg:flex lg:gap-6">
           {copy.items.map((m, k) => {
             const lead = k === Math.round(mid);
             return (

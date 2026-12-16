@@ -5,7 +5,7 @@
  */
 @layer components {
   /* ── Hero (FIRST VIEWPORT): circuit field behind a centred headline; the console overhangs the fold ── */
-  .hero { position: relative; isolation: isolate; padding-bottom: clamp(88px, 10vw, 136px); }
+  .hero { position: relative; isolation: isolate; padding-bottom: clamp(56px, 6vw, 88px); }
   .hero-field {
     position: absolute;
     inset: 0 0 auto;
@@ -54,9 +54,6 @@
   /* Below 1024 there is no room beside the headline: the set floats as a loose, tilted cluster under it. */
   @media (max-width: 1023px) {
     .hero-pills[data-layout="cloud"] { row-gap: 12px; }
-    [data-layout="cloud"] > .hero-pill:nth-child(3n + 1) { rotate: -4deg; }
-    [data-layout="cloud"] > .hero-pill:nth-child(3n + 2) { rotate: 3deg; margin-top: 8px; }
-    [data-layout="cloud"] > .hero-pill:nth-child(3n) { rotate: -1.5deg; margin-top: -2px; }
   }
   @media (min-width: 768px) and (max-width: 1023px) { .hero-pills[data-layout="cloud"] { max-width: 34rem; } }
   /* More than ten pills: one tidy set under the headline, four per row from 768px. */
@@ -261,18 +258,18 @@ html[data-motion="full"] .hero-pill {
   animation-delay: calc(760ms + var(--i, 0) * 120ms), calc(1.4s + var(--i, 0) * 0.9s);
 }
 html[data-motion="full"] .hero-console { animation: card-rise 900ms var(--ease-editorial) 420ms both; }
-@keyframes pill-pop { from { opacity: 0; scale: 0.86; filter: blur(4px); } }
+@keyframes pill-pop { from { opacity: 0; scale: 0.86; } }
 @keyframes pill-drift { to { translate: 0 -6px; } }
-@keyframes card-rise { from { opacity: 0; translate: 0 24px; scale: 0.985; filter: blur(6px); } }
+@keyframes card-rise { from { opacity: 0; translate: 0 24px; scale: 0.985; } }
 
 /* Agent run: rows tick in once per view (restarted on re-entry or hover) and hold on "Awaiting approval". */
-html[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0; }
+html[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0.35; }
 html[data-motion="full"] .agent-log[data-play] :is(.log-row, .log-wait) {
   animation: log-in 520ms var(--ease-out) both;
   animation-delay: calc(200ms + var(--i) * 650ms);
 }
 html[data-motion="full"] .agent-log[data-play] .wait-dot::after { animation: ping 1.6s var(--ease-out) 3s infinite; }
-@keyframes log-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes log-in { from { opacity: 0.35; transform: translateY(6px); } }
 @keyframes ping {
   0% { opacity: 0.8; transform: scale(0.6); }
   100% { opacity: 0; transform: scale(1.6); }
@@ -326,7 +323,7 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
       cover calc(36vh + var(--i) / var(--n) * 34vh);
   }
 }
-@keyframes word-in { from { opacity: 0.5; } }
+@keyframes word-in { from { opacity: 0.8; } }
 
 /* ── Redesign sections (2026-11-28): statement chips, media reel, fanned facts, orange band ── */
 @layer components {
@@ -393,8 +390,8 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   @media (min-width: 768px) { .model-card { min-height: 20rem; } }
   @media (min-width: 1024px) {
     .models-fan { display: flex; justify-content: center; padding-block: 32px; }
-    .model-card { width: 21rem; margin-inline: -4px; rotate: var(--rot); translate: 0 var(--lift); }
-    .model-card:hover { z-index: 3; rotate: 0deg; translate: 0 -14px; }
+    .model-card { width: 21rem; }
+    .model-card:hover { translate: 0 -6px; }
   }
 
   .band-icon {

@@ -27,7 +27,7 @@ const prefillZone = (el: HTMLInputElement | null) => {
 };
 
 const selectCls = cn(
-  "h-12 w-full appearance-none rounded-field border border-line bg-paper-sunk pr-10 pl-4 text-body text-ink transition-colors duration-(--dur-hover)",
+  "h-12 w-full appearance-none rounded-field border border-line bg-paper-sunk pr-10 pl-4 text-small text-ink sm:text-body transition-colors duration-(--dur-hover)",
   "focus:bg-surface aria-invalid:border-accent-ink",
 );
 

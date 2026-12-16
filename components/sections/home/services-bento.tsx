@@ -66,7 +66,6 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
                     { x: 1310, y: 560, w: 690, h: 300, label: homeUi.sensor.boxes[1] },
                   ]}
                 />
-                <span className="illus absolute top-4 right-4 rounded-pill bg-ink/70 px-2.5 py-1.5">{homeUi.illustrative}</span>
               </div>
               <div className="px-4 pt-2 pb-4 md:px-6 md:pb-6 lg:px-8 lg:pb-8">
                 <TileText service={robotics} tone="ink" />

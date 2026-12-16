@@ -68,7 +68,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MotionProvider />
         <PageTransition />
         <Header />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main" tabIndex={-1} className="flex-1 overflow-x-clip focus:outline-none">
           {children}
         </main>
         <Footer />

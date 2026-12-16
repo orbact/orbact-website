@@ -105,7 +105,7 @@
   .nav-pill::before, .nav-pill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
   .nav-pill::before {
     z-index: -1;
-    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
     backdrop-filter: blur(16px); /* prefixes come from the build's browser targets */
     box-shadow: var(--shadow-1);
   }
@@ -275,12 +275,13 @@ main :is(img, video):not([data-color]) { filter: grayscale(1) contrast(1.06); }
   background: var(--color-accent);
 }
 html[data-motion="full"] .blur-in {
-  animation: blur-in 700ms var(--ease-editorial) both;
-  animation-delay: calc(120ms + var(--i, 0) * 70ms);
+  animation: blur-in 500ms var(--ease-editorial) both;
+  animation-delay: calc(60ms + var(--i, 0) * 40ms);
 }
 /* The bar follows its word: the home hero's mark has no --i and keeps the 520ms beat. */
-html[data-motion="full"] .hero-mark::before { animation: mark-wipe 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(240ms + var(--i, 4) * 70ms) both; }
-@keyframes blur-in { from { opacity: 0; translate: 0 10px; filter: blur(4px); } }
+html[data-motion="full"] .hero-mark::before { animation: mark-wipe 700ms cubic-bezier(0.65, 0, 0.35, 1) calc(160ms + var(--i, 4) * 40ms) both; }
+/* No filter: a blur on many small inline-block spans can leave a word soft after the animation ends. */
+@keyframes blur-in { from { opacity: 0; translate: 0 10px; } }
 @keyframes mark-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* ── Phones (<768) ── */
@@ -314,7 +315,7 @@ html[data-motion="full"] .hero-mark::before { animation: mark-wipe 700ms cubic-b
 .dock-icon { position: relative; display: grid; place-items: center; }
 .dock-dot { position: absolute; top: -3px; right: -6px; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--color-accent); }
 .dock-label { max-width: 100%; overflow: hidden; font-size: var(--text-caption); font-weight: 560; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
-.dock-ask { display: grid; width: 52px; height: 52px; margin-left: 2px; place-items: center; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-ink); }
+.dock-ask { display: grid; width: 52px; height: 52px; margin-left: 6px; place-items: center; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-ink); }
 @media (min-width: 768px) { .mobile-dock { display: none; } }
 html[data-motion="reduced"] .mobile-dock { transition: none; }
 

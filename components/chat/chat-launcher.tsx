@@ -45,7 +45,7 @@ export function ChatLauncher() {
         aria-expanded={open}
         aria-controls={loaded ? "orbact-chat" : undefined}
         className={cn(
-          "fixed right-4 bottom-4 z-95 flex h-12 items-center gap-2 rounded-pill bg-ink px-4 text-small font-[560] text-paper shadow-btn-ink transition-[scale] duration-(--dur-press) active:scale-[0.96] max-md:hidden md:right-6 md:bottom-6",
+          "fixed right-4 bottom-4 z-95 flex h-12 items-center gap-2 rounded-pill bg-accent px-4 text-small font-[560] text-ink shadow-btn-ink transition-[scale] duration-(--dur-press) active:scale-[0.96] max-md:hidden md:right-6 md:bottom-6",
         )}
       >
         {open ? <X className="size-5" aria-hidden /> : <MessageSquareText className="size-5" aria-hidden />}

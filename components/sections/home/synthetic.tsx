@@ -131,9 +131,6 @@ export function FlowGraph() {
         </span>
       ))}
       </div>
-      <p aria-hidden className="illus mt-2 text-right">
-        {homeUi.illustrative}
-      </p>
     </Play>
   );
 }

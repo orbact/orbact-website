@@ -101,7 +101,7 @@
   --dur-reveal: 700ms;
   --dur-hero: 1100ms;
 
-  --section-y: clamp(72px, 10vw, 140px);
+  --section-y: clamp(56px, 7vw, 104px);
   --gutter: clamp(20px, 4vw, 48px);
   --max-content: 1320px;
   --max-wide: 1520px;
