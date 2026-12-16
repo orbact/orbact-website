@@ -60,12 +60,15 @@ export function ContactForm({
   services,
   contactEmail,
   nextSteps,
+  bookingUrl,
 }: {
   defaultType?: EnquiryType;
   /** Labels for the CMS services, keyed by slug; "not-sure" is added here. */
   services: Partial<Record<ServiceValue, string>>;
   contactEmail: string;
   nextSteps: string[];
+  /** Optional booking page; shown in the discovery-call panel only when set. */
+  bookingUrl?: string;
 }) {
   const id = useId();
   const form = useRef<HTMLFormElement>(null);
@@ -302,6 +305,15 @@ export function ContactForm({
               className="bg-surface"
             />
           </Field>
+          {bookingUrl && (
+            <p className="text-caption text-graphite">
+              {t.bookingLead}{" "}
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer" className="text-accent-ink underline underline-offset-4">
+                {t.bookingLink}
+                <span className="sr-only"> {t.opensNewTab}</span>
+              </a>
+            </p>
+          )}
         </div>
       )}
 
