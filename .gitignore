@@ -9,6 +9,7 @@ build/
 dist/
 studio/dist/
 studio/.sanity/
+studio/seed/
 *.tsbuildinfo
 next-env.d.ts
 
