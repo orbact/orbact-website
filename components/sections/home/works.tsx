@@ -30,7 +30,7 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
               <article className="work-card relative flex h-full flex-col gap-5">
                 <div className="relative">
                   <ClipReveal className="work-media relative aspect-[16/10] rounded-card-sm bg-paper-sunk">
-                    <Img image={w.hero} sizes="(min-width: 1024px) 31vw, 84vw" className="object-cover" />
+                    <Img image={w.hero} sizes="(min-width: 1024px) 31vw, 84vw" className="object-cover" color />
                   </ClipReveal>
                   {w.status !== "client" && <Badge status={w.status} className="absolute top-3 left-3" />}
                 </div>

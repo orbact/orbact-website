@@ -259,7 +259,8 @@ html[data-motion="full"].js [data-clip][data-revealed] > * { transform: none; }
 }
 
 /* Every photo and video in the page body is monochrome, so the orange UI stays the only colour in a frame
-   (DESIGN.md Monochrome Footage Rule). A static filter, never animated; [data-color] opts an image out. */
+   (DESIGN.md Monochrome Footage Rule). A static filter, never animated; [data-color] opts an image out.
+   Works pictures (cards, home Selected work, a work's own page) opt out: they show in true colour (Saad, 2026-12-16). */
 main :is(img, video):not([data-color]) { filter: grayscale(1) contrast(1.06); }
 
 /* ── Title grammar (home hero and every inner-page H1): words resolve from blur in reading order and an orange bar

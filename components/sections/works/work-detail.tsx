@@ -56,7 +56,7 @@ export function WorkHeroMedia({ work }: { work: Work }) {
       <div className="media-enter relative aspect-4/3 overflow-hidden rounded-panel bg-ink sm:aspect-video lg:aspect-21/9">
         <div className="absolute inset-0">
           <Parallax speed={0.9} className="absolute inset-x-0 -inset-y-[8%]">
-            <SmartImage image={work.hero} fill priority sizes="100vw" className="object-cover" />
+            <SmartImage image={work.hero} fill priority sizes="100vw" className="object-cover" data-color="" />
           </Parallax>
         </div>
       </div>
@@ -242,7 +242,7 @@ export function WorkStory({ work }: { work: Work }) {
               <li key={img.src}>
                 <ClipReveal className="relative aspect-16/10 rounded-card">
                   <div className="absolute inset-0">
-                    <SmartImage image={img} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" />
+                    <SmartImage image={img} fill sizes="(min-width: 768px) 46vw, 100vw" className="object-cover" data-color="" />
                   </div>
                 </ClipReveal>
               </li>
@@ -259,7 +259,7 @@ function NeighbourCard({ work, dir }: { work: Work; dir: "previous" | "next" }) 
   return (
     <article className="stretched-host zoom-host lift-host group relative flex items-center gap-5 rounded-card bg-surface p-3 pr-6 shadow-2">
       <div className="zoom-media relative aspect-square w-24 shrink-0 overflow-hidden rounded-card-sm md:w-32">
-        <SmartImage image={work.hero} alt="" fill sizes="128px" className="object-cover" />
+        <SmartImage image={work.hero} alt="" fill sizes="128px" className="object-cover" data-color="" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <span className="flex items-center gap-2 text-caption text-graphite">

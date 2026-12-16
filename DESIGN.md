@@ -230,7 +230,7 @@ A greyscale world from pure white to pure black with a single neon-orange signal
 ### Named Rules
 **The One Signal Rule.** Orange is the only chroma on the page. It marks what is live, active, next or focused. It is a signal-sized area (bar, dot, segment, active row, one button), never a flat section wash, with one exception per page: the drenched "Tools we work with" band. Orange may also glow as a soft radial light behind a subject on black (the robotics slab) or faintly behind a page-hero headline (`--grad-hero`, 10%).
 
-**The Monochrome Footage Rule.** Every photo and video in `<main>` is graded by one global rule (`main :is(img, video)`: a static `grayscale(1) contrast(1.06)` filter, never animated; `[data-color]` opts out). If a frame shows a colour other than orange, it is wrong.
+**The Monochrome Footage Rule.** Every photo and video in `<main>` is graded by one global rule (`main :is(img, video)`: a static `grayscale(1) contrast(1.06)` filter, never animated; `[data-color]` opts out). If a frame shows a colour other than orange, it is wrong. **Exception (2026-12-16, founder's call):** Works pictures (Works cards, home Selected work, and a work's hero, gallery and previous/next cards) carry `data-color` and show in true colour.
 
 **The Small Orange Text Rule.** Orange text under 24px on paper or white uses Signal Orange, Ink Weight (#B84100). Full #FF5C00 text is for black surfaces and display sizes.
 
