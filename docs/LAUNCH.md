@@ -83,7 +83,7 @@ cover, run this instead:
 npm --prefix studio run import:builds:replace
 ```
 
-`--replace` overwrites the 12 build documents, including any Studio edits to
+`--replace` overwrites the 21 build documents, including any Studio edits to
 them. Then, in the Studio, give the three concept works a higher Order (for
 example 200) so the builds show first, or delete them.
 

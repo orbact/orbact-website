@@ -135,6 +135,52 @@ export const images = {
     "Illustration, not a photo: a line drawing of a house with an Arduino inside running the home automation",
     "Illustration: Orbact",
   ),
+  // Orbact automation agents: flow-diagram covers drawn from each project's README.
+  buildIntakeAgent: photo(
+    "buildIntakeAgent",
+    "Illustration, not a screenshot: a flow diagram of website form, hosted form and Gmail inquiries go through validation to a Gemini step that scores the lead, then to a branded reply draft, a Telegram alert and a Google Sheets CRM",
+    "Illustration: Orbact",
+  ),
+  buildRenewalQuote: photo(
+    "buildRenewalQuote",
+    "Illustration, not a screenshot: a flow diagram of a daily scan of renewals and quotes, an AI draft with compliance tripwires, a licensed person who approves, then sending and an audit log, with client replies sorted and a person alerted",
+    "Illustration: Orbact",
+  ),
+  buildAppointmentScheduler: photo(
+    "buildAppointmentScheduler",
+    "Illustration, not a screenshot: a flow diagram of a booking page or email request, a free/busy check on Google Calendar, the guest confirming a slot that is re-checked live, then the invite with Meet and reminders 24 hours and 1 hour before",
+    "Illustration: Orbact",
+  ),
+  buildReviewAgent: photo(
+    "buildReviewAgent",
+    "Illustration, not a screenshot: a flow diagram of a review pasted by the front desk into a sheet, Gemini drafting from stars and text only, a reply guard checked in code, staff approval, then copy and paste to the Google profile, with urgent reviews flagged",
+    "Illustration: Orbact",
+  ),
+  buildFollowUp: photo(
+    "buildFollowUp",
+    "Illustration, not a screenshot: a flow diagram of a quiet lead in a Sheets CRM, an AI email written from CRM facts, guardrails checked in code, sending in the lead's hours, and a reply watcher that stops the sequence on a reply, opt-out, bounce or booking",
+    "Illustration: Orbact",
+  ),
+  buildReceptionist: photo(
+    "buildReceptionist",
+    "Illustration, not a screenshot: a flow diagram of a caller reaching a Vapi voice agent, n8n routing each event to a Google Calendar booking, a message in Google Sheets or an emergency alert on Telegram, with transfer to the on-call tech",
+    "Illustration: Orbact",
+  ),
+  buildEmailResponder: photo(
+    "buildEmailResponder",
+    "Illustration, not a screenshot: a flow diagram of a new Gmail message going to a decision step that answers routine email, drafts the rest for a person or holds what should not be sent, all logged with a daily report",
+    "Illustration: Orbact",
+  ),
+  buildMissedCall: photo(
+    "buildMissedCall",
+    "Illustration, not a screenshot: a flow diagram of a caller reaching a Twilio number that rings the owner, a text in seconds when there is no answer, then a Gemini SMS assistant that books the estimate, escalates to the owner on Telegram and logs to a Sheets CRM",
+    "Illustration: Orbact",
+  ),
+  buildWhatsAppAgent: photo(
+    "buildWhatsAppAgent",
+    "Illustration, not a screenshot: a flow diagram of a WhatsApp text going to a support agent on Claude Haiku that replies in English or Urdu and logs the chat, using menu and FAQ data, saving orders and alerting a person on Slack, with a fallback reply if the AI errors",
+    "Illustration: Orbact",
+  ),
   founder: {
     src: "/images/founder.webp",
     alt: "Portrait of Saad Toor, founder of Orbact, in black and white against a dark background",
