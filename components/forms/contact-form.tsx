@@ -8,6 +8,7 @@ import { FieldError, Input, Label, SegmentedControl, Textarea } from "@/componen
 import type { ContactInput } from "@/lib/validation/contact";
 import { contactClientSchema } from "@/lib/validation/contact-client";
 import { BUDGET_RANGES, SERVICE_INTERESTS } from "@/lib/validation/contact-options";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { contactFormUi as t } from "./strings";
 import { TurnstileSlot } from "./turnstile-slot";
@@ -146,6 +147,7 @@ export function ContactForm({
       if (res.ok && data?.ok) {
         setReference(data.id ? data.id.slice(0, 8).toUpperCase() : null);
         attempt.current = null;
+        trackEvent("Contact sent", { type: discovery ? "discovery" : "message", service: fields.service || "unspecified" });
         setStatus("success");
         return;
       }

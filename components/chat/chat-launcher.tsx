@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MessageSquareText, X } from "lucide-react";
 import { ui } from "@/lib/i18n";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 // The panel, its logic and Turnstile load on first open (DESIGN.md: chat is lazy on launcher click).
@@ -30,6 +31,7 @@ export function ChatLauncher({ available = true }: { available?: boolean }) {
       }
       setLoaded(true);
       setOpen(true);
+      trackEvent("Chat opened");
     };
     window.addEventListener("orbact:open-chat", show);
     return () => window.removeEventListener("orbact:open-chat", show);
@@ -52,6 +54,7 @@ export function ChatLauncher({ available = true }: { available?: boolean }) {
         type="button"
         onClick={() => {
           setLoaded(true);
+          if (!open) trackEvent("Chat opened");
           setOpen((o) => !o);
         }}
         // Named by its visible text (WCAG 2.5.3, Label in Name); aria-expanded carries open/closed.
