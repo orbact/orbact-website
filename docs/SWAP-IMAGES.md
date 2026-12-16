@@ -44,16 +44,16 @@ import uploads.
 |---|---|---|
 | Research & Write Article Agent | `buildArticleAgent.jpg` | Real screenshot |
 | Autonomous robot pathfinding simulator | `buildPathfinding.jpg` | Real screenshot |
-| Multi-agent job application crew | `buildJobCrew.jpg` | Illustration |
+| Multi-agent job application crew | `buildJobCrew.jpg` | Placeholder (AI image) |
 | Multi-agent customer support | `buildSupport.jpg` | Illustration |
 | AI meeting notes generator | `buildMeetingNotes.jpg` | Illustration |
 | Code review assistant | `buildCodeReview.jpg` | Illustration |
 | Product review analyzer | `buildProductReviews.jpg` | Illustration |
 | Medical notes structuring assistant | `buildMedicalNotes.jpg` | Illustration |
-| Smart electric quad bike | `buildQuadBike.jpg` | Illustration |
-| ESP32 robot car | `buildRobotCar.jpg` | Illustration |
-| ESP32 camera drone | `buildDrone.jpg` | Illustration |
-| Smart home automation with Arduino | `buildSmartHome.jpg` | Illustration |
+| Smart electric quad bike | `buildQuadBike.jpg` | Placeholder (AI image) |
+| ESP32 robot car | `buildRobotCar.jpg` | Placeholder (AI image) |
+| ESP32 camera drone | `buildDrone.jpg` | Placeholder (AI image) |
+| Smart home automation with Arduino | `buildSmartHome.jpg` | Placeholder (AI image) |
 | AI intake agent | `buildIntakeAgent.jpg` | Illustration |
 | Renewal and quote follow-up agent | `buildRenewalQuote.jpg` | Illustration |
 | AI appointment scheduler | `buildAppointmentScheduler.jpg` | Illustration |

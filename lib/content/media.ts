@@ -87,8 +87,8 @@ export const images = {
   ),
   buildJobCrew: photo(
     "buildJobCrew",
-    "Illustration, not a screenshot: a diagram of the job application crew, where a job posting, resume, GitHub link and write-up feed a research, profiler, resume and interview agent that produce a tailored resume and interview prep",
-    "Illustration: Orbact",
+    "AI-generated placeholder image, not a screenshot of the build: four friendly robot agents gathered around a glowing resume, with job, company and chat cards floating around them",
+    "Placeholder image: AI-generated in Canva",
   ),
   buildSupport: photo(
     "buildSupport",
@@ -117,23 +117,23 @@ export const images = {
   ),
   buildQuadBike: photo(
     "buildQuadBike",
-    "Illustration, not a photo: a top-down line drawing of an electric quad bike with a Raspberry Pi on board and a camera's field of view for computer vision",
-    "Illustration: Orbact",
+    "AI-generated placeholder image, not a photo of the build: an off-road robot buggy with a single-board computer and a camera on top, kicking up dust in a desert at sunset",
+    "Placeholder image: AI-generated in Canva",
   ),
   buildRobotCar: photo(
     "buildRobotCar",
-    "Illustration, not a photo: a top-down line drawing of a four-wheel robot car with four gear motors, an ESP32-S3 controller and a breadboard for sensors and LEDs",
-    "Illustration: Orbact",
+    "AI-generated placeholder image, not a photo of the build: a four-wheel robot car with yellow gear motors, an ESP32 board and a breadboard with lit LEDs on a workbench",
+    "Placeholder image: AI-generated in Canva",
   ),
   buildDrone: photo(
     "buildDrone",
-    "Illustration, not a photo: a top-down line drawing of a four-rotor drone built around an ESP32-C board, with a camera module and its field of view",
-    "Illustration: Orbact",
+    "AI-generated placeholder image, not a photo of the build: a small four-rotor drone with a camera module flying over a city at dusk",
+    "Placeholder image: AI-generated in Canva",
   ),
   buildSmartHome: photo(
     "buildSmartHome",
-    "Illustration, not a photo: a line drawing of a house with an Arduino inside running the home automation",
-    "Illustration: Orbact",
+    "AI-generated placeholder image, not a photo of the build: a controller board on a living room wall at night, with glowing light, temperature and lock icons beside it",
+    "Placeholder image: AI-generated in Canva",
   ),
   // Orbact automation agents: flow-diagram covers drawn from each project's README.
   buildIntakeAgent: photo(
