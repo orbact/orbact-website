@@ -115,7 +115,7 @@ export const homePage: HomePage = {
 export const servicesPage: ServicesPage = {
   hero: {
     tag: "Services",
-    title: "Intelligence, engineered across software and the physical world.",
+    title: "Robots, AI agents and automation, engineered as one system.",
     lead: "Three core services designed as one system, on a foundation of custom AI engineering. Start with one layer and add the others as you grow.",
     video: videos.servicesHero,
   },
