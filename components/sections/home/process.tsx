@@ -1,5 +1,6 @@
 import { SectionHeader } from "@/components/ui/section-header";
 import type { HomePage, ProcessPhase } from "@/lib/content/types";
+import { InkGlow } from "./ink-glow";
 import { ProcessStage } from "./process-stage";
 import "./home.css";
 
@@ -10,7 +11,8 @@ export function Process({ copy, phases }: { copy: HomePage["process"]; phases: P
   const [ruleHead, ruleRest] = at > 0 ? [copy.rule.slice(0, at + 1), copy.rule.slice(at + 2)] : [copy.rule, ""];
 
   return (
-    <section id="process" tabIndex={-1} data-surface="ink" className="slab mt-(--section-y) focus:outline-none">
+    <section id="process" tabIndex={-1} data-surface="ink" className="slab isolate mt-(--section-y) focus:outline-none">
+      <InkGlow />
       <div className="container-site flex flex-col gap-12 py-(--section-y) max-md:gap-6 md:gap-16">
         <SectionHeader tone="ink" title={copy.title} intro={copy.intro} />
         <ProcessStage phases={phases} coda={{ head: ruleHead, rest: ruleRest }} />

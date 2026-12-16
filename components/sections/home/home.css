@@ -15,6 +15,19 @@
     mask-image: radial-gradient(58% 46% at 50% 36%, transparent 35%, black 90%), linear-gradient(black 55%, transparent);
     mask-composite: intersect;
   }
+  /* The automation loop, faint and monochrome, behind the field: clearest at the top edge, gone behind the headline
+     and before the console, so text contrast is unchanged. */
+  .hero-video {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    height: min(100svh, 1000px);
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.16;
+    mask-image: radial-gradient(56% 44% at 50% 38%, transparent 30%, black 88%), linear-gradient(black 30%, transparent 78%);
+    mask-composite: intersect;
+  }
   .hero-head { position: relative; }
   .hero-title { font-size: clamp(3rem, 12vw, var(--text-display-xl)); }
   @media (min-width: 768px) { .hero-title { font-size: var(--text-display-xl); } }
@@ -416,6 +429,84 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   }
 }
 @keyframes reel-grow { from { scale: 0.86; } }
+
+/* Robotics band (Home, between services and process): the robot photo with a computer-vision overlay. Photo and
+   overlay share one layer, scaled up 8% so it can drift ±3% inside a still frame as the band crosses the screen,
+   and the boxes stay on the hardware. The frame is the view-timeline subject because it clips (a scroll container
+   cannot drive its own children's view()). 2:1 from 1024px keeps the wrist and gripper in the crop. */
+@layer components {
+  .video-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    max-height: 80svh;
+    border-radius: var(--radius-panel);
+    background: var(--color-ink);
+    view-timeline: --video-band block;
+  }
+  @media (min-width: 768px) { .video-band { aspect-ratio: 16 / 9; } }
+  @media (min-width: 1024px) { .video-band { aspect-ratio: 2 / 1; } }
+  .video-band-media { scale: 1.08; }
+  .vision-scan, .vision-reticle { opacity: 0; }
+  .vision-reticle { translate: 1590px 720px; }
+}
+@supports (animation-timeline: view()) {
+  html[data-motion="full"] .video-band-media {
+    animation: band-pan linear both;
+    animation-timeline: --video-band;
+    animation-range: cover;
+  }
+}
+@keyframes band-pan {
+  from { translate: 0 -3%; }
+  to { translate: 0 3%; }
+}
+/* Scan line sweeps the frame; the reticle locks on the wrist, then the gripper; the status dot pulses. */
+html[data-motion="full"] .vision[data-play] .vision-scan { animation: vision-scan 4.8s linear infinite; }
+html[data-motion="full"] .vision[data-play] .vision-reticle { animation: vision-track 6s var(--ease-in-out) 1.2s infinite; }
+html[data-motion="full"] .video-band:has(.vision[data-play]) .vision-dot { animation: vision-dot 1.6s var(--ease-in-out) infinite alternate; }
+@keyframes vision-scan {
+  0% { translate: 0 0; opacity: 0; }
+  10%, 85% { opacity: 0.55; }
+  100% { translate: 0 1500px; opacity: 0; }
+}
+@keyframes vision-track {
+  0% { translate: 1590px 720px; opacity: 0; scale: 1.4; }
+  10%, 40% { translate: 1590px 720px; opacity: 1; scale: 1; }
+  55%, 85% { translate: 1620px 1095px; opacity: 1; scale: 1; }
+  100% { translate: 1620px 1095px; opacity: 0; scale: 1; }
+}
+@keyframes vision-dot { to { opacity: 0.3; } }
+
+/* Ink glow: one soft orange light per black section, drifting across it. The light is a sticky square, so inside a
+   tall slab (the pinned process stage) it stays in view; overflow: clip (not hidden) keeps sticky working. */
+@layer components {
+  .ink-glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: clip;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .ink-glow::before {
+    content: "";
+    position: sticky;
+    top: 0;
+    display: block;
+    width: min(90vw, 1100px);
+    aspect-ratio: 1;
+    margin-left: -20%;
+    margin-top: -12%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent);
+  }
+}
+html[data-motion="full"] .ink-glow[data-play]::before { animation: glow-drift 28s var(--ease-in-out) infinite alternate; }
+@keyframes glow-drift {
+  50% { translate: 45% 18%; }
+  to { translate: 90% 4%; }
+}
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
 @keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }
 

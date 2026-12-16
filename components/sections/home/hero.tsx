@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { MousePointerClick } from "lucide-react";
 import { CircuitField } from "@/components/motion/circuit-field";
 import { Button } from "@/components/ui/button";
+import { VideoLoop } from "@/components/ui/video-loop";
+import { videos } from "@/lib/content/media";
 import type { HomePage } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { OrbactConsole } from "./console/orbact-console";
@@ -23,6 +25,7 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
  * First viewport: a circuit field behind a centred headline whose words resolve from blur, an orange highlight behind
  * the second line, the CMS pills, then the Orbact Console overhanging the fold. Three pills float around the headline
  * from 1024px; four to ten float in two loose columns beside it, and below 1024 they float as a tilted cluster under it.
+ * Behind it all, the automation loop plays faintly, masked clear of the headline.
  */
 export function Hero({ hero }: { hero: HomePage["hero"] }) {
   const [first, second] = splitTitle(hero.title);
@@ -38,6 +41,12 @@ export function Hero({ hero }: { hero: HomePage["hero"] }) {
 
   return (
     <section className="hero">
+      {videos.automationLoop && (
+        // Soft ambient layer under the circuit field: the still poster first, the loop fades in once it plays.
+        <div aria-hidden className="hero-video">
+          <VideoLoop video={videos.automationLoop} priority sizes="100vw" className="size-full" />
+        </div>
+      )}
       <div className="hero-field">
         <CircuitField />
       </div>

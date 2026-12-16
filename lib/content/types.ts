@@ -17,8 +17,11 @@ export type ImageRef = {
 };
 
 export type VideoRef = {
-  /** Sources in priority order (webm first, mp4 fallback). */
-  sources: { src: string; type: "video/webm" | "video/mp4" }[];
+  /**
+   * Sources in priority order (webm first, mp4 fallback). A source with `media` is only picked where the query
+   * matches: phones get lighter files first.
+   */
+  sources: { src: string; type: "video/webm" | "video/mp4"; media?: string }[];
   poster: ImageRef;
   /** Accessible description of what the loop shows. */
   label: string;

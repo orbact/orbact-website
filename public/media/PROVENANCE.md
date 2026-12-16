@@ -12,6 +12,10 @@ Processing for every loop (`scratchpad/scripts/make_loop.sh`): audio dropped; cu
 | servicesHero.webm / servicesHero.mp4 / servicesHero-poster.avif | `videos.servicesHero` | https://www.pexels.com/video/dynamic-abstract-fiber-optic-lights-display-40058428/ | Nicola Narracci | Pexels License | 2026-11-27 | Source 1920×1080, 30 fps, 10.0 s (appears to be a CG render; Pexels does not label it AI-generated). Range 0–9.8 s, crossfade loop, 8.8 s. Grade: `eq=contrast=1.04:brightness=-0.02` to keep it dark under text. VP9 CRF 36: 2.29 MB; MP4: 1.91 MB; poster 1280×720, 42 KB | Stand-in: replace with real Orbact footage when available |
 | automationLoop.webm / automationLoop.mp4 / automationLoop-poster.avif | `videos.automationLoop` | https://www.pexels.com/video/vibrant-abstract-fiber-optic-lights-display-33717724/ | Pachon in Motion | Pexels License | 2026-11-27 | Source 3840×2160, 60 fps, 8.3 s (appears to be a CG render; Pexels does not label it AI-generated). Range 0–8.2 s, crossfade loop, 7.2 s. Grade: `eq=contrast=1.05:saturation=1.05`. VP9 CRF raised to 39 to stay under 2.5 MB: 2.15 MB; MP4: 2.14 MB; poster 1280×720, 52 KB | Stand-in: replace with real Orbact footage when available |
 
+### Phone versions (`*-sm.webm` / `*-sm.mp4`), added 2026-12-16
+
+Each loop also ships a lighter copy for screens under 768px (picked by `<source media>` in `lib/content/media.ts`): re-encoded from the files above, scaled to 640 wide (Lanczos) at 24 fps, VP9 CRF 42 (automation 47) and H.264 CRF 29 (automation 32). Sizes: automationLoop 550 KB / 458 KB, roboticsLoop 165 KB / 242 KB, servicesHero 604 KB / 496 KB, about a quarter of the full files. Same source, author and licence as the row above them.
+
 ## Considered and rejected
 
 - Mixkit clips (robot cells, server-room fibre, a dark CG circuit board): their pages carry the **Mixkit Restricted License**, which does not allow commercial use, so none were used. Mixkit's Free-licence circuit clips were too saturated green to pass the art direction.
