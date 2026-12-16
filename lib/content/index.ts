@@ -4,6 +4,7 @@ import { draftMode } from "next/headers";
 import { getDraftClient, publishedClient } from "../sanity/client";
 import * as q from "../sanity/queries";
 import { sanityTags } from "../sanity/tags";
+import { sendNotice } from "../notify/email";
 import * as seed from "./seed";
 import type {
   AboutPage,
@@ -36,6 +37,17 @@ async function isDraftMode(): Promise<boolean> {
   }
 }
 
+// At most one alert email per server instance per hour, so an outage does not flood the inbox.
+let lastAlert = 0;
+function alertFallback(label: string, reason: string) {
+  if (process.env.VERCEL_ENV !== "production" || Date.now() - lastAlert < 3_600_000) return;
+  lastAlert = Date.now();
+  void sendNotice({
+    subject: "Orbact site: CMS unreachable, showing built-in text",
+    text: `The site could not read "${label}" from Sanity and fell back to the built-in copy.\n\nReason: ${reason}\n\nCheck the Sanity project and its Vercel settings. Edits made in the Studio will not show until this is fixed.`,
+  });
+}
+
 /** Sanity result, or null when Sanity is unavailable, errors, or has no match. */
 async function fetchSanity<T>(label: string, query: string, tags: string[], params: QueryParams = {}): Promise<T | null> {
   if (!publishedClient) return null;
@@ -47,7 +59,9 @@ async function fetchSanity<T>(label: string, query: string, tags: string[], para
     return await publishedClient.fetch<T | null>(query, params, { cache: "force-cache", next: { tags, revalidate: 3600 } });
   } catch (error) {
     const reason = error instanceof Error ? error.message.slice(0, 160) : "unknown error";
+    // Stable prefix "[content] Sanity" for a Vercel log alert; email too when Resend is set (lib/notify/email.ts).
     console.error(`[content] Sanity ${label} fetch failed, using seed: ${reason}`);
+    alertFallback(label, reason);
     return null;
   }
 }
