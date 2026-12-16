@@ -374,29 +374,65 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   @media (max-width: 767px) { .band-icon { display: none; } }
 }
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
-/* Tool logos: bare marks, no disc, at full brand colour. A tight dark shadow (no glow, no outline) lifts them off the
-   orange and keeps edges crisp. Each one lifts, tilts and grows on its own when hovered, and shows its name. */
-.band-logo {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
-  transition: transform var(--dur-ui) var(--ease-out), filter var(--dur-ui) var(--ease-out);
+/* Tools we work with: an orbit around the Orbact mark on the black panel. Rings turn in alternate directions while
+   each logo counter-turns to stay upright; sizes follow the orbit's width (container units). No glow, no outlines. */
+.orbit { container-type: inline-size; }
+.orbit-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--r) * 2cqi);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid var(--color-ink-line);
+  border-radius: 50%;
 }
-.band-logo svg { shape-rendering: geometricPrecision; }
-.band-logo::after {
+.orbit-line:first-child { border-color: color-mix(in srgb, var(--color-accent) 45%, transparent); border-style: dashed; }
+.orbit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 20cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 1.6cqi color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+.orbit-ring { position: absolute; inset: 0; pointer-events: none; }
+.orbit-pos {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(22px, 7.4cqi, 44px);
+  aspect-ratio: 1;
+  margin: calc(clamp(22px, 7.4cqi, 44px) / -2) 0 0 calc(clamp(22px, 7.4cqi, 44px) / -2);
+  transform: rotate(var(--a)) translateX(calc(var(--r) * 1cqi)) rotate(calc(var(--a) * -1));
+  pointer-events: auto;
+  transition: opacity var(--dur-ui) var(--ease-out);
+}
+.orbit-pos:hover, .orbit-pos[data-hit] { z-index: 2; }
+.orbit-pos[data-dim] { opacity: 0.22; }
+.orbit-upright, .orbit-tool { display: grid; place-items: center; width: 100%; height: 100%; }
+.orbit-tool {
+  position: relative;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+.orbit-tool svg { shape-rendering: geometricPrecision; }
+.orbit-word { font-size: clamp(10px, 2.4cqi, 13px); font-weight: 600; letter-spacing: -0.01em; color: var(--color-surface); white-space: nowrap; }
+.orbit-tool::after {
   content: attr(data-name);
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   left: 50%;
   translate: -50% 4px;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background: var(--color-ink);
-  color: var(--color-surface);
+  background: var(--color-accent);
+  color: var(--color-ink);
   font-size: 12px;
   line-height: 18px;
   white-space: nowrap;
@@ -404,11 +440,18 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
   pointer-events: none;
   transition: opacity var(--dur-hover) var(--ease-out), translate var(--dur-hover) var(--ease-out);
 }
+.orbit-pos[data-hit] .orbit-tool { transform: translateY(-6px) scale(1.3); }
+.orbit-pos[data-hit] .orbit-tool::after { opacity: 1; translate: -50% 0; }
 @media (hover: hover) {
-  .band-logo:hover { transform: translateY(-8px) rotate(-10deg) scale(1.25); filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35)) drop-shadow(0 10px 12px rgb(0 0 0 / 0.22)); }
-  .band-logo:hover::after { opacity: 1; translate: -50% 0; }
+  .orbit-pos:hover .orbit-tool { transform: translateY(-6px) rotate(-8deg) scale(1.3); }
 }
-
+html[data-motion="full"] .orbit-ring { animation: orbit-spin var(--dur) linear infinite; }
+html[data-motion="full"] .orbit-ring[data-reverse] { animation-direction: reverse; }
+html[data-motion="full"] .orbit-upright { animation: orbit-spin var(--dur) linear infinite reverse; }
+html[data-motion="full"] .orbit-ring[data-reverse] .orbit-upright { animation-direction: normal; }
+/* Hold still while someone is pointing at a tool or the orbit is off screen, so names can be read. */
+.orbit:is([data-active], [data-offscreen]) :is(.orbit-ring, .orbit-upright) { animation-play-state: paused; }
+@keyframes orbit-spin { to { rotate: 360deg; } }
 @keyframes band-drift { to { translate: 0 -14px; rotate: 6deg; } }
 
 /* Statement deck: three photo cards fanned above the sentence; under full motion they burst open as it scrolls in. */

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import type { ToolLogo } from "@/lib/content/tool-logos";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,11 +13,8 @@ export function Marquee({
   duration = 40,
   className,
   itemClassName,
-  logos,
 }: {
   items: string[];
-  /** Optional marks shown before matching item names, in their own brand colours. */
-  logos?: Record<string, ToolLogo>;
   reverse?: boolean;
   /** Seconds per loop. */
   duration?: number;
@@ -35,7 +31,7 @@ export function Marquee({
     return () => io.disconnect();
   }, []);
 
-  const li = cn(logos && "inline-flex items-center gap-[0.4em]", "face-h3 text-h3 text-graphite xl:text-mute transition-colors duration-(--dur-hover) hover:text-ink", itemClassName);
+  const li = cn("face-h3 text-h3 text-graphite xl:text-mute transition-colors duration-(--dur-hover) hover:text-ink", itemClassName);
   return (
     <div
       ref={ref}
@@ -46,7 +42,6 @@ export function Marquee({
       <ul className="marquee-track">
         {items.map((item) => (
           <li key={item} className={li}>
-            <ItemMark logo={logos?.[item]} />
             {item}
           </li>
         ))}
@@ -54,26 +49,10 @@ export function Marquee({
       <ul className="marquee-track" aria-hidden="true">
         {items.map((item) => (
           <li key={item} className={li}>
-            <ItemMark logo={logos?.[item]} />
             {item}
           </li>
         ))}
       </ul>
     </div>
-  );
-}
-
-function ItemMark({ logo }: { logo?: ToolLogo }) {
-  if (!logo) return null;
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-      className="logo-edge size-[0.78em] shrink-0 fill-current"
-      style={{ color: logo.hex }}
-    >
-      <path d={logo.path} />
-    </svg>
   );
 }
