@@ -32,7 +32,7 @@ export function WorkCard({
   const media = (priority: boolean) => (
     <>
       <div className="absolute inset-0">
-        <SmartImage image={work.hero} fill priority={priority} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+        <SmartImage image={work.hero} fill priority={priority} sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" data-color="" />
       </div>
       {/* Fine pointers: the build's system outline slides up over the picture on hover or keyboard focus (inner.css). */}
       <div aria-hidden className="work-spec absolute inset-x-2 bottom-2 z-2 rounded-card-sm bg-ink p-4 text-paper shadow-ink-card">
