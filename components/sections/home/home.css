@@ -374,15 +374,17 @@ html .work-card .work-media img { transition: transform 600ms var(--ease-out); }
   @media (max-width: 767px) { .band-icon { display: none; } }
 }
 html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in-out infinite alternate; }
-/* Tool logos: bare marks, no disc. Each one lifts, tilts and grows on its own when hovered, and shows its name. */
+/* Tool logos: bare marks, no disc, at full brand colour. A thin white edge (stacked drop-shadows) keeps dark and
+   mid-tone marks crisp against the orange. Each one lifts, tilts and grows on its own when hovered, and shows its name. */
 .band-logo {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
+  --edge: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff) drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
   background: none;
   box-shadow: none;
   border-radius: 0;
-  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.18));
+  filter: var(--edge) drop-shadow(0 0 10px rgb(255 255 255 / 0.55));
   transition: transform var(--dur-ui) var(--ease-out), filter var(--dur-ui) var(--ease-out);
 }
 .band-logo::after {
@@ -403,7 +405,7 @@ html[data-motion="full"] .band-icon { animation: band-drift var(--d, 7s) ease-in
   transition: opacity var(--dur-hover) var(--ease-out), translate var(--dur-hover) var(--ease-out);
 }
 @media (hover: hover) {
-  .band-logo:hover { transform: translateY(-8px) rotate(-10deg) scale(1.25); filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.28)); }
+  .band-logo:hover { transform: translateY(-8px) rotate(-10deg) scale(1.25); filter: var(--edge) drop-shadow(0 0 16px rgb(255 255 255 / 0.8)); }
   .band-logo:hover::after { opacity: 1; translate: -50% 0; }
 }
 
