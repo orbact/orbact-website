@@ -17,11 +17,11 @@ export async function Header() {
       <nav aria-label={ui.nav.label} className="nav-pill">
         <div className="flex h-14 items-center justify-between gap-2 pr-2 pl-4 md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link href="/" aria-label={ui.nav.home} className="group flex items-center justify-self-start rounded-pill">
-            {/* The ring turns 45° clockwise on hover or keyboard focus; reduced motion makes the turn instant. */}
+            {/* The ring turns 70° clockwise on hover or keyboard focus; reduced motion makes the turn instant. */}
             <Logo
               size={26}
               wordmarkClassName="nav-wordmark"
-              markClassName="transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover:rotate-45 group-focus-visible:rotate-45"
+              markClassName="transition-transform duration-(--dur-ui) ease-(--ease-out) group-hover:rotate-[70deg] group-focus-visible:rotate-[70deg]"
             />
           </Link>
           <NavLinks links={nav} className="hidden md:flex" />

@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { Bot, BrainCircuit, CircuitBoard, Cpu, FlaskConical, Radar, ScanSearch, Workflow, Wrench } from "lucide-react";
 import { CircuitField } from "@/components/motion/circuit-field";
-import { BandParallax } from "@/components/motion/band-parallax";
 import { Button } from "@/components/ui/button";
 import { FaqList } from "@/components/ui/faq-list";
 import { Marquee } from "@/components/ui/marquee";
@@ -24,15 +23,15 @@ const BAND_ICONS = [
   { Icon: CircuitBoard, x: 64, y: 80, d: "6.8s" },
 ];
 
-// Tool marks floating in the same corners when the band lists tools, each on a white disc in its own brand colour.
-// depth sets how far each disc follows the pointer.
+// Tool logos floating bare in the same corners when the band lists tools, in their own brand colours.
+// Picked for colours that read on the orange band (n8n's pink and Hugging Face's yellow don't).
 const LOGO_DISCS = [
-  { name: "ROS 2", x: 66, y: 18, d: "6.5s", depth: 0.6 },
-  { name: "Python", x: 80, y: 26, d: "7.5s", depth: 1 },
-  { name: "Raspberry Pi", x: 93, y: 16, d: "7s", depth: 0.8 },
-  { name: "n8n", x: 93, y: 76, d: "6s", depth: 0.7 },
-  { name: "OpenCV", x: 79, y: 84, d: "8s", depth: 1 },
-  { name: "Arduino", x: 64, y: 80, d: "6.8s", depth: 0.5 },
+  { name: "ROS 2", x: 66, y: 18, d: "6.5s" },
+  { name: "Python", x: 80, y: 26, d: "7.5s" },
+  { name: "Raspberry Pi", x: 93, y: 16, d: "7s" },
+  { name: "TypeScript", x: 93, y: 76, d: "6s" },
+  { name: "OpenCV", x: 79, y: 84, d: "8s" },
+  { name: "Arduino", x: 64, y: 80, d: "6.8s" },
 ];
 
 /** Tools we work with, on the one drenched orange band: names with their marks, two rows in opposite directions. */
@@ -51,16 +50,15 @@ export function Ecosystem({ copy, id = "ecosystem", logos = false }: { copy: Hom
       <div className="relative isolate overflow-hidden rounded-panel bg-accent text-ink">
         {logos ? (
           <>
-            <BandParallax />
-            {discs.map(({ name, logo, x, y, d, depth }) => (
+            {discs.map(({ name, logo, x, y, d }) => (
               <span
                 key={name}
                 aria-hidden
                 className="band-icon band-logo"
                 data-name={logo.title}
-                style={{ left: `${x}%`, top: `${y}%`, "--d": d, "--depth": depth, color: logo.hex } as CSSProperties}
+                style={{ left: `${x}%`, top: `${y}%`, "--d": d, color: logo.hex } as CSSProperties}
               >
-                <svg viewBox="0 0 24 24" className="size-7 fill-current" focusable="false">
+                <svg viewBox="0 0 24 24" className="size-full fill-current" focusable="false">
                   <path d={logo.path} />
                 </svg>
               </span>
