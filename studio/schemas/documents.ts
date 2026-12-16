@@ -94,7 +94,6 @@ export const homePage = defineType({
       str("body", "Text", { required: true, rows: 3, max: 400 }),
       items("points", "Safety points", "titledText", { min: 1, description: "Keep these safety-first. Don't claim delivered robotics projects." }),
       field("image", "Image", "imageRef", { required: true }),
-      field("video", "Video loop", "videoRef"),
       field("cta", "Link", "link", { required: true }),
     ]),
     section("works", "Selected work intro", [tag(), heading(), str("intro", "Intro", { required: true, rows: 2, max: 240 })]),

@@ -25,7 +25,7 @@ export const homePageQuery = `*[_id == "homePage"][0]{
   statement{ quote, body },
   services{ tag, title, intro, foundationNote },
   process{ tag, title, intro, rule },
-  robotics{ tag, title, body, "points": coalesce(points[]${PRINCIPLE}, []), "image": image${IMAGE}, "video": video${VIDEO}, "cta": cta${LINK} },
+  robotics{ tag, title, body, "points": coalesce(points[]${PRINCIPLE}, []), "image": image${IMAGE}, "cta": cta${LINK} },
   works{ tag, title, intro },
   ecosystem{ tag, title, caption, "rows": coalesce(rows[].items, []) },
   models{ title, "items": coalesce(items[]${PRINCIPLE}, []) },

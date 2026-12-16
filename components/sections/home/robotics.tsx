@@ -9,8 +9,8 @@ import { SensorBoxes } from "./synthetic";
 
 /**
  * Robotics: the ink slab with the page's orange field. Two layers: the CMS hardware photo, full bleed at parallax
- * 0.85 and graded to monochrome, with its detection boxes; and the sensor UI card at 1.12. The section's loop plays
- * in the media reel instead, so this frame always shows the robot the sensor card reports on.
+ * 0.85 and graded to monochrome, with its detection boxes; and the sensor UI card at 1.12. It stays a still photo,
+ * so this frame always shows the robot the sensor card reports on.
  */
 export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
   const t = homeUi.sensor;

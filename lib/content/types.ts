@@ -111,7 +111,6 @@ export type HomePage = {
     body: string;
     points: Principle[];
     image: ImageRef;
-    video?: VideoRef;
     cta: Link;
   };
   works: { tag: string; title: string; intro: string };

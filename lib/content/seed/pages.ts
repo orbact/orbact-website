@@ -50,7 +50,6 @@ export const homePage: HomePage = {
       },
     ],
     image: images.roboticsArm,
-    video: videos.roboticsLoop,
     cta: { label: "Explore robotics", href: "/services#robotics" },
   },
   works: {
