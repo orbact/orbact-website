@@ -10,13 +10,15 @@ type LogoProps = {
   className?: string;
   /** Class for the wordmark text, e.g. to fade it when the nav compacts. */
   wordmarkClassName?: string;
+  /** Class for the ring mark alone, e.g. to turn it on hover. */
+  markClassName?: string;
 };
 
 /** Ink on light, paper on dark: colour comes from currentColor. The accessible name is always "Orbact". */
-export function Logo({ variant = "lockup", size = 28, className, wordmarkClassName }: LogoProps) {
+export function Logo({ variant = "lockup", size = 28, className, wordmarkClassName, markClassName }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-[0.32em]", className)} style={{ fontSize: size * 0.78 }}>
-      <svg viewBox="0 0 200 200" width={size} height={size} aria-hidden="true" focusable="false" className="shrink-0">
+      <svg viewBox="0 0 200 200" width={size} height={size} aria-hidden="true" focusable="false" className={cn("shrink-0", markClassName)}>
         <path d={RING_PATH} fill="currentColor" />
       </svg>
       {variant === "lockup" ? (
