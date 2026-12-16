@@ -17,7 +17,7 @@ export function Marquee({
   logos,
 }: {
   items: string[];
-  /** Optional marks shown before matching item names, drawn in the text colour. */
+  /** Optional marks shown before matching item names, in their own brand colours. */
   logos?: Record<string, ToolLogo>;
   reverse?: boolean;
   /** Seconds per loop. */
@@ -66,7 +66,13 @@ export function Marquee({
 function ItemMark({ logo }: { logo?: ToolLogo }) {
   if (!logo) return null;
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" className="size-[0.78em] shrink-0 fill-current">
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      className="logo-edge size-[0.78em] shrink-0 fill-current"
+      style={{ color: logo.hex }}
+    >
       <path d={logo.path} />
     </svg>
   );

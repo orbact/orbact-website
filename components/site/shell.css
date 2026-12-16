@@ -513,3 +513,8 @@ html[data-motion="reduced"] .mobile-dock { transition: none; }
   .out-row > :first-child li { font-size: var(--text-small); }
   .out-row aside { height: 100%; }
 }
+
+/* Brand marks on coloured bands: a thin white edge keeps dark brand colours readable (Ecosystem rows). */
+.logo-edge {
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
