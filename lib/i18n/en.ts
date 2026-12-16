@@ -133,6 +133,7 @@ export const en = {
   badge: {
     concept: "Concept",
     sample: "Sample",
+    build: "Orbact build",
     client: "Client",
   },
   social: {

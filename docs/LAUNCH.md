@@ -39,16 +39,43 @@ Create a free Turnstile widget for the domain, then set:
 
 Until both are set, forms work but are not bot-checked.
 
-## 4. Sanity CMS
+## 4. Sanity CMS (free plan, already set up)
 
-- `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET` (`production`)
-- `SANITY_API_READ_TOKEN`: a **Viewer** token from sanity.io/manage
-- `SANITY_REVALIDATE_SECRET`: a random string of 32+ characters, also used in
-  the Sanity webhook that points at `/api/revalidate`
-- `NEXT_PUBLIC_SANITY_STUDIO_URL`: where the Studio is deployed
+The Studio is deployed at https://orbact.sanity.studio (project `dfuo0zr3`,
+dataset `production`), and the publish webhook points at `/api/revalidate`.
+Left to check in Vercel → orbact-website → Settings → Environment Variables,
+for **both Production and Preview**:
 
-Then redeploy the Studio (`studio/`) so it has the current schema, and
-delete the unused Editor token that docs/SECURITY.md flags.
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` (`dfuo0zr3`), `NEXT_PUBLIC_SANITY_DATASET` (`production`)
+- `SANITY_API_READ_TOKEN`: a **Viewer** token, marked Sensitive
+- `SANITY_REVALIDATE_SECRET`: the same value as in the Sanity webhook
+- `NEXT_PUBLIC_SANITY_STUDIO_URL`: `https://orbact.sanity.studio`
+
+Then delete `SANITY_API_WRITE_TOKEN` (the unused Editor token that
+docs/SECURITY.md flags).
+
+After merging a change to `studio/schemas`, redeploy the Studio from your
+machine: `npm --prefix studio run deploy`.
+
+When Sanity is connected, its documents win over the seed in
+`lib/content/seed`. Copy changed in the seed (for example the services
+headline or the works intro) has to be changed in the Studio too, and new
+works have to be added there.
+
+To add the Orbact builds (after the Studio redeploy, so it knows the
+"Orbact build" status):
+
+```bash
+cd studio
+npx sanity dataset import seed/orbact-builds.ndjson production --missing
+```
+
+`--missing` only adds documents that don't exist yet, so nothing you edited
+in the Studio is overwritten. The image paths in the file point at
+`D:/Work/Orbact/Website/V2`; if your copy of the repo is somewhere else, run
+`node scripts/sanity-seed.mjs` first and rebuild the file. Then, in the
+Studio, give the three concept works a higher Order (for example 200) so the
+builds show first, or delete them.
 
 ## 5. Ask Orbact assistant
 

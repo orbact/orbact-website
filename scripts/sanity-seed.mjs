@@ -1,4 +1,5 @@
-// Converts the local seed (lib/content/seed) into studio/seed/production.ndjson for `sanity dataset import`.
+// Converts the local seed (lib/content/seed) into studio/seed/production.ndjson (everything) and
+// studio/seed/orbact-builds.ndjson (Orbact build works only) for `sanity dataset import`.
 // Deterministic: fixed _ids (singletons use their type name), index-based _keys, no timestamps.
 // Local images and videos become `_sanityAsset: "image@file://…"` so the import uploads them (paths are
 // absolute, so regenerate on the machine that runs the import).
@@ -103,7 +104,7 @@ const ids = docs.map((d) => d._id);
 assert.equal(new Set(ids).size, ids.length, "Duplicate _id in seed");
 assert.equal(docs.length, 6 + seed.services.length + seed.processPhases.length + seed.faqs.length + seed.works.length + seed.legalPages.length);
 for (const d of docs) assert.match(d._type, /^[a-zA-Z]+$/, `Bad _type on ${d._id}`);
-assert.ok(seed.works.every((w) => w.status !== "client"), "Seeded works must be concept or sample");
+assert.ok(seed.works.every((w) => w.status !== "client"), "Seeded works must be concept, sample or Orbact build");
 assert.ok(seed.legalPages.every((l) => l.approved === false), "Seeded legal pages must be unapproved drafts");
 const json = JSON.stringify(docs);
 assert.ok(!json.includes('"_type":"undefined"') && !/"_key":"k\d+","_key"/.test(json));
@@ -112,3 +113,8 @@ const out = join(root, "studio/seed/production.ndjson");
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, `${docs.map((d) => JSON.stringify(d)).join("\n")}\n`);
 console.log(`Wrote ${docs.length} documents to studio/seed/production.ndjson`);
+
+// Orbact builds only, for `sanity dataset import … --missing` into a dataset that already has content.
+const builds = docs.filter((d) => d._type === "work" && d.status === "build");
+writeFileSync(join(root, "studio/seed/orbact-builds.ndjson"), `${builds.map((d) => JSON.stringify(d)).join("\n")}\n`);
+console.log(`Wrote ${builds.length} documents to studio/seed/orbact-builds.ndjson`);

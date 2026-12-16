@@ -239,7 +239,9 @@ export async function getKnowledgeDocs(): Promise<KnowledgeDoc[]> {
       text: [
         w.status === "client"
           ? "Client project."
-          : `This is a ${w.status} build: an illustrative example, not a delivered client project.`,
+          : w.status === "build"
+            ? "This is an Orbact build: a system Orbact built itself, not a delivered client project."
+            : `This is a ${w.status} build: an illustrative example, not a delivered client project.`,
         text(w),
       ].join("\n"),
     })),

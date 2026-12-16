@@ -51,6 +51,7 @@ export const pagesUi = {
     banner: {
       concept: "Concept build: an illustrative example of how we'd approach this, not a delivered client project.",
       sample: "Sample build: a demonstration system, not a delivered client project.",
+      build: "Orbact build: a system we built ourselves, not a delivered client project.",
     },
     back: "All work",
     sections: {

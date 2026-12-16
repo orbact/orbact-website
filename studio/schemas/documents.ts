@@ -294,6 +294,16 @@ export const faq = defineType({
 
 const paragraphs = (name: string, title: string, description?: string) => strList(name, title, { required: true, rows: 3, description });
 
+// Orbact builds may leave a case-study section empty until it is documented; the page then skips it.
+const buildOptional = (name: string, title: string, description?: string) =>
+  defineField({
+    ...strList(name, title, { rows: 3, description }),
+    validation: (r) =>
+      r.custom((v: unknown, ctx) =>
+        (ctx.document as { status?: string } | undefined)?.status === "build" || (Array.isArray(v) && v.length > 0) ? true : "Required",
+      ),
+  });
+
 export const work = defineType({
   name: "work",
   title: "Work",
@@ -311,11 +321,13 @@ export const work = defineType({
       title: "Status",
       type: "string",
       group: "card",
-      description: "Concept and Sample entries carry a badge and a banner. Use Client only for real, delivered work the client agreed to show.",
+      description:
+        "Concept, Sample and Orbact build entries carry a badge and a banner. Orbact build is a real system Orbact built itself. Use Client only for real, delivered work the client agreed to show.",
       options: {
         list: [
           { title: "Concept", value: "concept" },
           { title: "Sample", value: "sample" },
+          { title: "Orbact build", value: "build" },
           { title: "Client", value: "client" },
         ],
         layout: "radio",
@@ -338,11 +350,11 @@ export const work = defineType({
     { ...str("year", "Year", { max: 4 }), group: "card" },
     { ...field("hero", "Hero image", "imageRef", { required: true }), group: "card" },
     defineField({ name: "gallery", title: "Gallery", type: "array", group: "story", of: [defineArrayMember({ type: "imageRef" })] }),
-    { ...paragraphs("challenge", "Challenge"), group: "story" },
-    { ...paragraphs("approach", "Approach"), group: "story" },
+    { ...buildOptional("challenge", "Challenge"), group: "story" },
+    { ...buildOptional("approach", "Approach"), group: "story" },
     { ...paragraphs("system", "System", "What was built, part by part."), group: "story" },
-    { ...paragraphs("checkpoints", "Human checkpoints", "Where a person approves, overrides or takes over."), group: "story" },
-    { ...paragraphs("outcome", "Outcome", "Qualitative for concept and sample work. No numbers you can't evidence."), group: "story" },
+    { ...buildOptional("checkpoints", "Human checkpoints", "Where a person approves, overrides or takes over."), group: "story" },
+    { ...buildOptional("outcome", "Outcome", "Qualitative for concept and sample work. No numbers you can't evidence."), group: "story" },
     { ...seo, group: "seo" },
     defineField({ name: "order", title: "Order", type: "number", group: "card", description: "Lower numbers show first.", initialValue: 100 }),
     language,

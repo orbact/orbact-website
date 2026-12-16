@@ -54,9 +54,9 @@ export const homePage: HomePage = {
   },
   works: {
     tag: "Selected work",
-    title: "How we'd build it.",
+    title: "What we've built.",
     intro:
-      "Early concept and sample builds while our client portfolio grows. Each one marks where a person stays in charge.",
+      "Systems we've built ourselves, plus a few concept builds, while our client portfolio grows. Each one is labelled.",
   },
   ecosystem: {
     tag: "Ecosystem",

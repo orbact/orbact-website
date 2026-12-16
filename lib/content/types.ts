@@ -73,7 +73,8 @@ export type ProcessPhase = { index: number; title: string; body: string; deliver
 export type FaqPlacement = "home" | "services" | "contact";
 export type Faq = { question: string; answer: string; placements: FaqPlacement[] };
 
-export type WorkStatus = "concept" | "sample" | "client";
+/** build: an Orbact in-house build (real, not client work). */
+export type WorkStatus = "concept" | "sample" | "build" | "client";
 
 export type Work = {
   slug: string;

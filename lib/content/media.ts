@@ -74,6 +74,18 @@ export const images = {
     "Curving roller conveyors carrying parcels through a multi-level automated sorting centre",
     "Photo: Hyundai Motor Group / Unsplash",
   ),
+  // Orbact builds: real screenshots framed on black, and one plain placeholder until photos arrive.
+  buildArticleAgent: photo(
+    "buildArticleAgent",
+    "Screenshot of the Research & Write Article Agent app: a topic box, a Generate Article button and a finished article below",
+    "Screenshot: Orbact",
+  ),
+  buildPathfinding: photo(
+    "buildPathfinding",
+    "Screenshot of the Robot Pathfinding Simulator: a grid with a wall of obstacles and the robot's path drawn around them",
+    "Screenshot: Orbact",
+  ),
+  buildPlaceholder: photo("buildPlaceholder", "Placeholder: a black panel reading Visual coming soon", "Orbact"),
   founder: {
     src: "/images/founder.webp",
     alt: "Portrait of Saad Toor, founder of Orbact, in black and white against a dark background",

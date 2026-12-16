@@ -231,7 +231,7 @@ Marketplace integrations may inject differently named variables. Map them in `li
 
 ## Content and claims rules
 
-- Never invent clients, testimonials, metrics, logos, awards or trust badges. Seeded Works are labelled **Concept** or **Sample** on the card and the page.
+- Never invent clients, testimonials, metrics, logos, awards or trust badges. Seeded Works are labelled **Concept**, **Sample** or **Orbact build** on the card and the page. "Orbact build" is only for real systems Orbact built itself (never client work); its case study lists only documented facts and may leave sections empty.
 - No guaranteed savings, no "fully autonomous", no "replaces humans". Always emphasise supervised autonomy, and say results are measured per project.
 - List tools as "tools we work with". Show tool names as text, never vendor logos.
 - Placeholders that need real content are marked `TODO(content)` in the CMS and are not published.

@@ -337,7 +337,7 @@ Pills that press. The primary carries the decision; the secondary is the quiet a
 - **Status pill:** white pill with card lift, label type, and an 8px orange dot. In the hero, three float around the headline at slight rotations (≥1024px) and wrap centred below it on smaller screens.
 - **Statement chip:** an inline pill inside display text (1.1em × 0.82em), black with an orange icon, or orange with a black icon.
 - **Deliverable chips:** small pills on raised black inside process cards.
-- **Work badge:** black pill "Concept" / "Sample" on seeded works (mandatory); steel for real client work.
+- **Work badge:** black pill "Concept" / "Sample" / "Orbact build" on non-client works (mandatory); steel for real client work.
 
 ### Cards / Containers
 - **Corner Style:** 28px cards; 36px slabs and bands.

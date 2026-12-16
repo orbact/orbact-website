@@ -25,3 +25,6 @@ Processing for every photo (`scratchpad/scripts/process_images.py`): converted t
 None of these photos show Orbact's own work, people or premises, and the site must never present them as such.
 
 | founder.webp | Supplied by Orbact (founder portrait of Saad Toor, from the V1 site; approved for use by the founder on 2026-11-27) | Orbact | Owned | 2026-11-27 | none (900x1200 WebP, monochrome) | keep |
+| buildArticleAgent.jpg | `images.buildArticleAgent` | Orbact's own screenshot, from github.com/saadtoorx (Research-Write-Article-Agent/images/demo_screenshot.png) | Orbact | Owned | 2026-12-16 | 916×798 screenshot centred on black at 84% height, rounded corners, 2400×1500, q85 | Real Orbact build screenshot |
+| buildPathfinding.jpg | `images.buildPathfinding` | Orbact's own screenshot, from github.com/saadtoorx (Autonomous-Robot-Pathfinding-Simulator/screenshots/pathfinding.png) | Orbact | Owned | 2026-12-16 | 517×643 screenshot centred on black at 84% height, rounded corners, 2400×1500, q85 | Real Orbact build screenshot |
+| buildPlaceholder.jpg | `images.buildPlaceholder` | Made for the site: black panel with "Visual coming soon" in Inter | Orbact | Owned | 2026-12-16 | 2400×1500, q85 | Placeholder: replace with each build's own photo or screenshot |
