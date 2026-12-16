@@ -85,7 +85,102 @@ export const images = {
     "Screenshot of the Robot Pathfinding Simulator: a grid with a wall of obstacles and the robot's path drawn around them",
     "Screenshot: Orbact",
   ),
-  buildPlaceholder: photo("buildPlaceholder", "Placeholder: a black panel reading Visual coming soon", "Orbact"),
+  buildJobCrew: photo(
+    "buildJobCrew",
+    "Illustration, not a screenshot: a diagram of the job application crew, where a job posting, resume, GitHub link and write-up feed a research, profiler, resume and interview agent that produce a tailored resume and interview prep",
+    "Illustration: Orbact",
+  ),
+  buildSupport: photo(
+    "buildSupport",
+    "Illustration, not a screenshot: a diagram of a customer question going to a support agent that reads the docs, then a quality agent, then the reply, with shared memory under both agents",
+    "Illustration: Orbact",
+  ),
+  buildMeetingNotes: photo(
+    "buildMeetingNotes",
+    "Illustration, not a screenshot: a diagram of an MP3 or WAV recording going through Whisper for a transcript, then a local LLaMA model that writes a summary, action items and key topics",
+    "Illustration: Orbact",
+  ),
+  buildCodeReview: photo(
+    "buildCodeReview",
+    "Illustration, not a screenshot: a diagram of pasted code, a choice of review type (bugs, quality, performance, security or general), a local CodeLlama model and the review with Markdown export",
+    "Illustration: Orbact",
+  ),
+  buildProductReviews: photo(
+    "buildProductReviews",
+    "Illustration, not a screenshot: a diagram of reviews, one or a CSV, going to a local Mistral model that labels sentiment, topic and summary, shown as charts",
+    "Illustration: Orbact",
+  ),
+  buildMedicalNotes: photo(
+    "buildMedicalNotes",
+    "Illustration, not a screenshot: a diagram of notes, one or a CSV, going to a local LLaMA model that structures symptoms, diagnoses, medications and follow-up, exported as CSV or JSON",
+    "Illustration: Orbact",
+  ),
+  buildQuadBike: photo(
+    "buildQuadBike",
+    "Illustration, not a photo: a top-down line drawing of an electric quad bike with a Raspberry Pi on board and a camera's field of view for computer vision",
+    "Illustration: Orbact",
+  ),
+  buildRobotCar: photo(
+    "buildRobotCar",
+    "Illustration, not a photo: a top-down line drawing of a four-wheel robot car with four gear motors, an ESP32-S3 controller and a breadboard for sensors and LEDs",
+    "Illustration: Orbact",
+  ),
+  buildDrone: photo(
+    "buildDrone",
+    "Illustration, not a photo: a top-down line drawing of a four-rotor drone built around an ESP32-C board, with a camera module and its field of view",
+    "Illustration: Orbact",
+  ),
+  buildSmartHome: photo(
+    "buildSmartHome",
+    "Illustration, not a photo: a line drawing of a house with an Arduino inside running the home automation",
+    "Illustration: Orbact",
+  ),
+  // Orbact automation agents: flow-diagram covers drawn from each project's README.
+  buildIntakeAgent: photo(
+    "buildIntakeAgent",
+    "Illustration, not a screenshot: a flow diagram of website form, hosted form and Gmail inquiries go through validation to a Gemini step that scores the lead, then to a branded reply draft, a Telegram alert and a Google Sheets CRM",
+    "Illustration: Orbact",
+  ),
+  buildRenewalQuote: photo(
+    "buildRenewalQuote",
+    "Illustration, not a screenshot: a flow diagram of a daily scan of renewals and quotes, an AI draft with compliance tripwires, a licensed person who approves, then sending and an audit log, with client replies sorted and a person alerted",
+    "Illustration: Orbact",
+  ),
+  buildAppointmentScheduler: photo(
+    "buildAppointmentScheduler",
+    "Illustration, not a screenshot: a flow diagram of a booking page or email request, a free/busy check on Google Calendar, the guest confirming a slot that is re-checked live, then the invite with Meet and reminders 24 hours and 1 hour before",
+    "Illustration: Orbact",
+  ),
+  buildReviewAgent: photo(
+    "buildReviewAgent",
+    "Illustration, not a screenshot: a flow diagram of a review pasted by the front desk into a sheet, Gemini drafting from stars and text only, a reply guard checked in code, staff approval, then copy and paste to the Google profile, with urgent reviews flagged",
+    "Illustration: Orbact",
+  ),
+  buildFollowUp: photo(
+    "buildFollowUp",
+    "Illustration, not a screenshot: a flow diagram of a quiet lead in a Sheets CRM, an AI email written from CRM facts, guardrails checked in code, sending in the lead's hours, and a reply watcher that stops the sequence on a reply, opt-out, bounce or booking",
+    "Illustration: Orbact",
+  ),
+  buildReceptionist: photo(
+    "buildReceptionist",
+    "Illustration, not a screenshot: a flow diagram of a caller reaching a Vapi voice agent, n8n routing each event to a Google Calendar booking, a message in Google Sheets or an emergency alert on Telegram, with transfer to the on-call tech",
+    "Illustration: Orbact",
+  ),
+  buildEmailResponder: photo(
+    "buildEmailResponder",
+    "Illustration, not a screenshot: a flow diagram of a new Gmail message going to a decision step that answers routine email, drafts the rest for a person or holds what should not be sent, all logged with a daily report",
+    "Illustration: Orbact",
+  ),
+  buildMissedCall: photo(
+    "buildMissedCall",
+    "Illustration, not a screenshot: a flow diagram of a caller reaching a Twilio number that rings the owner, a text in seconds when there is no answer, then a Gemini SMS assistant that books the estimate, escalates to the owner on Telegram and logs to a Sheets CRM",
+    "Illustration: Orbact",
+  ),
+  buildWhatsAppAgent: photo(
+    "buildWhatsAppAgent",
+    "Illustration, not a screenshot: a flow diagram of a WhatsApp text going to a support agent on Claude Haiku that replies in English or Urdu and logs the chat, using menu and FAQ data, saving orders and alerting a person on Slack, with a fallback reply if the AI errors",
+    "Illustration: Orbact",
+  ),
   founder: {
     src: "/images/founder.webp",
     alt: "Portrait of Saad Toor, founder of Orbact, in black and white against a dark background",

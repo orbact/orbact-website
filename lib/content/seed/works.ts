@@ -77,7 +77,7 @@ const builds: Work[] = [
     industry: "Recruitment",
     deliverables: ["Multi-agent workflow", "Web app", "Tailored resume", "Interview prep notes"],
     stack: ["Python", "CrewAI", "OpenAI API", "Serper search", "Streamlit"],
-    hero: images.buildPlaceholder,
+    hero: images.buildJobCrew,
     challenge: ["Tailoring a resume to each job and preparing for each interview is slow, and easy to overdo with claims that aren't true."],
     approach: [
       "Give each agent one job: read the posting, profile the candidate, rewrite the resume, prepare the interview.",
@@ -107,7 +107,7 @@ const builds: Work[] = [
     industry: "Customer support",
     deliverables: ["Multi-agent workflow", "Web app", "Documentation lookup"],
     stack: ["Python", "CrewAI", "OpenAI API", "Streamlit"],
-    hero: images.buildPlaceholder,
+    hero: images.buildSupport,
     challenge: ["Support answers need to be correct, complete and friendly, every time, even when the team is busy."],
     approach: [
       "Give one agent the job of answering, and a second agent the job of checking that answer.",
@@ -136,7 +136,7 @@ const builds: Work[] = [
     industry: "Business operations",
     deliverables: ["Transcription", "Summaries", "Action items", "Web app and API"],
     stack: ["Python", "Whisper", "LLaMA 2", "Ollama", "FastAPI", "Streamlit"],
-    hero: images.buildPlaceholder,
+    hero: images.buildMeetingNotes,
     challenge: ["Writing up notes and action items after every meeting takes time, and many teams can't send recordings to an outside service."],
     approach: [
       "Transcribe with Whisper and summarise with a LLaMA model, both running locally.",
@@ -165,7 +165,7 @@ const builds: Work[] = [
     industry: "Software development",
     deliverables: ["Review engine", "Web app and API", "Markdown export"],
     stack: ["Python", "CodeLlama", "Ollama", "FastAPI", "Streamlit"],
-    hero: images.buildPlaceholder,
+    hero: images.buildCodeReview,
     challenge: ["A second pair of eyes on code catches problems early, but private code often can't be sent to a cloud service."],
     approach: [
       "Run a code model locally through Ollama, behind a small API.",
@@ -194,7 +194,7 @@ const builds: Work[] = [
     industry: "E-commerce",
     deliverables: ["Review analysis", "Batch processing", "Dashboard", "CSV export"],
     stack: ["Python", "Mistral", "Ollama", "FastAPI", "Streamlit", "Plotly", "Pandas"],
-    hero: images.buildPlaceholder,
+    hero: images.buildProductReviews,
     challenge: ["Hundreds of reviews hold useful feedback, but nobody has time to read them all."],
     approach: [
       "Analyse each review with a Mistral model running locally.",
@@ -223,7 +223,7 @@ const builds: Work[] = [
     industry: "Healthcare",
     deliverables: ["Extraction engine", "Batch processing", "Web app and API", "CSV and JSON export"],
     stack: ["Python", "LLaMA", "Ollama", "FastAPI", "Streamlit"],
-    hero: images.buildPlaceholder,
+    hero: images.buildMedicalNotes,
     challenge: ["Clinical notes are written as free text, which makes them hard to search, count or move into other systems."],
     approach: [
       "Run the language model locally, so notes don't go to an outside service.",
@@ -254,7 +254,7 @@ const builds: Work[] = [
     industry: "Mobility",
     deliverables: ["Hardware prototype", "Computer vision"],
     stack: ["Raspberry Pi"],
-    hero: images.buildPlaceholder,
+    hero: images.buildQuadBike,
     challenge: [],
     approach: [],
     system: ["An electric quad bike platform.", "A Raspberry Pi on board, running computer vision."],
@@ -274,7 +274,7 @@ const builds: Work[] = [
     industry: "Mobile robotics",
     deliverables: ["Hardware prototype", "Firmware"],
     stack: ["ESP32-S3"],
-    hero: images.buildPlaceholder,
+    hero: images.buildRobotCar,
     challenge: [],
     approach: [],
     system: [
@@ -298,7 +298,7 @@ const builds: Work[] = [
     industry: "Drones",
     deliverables: ["Hardware prototype"],
     stack: ["ESP32-C", "Camera module"],
-    hero: images.buildPlaceholder,
+    hero: images.buildDrone,
     challenge: [],
     approach: [],
     system: ["A drone built around an ESP32-C board.", "A camera module on board."],
@@ -318,7 +318,7 @@ const builds: Work[] = [
     industry: "Smart home",
     deliverables: ["Hardware prototype"],
     stack: ["Arduino"],
-    hero: images.buildPlaceholder,
+    hero: images.buildSmartHome,
     challenge: [],
     approach: [],
     system: ["An Arduino running the home automation."],
@@ -327,6 +327,350 @@ const builds: Work[] = [
     seo: {
       title: "Smart home automation with Arduino (Orbact build)",
       description: "An Orbact build: a home automation system built on an Arduino.",
+    },
+  },
+];
+
+/**
+ * Orbact automation agents: n8n builds, written only from each project's own README.
+ * Built and tested, not running for clients: each outcome says where it stands.
+ * The WhatsApp agent is last so it can be dropped on its own.
+ */
+const agents: Work[] = [
+  {
+    slug: "ai-intake-agent",
+    title: "AI intake agent",
+    status: "build",
+    summary:
+      "Answers every new inquiry in minutes: it filters spam, scores the lead with AI, drafts an on-brand reply, logs it to a CRM sheet and pings the owner only for hot and warm leads.",
+    services: ["ai-automation", "agentic-ai"],
+    industry: "Sales and lead intake",
+    deliverables: ["n8n workflows", "Hosted intake form", "Website form embed", "Google Sheets CRM", "Setup guide"],
+    stack: ["n8n (self-hosted)", "Google Gemini", "Google Sheets", "Gmail", "Telegram Bot API", "Cal.com", "Cloudflare Tunnel"],
+    hero: images.buildIntakeAgent,
+    challenge: [
+      "Inquiries arrive from a website, forms and email, and each one needs a quick reply, a judgement on how serious it is and a record in the CRM.",
+    ],
+    approach: [
+      "Use AI for the judgement call only: a score from 0 to 100, a Hot, Warm, Cold or Spam tier, a summary and a next step.",
+      "Keep a rule-based fallback, so leads are still scored when the AI is unavailable.",
+      "Save replies as Gmail drafts for review by default, with sending on its own as an option.",
+    ],
+    system: [
+      "Captures inquiries from a website webhook, a branded hosted form and, optionally, a Gmail inbox.",
+      "Validates each one and filters out bots, disposable emails and vendor spam.",
+      "Google Gemini qualifies the lead: score, tier, summary and next step.",
+      "Writes a personalised, on-brand reply with a booking button.",
+      "Sends a Telegram alert for hot and warm leads.",
+      "Logs every lead to a Google Sheets CRM.",
+      "A companion workflow follows up on day 3 and day 6 and sends a daily 9:00 digest.",
+    ],
+    checkpoints: [
+      "Replies wait as Gmail drafts for a person to review by default; sending on its own is a setting the business chooses.",
+      "Any failed run sends an alert on Telegram.",
+    ],
+    outcome: ["Built and tested on Orbact's own setup with sample hot, warm, cold, spam and invalid leads. Not yet running for a client."],
+    seo: {
+      title: "AI intake agent (Orbact build)",
+      description: "An Orbact build: an n8n agent that qualifies new inquiries with AI, drafts the reply and logs every lead.",
+    },
+  },
+  {
+    slug: "renewal-quote-follow-up-agent",
+    title: "Renewal and quote follow-up agent",
+    status: "build",
+    summary:
+      "Reads an insurance agency's renewal list and open quotes, drafts reminders and follow-ups at the right time, and waits for a licensed person to approve every message.",
+    services: ["agentic-ai", "ai-automation"],
+    industry: "Insurance agencies",
+    deliverables: ["Five n8n workflows", "Approval page", "Agency Google Sheet", "Owner digest", "Safety notes for buyers"],
+    stack: ["n8n (self-hosted)", "Gmail", "Google Sheets", "Google Gemini", "Node.js"],
+    hero: images.buildRenewalQuote,
+    challenge: [
+      "Independent insurance agencies have to chase renewals, open quotes and missing documents on time, and every message to a client has to be right.",
+    ],
+    approach: [
+      "Make human approval the default: nothing reaches a client without a row approved by a named person.",
+      "Handle opt-outs with fixed rules rather than AI, and re-check them right before every send.",
+      "Fall back to a vetted template, labelled as such, when the AI is down or over quota.",
+    ],
+    system: [
+      "Each weekday at 8:00 it finds renewals due in 60, 30, 14 and 7 days, quotes with no reply after 3, 7 and 14 days, and missing documents.",
+      "Gemini drafts each email, and compliance tripwires flag risky wording.",
+      "A licensed person opens the approval page, edits if needed, and approves or rejects. Their name is recorded.",
+      "Every 15 minutes, approved emails go out inside the send window, and the sheet and audit log are stamped.",
+      "Every 5 minutes, client replies are read: STOP marks Do Not Contact, out-of-office is ignored, and the rest is sorted and the reviewer alerted. Any reply pauses that client's automation.",
+      "A weekday digest tells the owner what waits for approval, which replies need a person, and which renewals and quotes need attention.",
+    ],
+    checkpoints: [
+      "Every message waits for a licensed person to approve it.",
+      "It never quotes, advises on coverage or binds.",
+      "Dollar amounts, percentages, coverage assurances and binding language are flagged on the card the reviewer approves.",
+      "Each draft has a fixed key, so a rerun never drafts or sends twice.",
+    ],
+    outcome: ["Built and tested on a demo workbook of fake data, with 11 automated logic tests. Not yet running for an agency."],
+    seo: {
+      title: "Renewal and quote follow-up agent (Orbact build)",
+      description: "An Orbact build: renewal and quote follow-ups for insurance agencies, with a licensed person approving every message.",
+    },
+  },
+  {
+    slug: "ai-appointment-scheduler",
+    title: "AI appointment scheduler",
+    status: "build",
+    summary:
+      "Turns a request to meet into a confirmed calendar event: a branded booking page offers only approved free times, and the event is created only after the guest confirms.",
+    services: ["ai-automation", "agentic-ai"],
+    industry: "Scheduling",
+    deliverables: ["n8n workflows", "Branded booking page", "Admin dashboard", "Reminders and reschedule links", "AI inbox assistant"],
+    stack: ["n8n", "Google Calendar", "Google Meet", "Google Gemini", "JavaScript"],
+    hero: images.buildAppointmentScheduler,
+    challenge: ["Booking a meeting by email takes rounds of back-and-forth, and sharing a calendar can expose private details."],
+    approach: [
+      "Work out free times in code, from working hours, buffers, minimum notice, blackout dates and the guest's timezone.",
+      "Re-check the slot live just before writing, so there are no double bookings.",
+      "Start in shadow mode, where nothing is written to the calendar.",
+    ],
+    system: [
+      "A branded page with the configured meeting types; requests that arrive by email are classified by Gemini.",
+      "Checks availability with Google Calendar free/busy, across one or more calendars.",
+      "Offers approved slots only.",
+      "Creates the event, with a Google invite and Meet link, once the guest confirms.",
+      "Sends a branded confirmation and reminders 24 hours and 1 hour before.",
+      "One-click links reschedule or cancel the same event and notify both sides.",
+      "A dashboard shows booking completion rate, no-show rate, time saved, errors and a run log.",
+    ],
+    checkpoints: [
+      "Only free start times leave the system: never event titles, attendees or busy blocks.",
+      "The AI never writes to the calendar, and its email replies are drafts by default.",
+      "A guest with no suitable time gets a form, and low-confidence emails go to a person.",
+      "Failures email the owner, and every run is logged.",
+    ],
+    outcome: ["Built and checked with a slot-engine self-test and page previews on synthetic data. Shadow mode is the default. Not yet running for a client."],
+    seo: {
+      title: "AI appointment scheduler (Orbact build)",
+      description: "An Orbact build: a booking page and n8n engine that offers only approved free times and confirms before booking.",
+    },
+  },
+  {
+    slug: "review-reply-agent",
+    title: "Review reply agent",
+    status: "build",
+    summary:
+      "Drafts privacy-safe replies to new Google reviews for dental practices and skin clinics. A staff member approves every reply, and the agent never posts by itself.",
+    services: ["agentic-ai", "ai-automation"],
+    industry: "Dental and skin clinics",
+    deliverables: ["Five n8n workflows", "Approval page", "Review request emails", "Weekly report", "Safety notes"],
+    stack: ["n8n (self-hosted)", "Google Sheets", "Gmail", "Google Gemini"],
+    hero: images.buildReviewAgent,
+    challenge: ["Every Google review deserves a reply, but a clinic's reply must never confirm that someone is a patient or mention their care."],
+    approach: [
+      "Enforce a safe-reply rule twice: in the AI prompt, then again in code.",
+      "Send only the stars and the review text to the AI; reviewer names never leave the sheet.",
+      "Work without the Google Business Profile API, which needs manual approval, so staff copy and paste approved replies.",
+    ],
+    system: [
+      "Staff paste a new review into the Reviews tab, and within 15 minutes a draft reply is written.",
+      "Drafts that mention a patient, appointment, treatment, name, date, service or doctor are replaced with a vetted safe reply.",
+      "One and two-star reviews, legal threats, privacy complaints and possible harm are marked Urgent, and the owner is emailed.",
+      "A phone-friendly approval page to read, edit, approve or reject. Approval is refused if an edit breaks the rule.",
+      "Approved replies get a Copy button and a link to Google; staff paste them and mark them as posted.",
+      "Review requests go only to people who agreed to messages: one email and one reminder, with opt-outs honoured and a daily cap.",
+      "A Monday report, and an audit log of every draft, approval and post with the person's name.",
+    ],
+    checkpoints: [
+      "A staff member approves every reply, and the agent never posts to Google itself.",
+      "Instructions hidden in a review are ignored and flagged.",
+      "If the AI is down, the vetted safe reply is used and labelled.",
+      "A failed run can never publish anything.",
+    ],
+    outcome: ["Built and tested against a demo workbook of 10 fake reviews. Not yet running for a practice."],
+    seo: {
+      title: "Review reply agent (Orbact build)",
+      description: "An Orbact build: privacy-safe Google review replies for clinics, approved by staff before anything is posted.",
+    },
+  },
+  {
+    slug: "ai-sales-follow-up",
+    title: "AI sales follow-up",
+    status: "build",
+    summary:
+      "Writes the next email for every quiet lead from verified CRM facts, sends it inside the lead's business hours, and stops the moment the lead replies, opts out, bounces or books a call.",
+    services: ["ai-automation", "agentic-ai"],
+    industry: "Sales",
+    deliverables: ["Six n8n workflows", "Google Sheets CRM template", "Lead intake API", "Weekly KPI report", "Runbook"],
+    stack: ["n8n (self-hosted)", "Gmail", "Google Sheets", "Google Gemini or Groq", "Cal.com", "Cloudflare Tunnel"],
+    hero: images.buildFollowUp,
+    challenge: ["Leads go quiet, and following up by hand is easy to forget, to mistime, or to keep doing after someone has said no."],
+    approach: [
+      "Write each email only from verified CRM facts.",
+      "Check every draft against guardrails before it can go out.",
+      "Run in shadow, draft or send mode, so it can be tried safely first.",
+    ],
+    system: [
+      "Every 15 minutes a sweeper picks the leads that are due and re-checks the inbox first.",
+      "The AI writes the next email, the guardrails check it, and it is shadowed, drafted or sent.",
+      "Emails go out inside the lead's business hours, and the CRM and log are updated.",
+      "A watcher reads replies every minute and classifies them with rules and AI.",
+      "A reply, opt-out, bounce or booked call stops the sequence; an out-of-office pauses it; the owner is alerted.",
+      "An intake API for website forms, and a signed opt-out link page.",
+      "A Monday report on reply rate, meetings booked and opt-out rate.",
+    ],
+    checkpoints: [
+      "The sequence stops as soon as a lead replies, opts out, bounces or books.",
+      "A lead without consent is turned away at intake.",
+      "Any failure emails the owner and writes a log row.",
+      "A setup check reports pass or fail for each connection.",
+    ],
+    outcome: ["Built with 54 automated tests and an end-to-end shadow run, in which nothing is sent. Not yet running for a client."],
+    seo: {
+      title: "AI sales follow-up (Orbact build)",
+      description: "An Orbact build: AI follow-up emails for quiet leads that stop the moment a lead replies, opts out or books.",
+    },
+  },
+  {
+    slug: "ai-phone-receptionist",
+    title: "AI phone receptionist",
+    status: "build",
+    summary:
+      "An AI phone assistant for HVAC, heating and plumbing companies: it answers the calls the team can't take, checks for emergencies first, books visits and alerts the owner within seconds.",
+    services: ["agentic-ai", "ai-automation"],
+    industry: "HVAC and plumbing",
+    deliverables: ["Voice agent prompt and setup", "n8n workflow", "Slot-finding logic", "Call simulator", "Customer guide and setup manual"],
+    stack: ["Vapi", "n8n (self-hosted)", "Google Calendar", "Google Sheets", "Telegram", "Node.js"],
+    hero: images.buildReceptionist,
+    challenge: ["Trade companies miss calls while they're on a job or after hours, and an emergency can't wait for a callback."],
+    approach: [
+      "Check for an emergency before anything else.",
+      "Re-check a slot before booking it, so the calendar is never double-booked.",
+      "Fall back gracefully when the calendar can't be reached.",
+    ],
+    system: [
+      "Unanswered and after-hours calls are forwarded to the Vapi voice agent, which opens with an AI and recording disclosure.",
+      "One n8n webhook handles every event from the call.",
+      "Checks open times within business hours and books the visit into Google Calendar.",
+      "Takes messages into a Google Sheet.",
+      "Flags emergencies to the owner on Telegram, and can transfer the caller to the on-call tech.",
+      "Logs every finished call and alerts the owner.",
+    ],
+    checkpoints: [
+      "Callers hear that they're talking to an AI and that the call is recorded.",
+      "A keyword safety net backs up the emergency rules.",
+      "Calls into the workflow are checked with a shared secret.",
+    ],
+    outcome: [
+      "Workflow built and unit tested, with every step run offline against sample call data. Google Calendar, Sheets, Telegram and a phone number still have to be connected before the first real call.",
+    ],
+    seo: {
+      title: "AI phone receptionist (Orbact build)",
+      description: "An Orbact build: an AI voice receptionist for HVAC and plumbing that checks for emergencies and books visits.",
+    },
+  },
+  {
+    slug: "ai-email-responder",
+    title: "AI email responder",
+    status: "build",
+    summary: "Answers routine customer email in minutes, drafts the rest for a person, and never sends what it should not.",
+    services: ["ai-automation", "agentic-ai"],
+    industry: "Customer service",
+    deliverables: ["n8n workflows", "Google Sheets control sheet", "Daily report", "Test harness"],
+    stack: ["n8n (self-hosted)", "Gmail", "Google Sheets", "Google Gemini", "Telegram (optional)"],
+    hero: images.buildEmailResponder,
+    challenge: ["Routine questions fill a customer inbox, and the emails that need a person get buried."],
+    approach: [
+      "Answer only what is routine, and draft everything else for a person.",
+      "Start in draft-only mode, so nothing is sent until the business switches it on.",
+    ],
+    system: [
+      "Reads new customer email from Gmail.",
+      "Decides, with Gemini and a set of guardrails, whether to answer, draft for a person or hold.",
+      "Keeps its settings and a log of every decision in a Google Sheet.",
+      "Sends a daily report, with optional Telegram alerts.",
+      "A test harness scores its decisions before it goes live.",
+    ],
+    checkpoints: ["Draft-only is the default: nothing is sent until the mode is set to live.", "Any failed run sends an alert."],
+    outcome: ["Built, deployed to n8n and tested with its own harness. The workflows are switched off and in draft-only mode. Not yet running for a client."],
+    seo: {
+      title: "AI email responder (Orbact build)",
+      description: "An Orbact build: answers routine customer email, drafts the rest for a person, and starts in draft-only mode.",
+    },
+  },
+  {
+    slug: "missed-call-text-back-agent",
+    title: "Missed-call text-back agent",
+    status: "build",
+    summary:
+      "When a roofing or solar company misses a call, the caller gets a text within seconds. An AI assistant qualifies the job, offers real free times from the owner's calendar, books the estimate and alerts the owner.",
+    services: ["agentic-ai", "ai-automation"],
+    industry: "Roofing and solar",
+    deliverables: ["Four n8n workflows", "Google Sheets CRM", "Compliance notes", "Client onboarding questionnaire", "Call and text simulator"],
+    stack: ["Twilio", "n8n (self-hosted)", "Google Gemini", "Google Sheets", "Google Calendar", "Telegram"],
+    hero: images.buildMissedCall,
+    challenge: ["Roofing and solar companies miss calls while they're on site, and each missed call can be a job waiting for an answer."],
+    approach: [
+      "Text back within seconds, with different wording for business hours, after hours and returning customers.",
+      "Offer only real open times from the calendar, and re-check a slot before booking it.",
+      "Keep every integration in one workflow, so a client's CRM can be swapped without touching the rest.",
+    ],
+    system: [
+      "Detects a missed call, either by ringing the owner first or through the carrier's forwarding.",
+      "Texts the caller, with no double texts when they redial.",
+      "An AI SMS assistant collects the need, name, address and urgency, and for solar, home ownership and the electric bill.",
+      "Books the estimate into Google Calendar.",
+      "Escalates emergencies and requests to talk to a person to the owner at once.",
+      "Keeps leads, calls and messages in a Google Sheets CRM.",
+      "One follow-up to silent callers, day-before reminders and a daily 7 PM owner report.",
+    ],
+    checkpoints: [
+      "STOP opt-outs, blocked numbers, quiet hours and a country allow-list are respected.",
+      "The owner can take over any conversation by pausing the AI for that lead.",
+      "Dry-run mode sends previews to the owner and nothing to customers.",
+      "Any failure alerts on Telegram, and the AI has a fallback reply.",
+    ],
+    outcome: ["Built and tested with logic tests and a call and text simulator. US texting needs carrier registration in the client's name before it can go live."],
+    seo: {
+      title: "Missed-call text-back agent (Orbact build)",
+      description: "An Orbact build: texts back missed callers in seconds, qualifies the job with AI and books the estimate.",
+    },
+  },
+  {
+    slug: "whatsapp-support-ordering-agent",
+    title: "WhatsApp support and ordering agent",
+    status: "build",
+    summary:
+      "Answers customers on WhatsApp around the clock, takes orders and hands difficult chats to a person. Built and tested with a pretend bakery.",
+    services: ["agentic-ai", "ai-automation"],
+    industry: "Retail and food",
+    deliverables: ["n8n workflow", "Business info table", "Order capture", "Setup and new-client guides", "Test checklist"],
+    stack: ["n8n", "WhatsApp Cloud API", "Claude Haiku", "n8n Data Tables", "Slack"],
+    hero: images.buildWhatsAppAgent,
+    challenge: [
+      "Customers message small businesses on WhatsApp at all hours, asking the same questions and placing orders that someone has to write down.",
+    ],
+    approach: [
+      "Answer from a simple table the owner edits, so changing an answer needs no code.",
+      "Confirm each order with the customer before saving it.",
+      "Hand anything sensitive to a person.",
+    ],
+    system: [
+      "Receives WhatsApp messages and passes text messages to the AI agent.",
+      "Answers questions on the menu, prices, hours, delivery, payment and returns from the business info table.",
+      "Collects items, name, address and date, shows a summary with the correct total, and saves the order only after the customer says yes.",
+      "Replies in English, Urdu or Roman Urdu.",
+      "Sends the owner a Slack alert for angry customers, refunds, manager requests and questions it can't answer.",
+      "Logs every message and reply.",
+    ],
+    checkpoints: [
+      "It never invents prices, never promises refunds and never shares other customers' data.",
+      "Off-topic and prompt-injection messages are refused.",
+      "If the AI errors, the customer is told that a team member will reply shortly.",
+    ],
+    outcome: [
+      "Tested on WhatsApp with the pretend bakery: 253 workflow runs and 31 logged conversations. The Slack alert and the two newest rules haven't been retested yet.",
+    ],
+    seo: {
+      title: "WhatsApp support and ordering agent (Orbact build)",
+      description: "An Orbact build: a WhatsApp AI agent that answers questions, takes confirmed orders and hands hard chats to a person.",
     },
   },
 ];
@@ -458,8 +802,8 @@ const concepts: Work[] = [
   },
 ];
 
-/** Orbact builds first, concepts after. In Sanity the order field decides. */
-export const works: Work[] = [...builds, ...concepts];
+/** Orbact builds and agents first, concepts after. In Sanity the order field decides. */
+export const works: Work[] = [...builds, ...agents, ...concepts];
 
 export const worksPage: WorksPage = {
   hero: {

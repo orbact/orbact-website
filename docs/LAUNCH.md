@@ -66,16 +66,26 @@ To add the Orbact builds (after the Studio redeploy, so it knows the
 "Orbact build" status):
 
 ```bash
-cd studio
-npx sanity dataset import seed/orbact-builds.ndjson production --missing
+npm --prefix studio run import:builds
 ```
 
+This first writes `studio/seed/orbact-builds.ndjson` from the seed, with image
+paths pointing at wherever this copy of the repo is, then imports it.
 `--missing` only adds documents that don't exist yet, so nothing you edited
-in the Studio is overwritten. The image paths in the file point at
-`D:/Work/Orbact/Website/V2`; if your copy of the repo is somewhere else, run
-`node scripts/sanity-seed.mjs` first and rebuild the file. Then, in the
-Studio, give the three concept works a higher Order (for example 200) so the
-builds show first, or delete them.
+in the Studio is overwritten. The file is generated on each run and is not
+committed, because its image paths only work on the machine that made it.
+
+If the builds are already in Sanity but without images (for example after an
+earlier import that failed on images), or with the old "Visual coming soon"
+cover, run this instead:
+
+```bash
+npm --prefix studio run import:builds:replace
+```
+
+`--replace` overwrites the 21 build documents, including any Studio edits to
+them. Then, in the Studio, give the three concept works a higher Order (for
+example 200) so the builds show first, or delete them.
 
 ## 5. Ask Orbact assistant
 

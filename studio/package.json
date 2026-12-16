@@ -10,7 +10,10 @@
     "dev": "sanity dev",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "seed": "node --experimental-strip-types ../scripts/sanity-seed.mjs",
+    "import:builds": "npm run seed && sanity dataset import seed/orbact-builds.ndjson --dataset production --missing",
+    "import:builds:replace": "npm run seed && sanity dataset import seed/orbact-builds.ndjson --dataset production --replace"
   },
   "dependencies": {
     "@sanity/vision": "6.24.0",

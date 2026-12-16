@@ -1,9 +1,9 @@
 // Converts the local seed (lib/content/seed) into studio/seed/production.ndjson (everything) and
 // studio/seed/orbact-builds.ndjson (Orbact build works only) for `sanity dataset import`.
 // Deterministic: fixed _ids (singletons use their type name), index-based _keys, no timestamps.
-// Local images and videos become `_sanityAsset: "image@file://…"` so the import uploads them (paths are
-// absolute, so regenerate on the machine that runs the import).
-// Usage: node scripts/sanity-seed.mjs
+// Local images and videos become `_sanityAsset: "image@file://…"` so the import uploads them. Those paths are
+// absolute to this machine, so the files are generated, not committed (studio/seed/ is gitignored).
+// Usage: npm --prefix studio run seed (the studio's import:builds scripts run it first).
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
