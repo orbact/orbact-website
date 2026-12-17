@@ -48,12 +48,12 @@ export function SensorBoxes({ boxes, label, className }: { boxes: Box[]; label: 
   );
 }
 
-/** Synthetic agent run: tool-call rows tick in, ending on "Awaiting approval" with a review chip. */
+/** Synthetic agent run: tool-call rows tick in once, ending on "Awaiting approval" with a review chip. */
 export function AgentLog() {
   const t = homeUi.agentRun;
   return (
     <Play
-      restartOnHover
+      once
       role="img"
       aria-label={t.label}
       className="agent-log flex flex-col gap-2.5 border-t border-line pt-4 font-mono text-[0.75rem] leading-tight"
