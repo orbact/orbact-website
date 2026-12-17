@@ -19,6 +19,20 @@ export const pagesUi = {
     checkpoint: "Human checkpoint",
     layers: { flow: "Moves information", reasoning: "Reasons and decides", physical: "Acts in the world", foundation: "Foundation" },
     diagramLabel: "Diagram: AI Automation feeds Agentic AI, a human checkpoint sits between Agentic AI and Robotics, and Custom AI Engineering runs underneath all three.",
+    agentDemo: {
+      tag: "One agent at work",
+      illustrative: "Illustrative",
+      title: "A missed call becomes a booked job",
+      body: "This is the shape of our missed-call text-back agent: it answers the caller by text within seconds, then books the visit into your calendar.",
+      label: "Illustration: a missed call comes in, the agent replies by text, the caller picks Thursday morning, and an estimate is booked for Thursday at 10:00.",
+      call: { kicker: "1. Missed call", title: "New caller", meta: "Rang while you were on a job" },
+      text: {
+        kicker: "2. Text back",
+        sent: "Sorry we missed your call. Want a free estimate? Reply with a day that suits you.",
+        reply: "Thursday morning works",
+      },
+      book: { kicker: "3. Booked", slots: ["9:00", "10:00", "11:00"], booking: "Estimate, Thursday 10:00" },
+    },
     instrument: {
       label: (service: string) => `Illustrative run for ${service}, playing step by step`,
       illustrative: "Illustrative",

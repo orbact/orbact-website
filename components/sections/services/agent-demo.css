@@ -1,0 +1,105 @@
+/* One agent at work (services page). Unlayered so the motion rules sit beside home.css's. */
+.agent-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .agent-demo { grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: stretch; gap: 0; }
+}
+.ad-illus { font-size: 0.75rem; line-height: 1; font-weight: 500; letter-spacing: 0.01em; color: var(--color-graphite); }
+
+.ad-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 20px;
+  border-radius: var(--radius-card-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+.ad-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 4px;
+  border-radius: 9999px;
+  background: var(--color-steel);
+  color: var(--color-ink);
+}
+.ad-s1 .ad-icon { background: var(--color-accent); color: var(--color-surface); }
+.ad-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-accent);
+  opacity: 0;
+}
+.ad-kicker { font-size: 0.75rem; font-weight: 560; color: var(--color-graphite); }
+
+.ad-bubble { max-width: 92%; padding: 8px 12px; border-radius: 14px; font-size: 0.8125rem; line-height: 1.35; }
+.ad-out { background: var(--color-ink); color: var(--color-paper); border-bottom-left-radius: 4px; }
+.ad-in { align-self: flex-end; background: var(--color-steel); color: var(--color-ink); border-bottom-right-radius: 4px; }
+
+.ad-cal { position: relative; display: flex; flex-direction: column; width: 100%; }
+.ad-slot { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; height: 34px; border-top: 1px solid var(--color-line); }
+.ad-time { font-size: 0.75rem; color: var(--color-mute); font-variant-numeric: tabular-nums; }
+.ad-booking {
+  position: absolute;
+  top: 37px; /* the second slot */
+  left: 44px;
+  right: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  font-weight: 560;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Connector: vertical between stacked steps on phones, horizontal on wider screens; the fill draws in. */
+.ad-link { position: relative; display: block; width: 2px; height: 24px; background: var(--color-line); }
+.ad-link > span { position: absolute; inset: 0; background: var(--color-graphite); transform-origin: top; }
+@media (min-width: 768px) {
+  .ad-link { align-self: center; width: 100%; height: 2px; }
+  .ad-link > span { transform-origin: left; }
+}
+
+/* Motion: one pass, about four seconds, the first time it is on screen. Hidden only when scripts run. */
+html.js[data-motion="full"] .agent-demo:not([data-play]) :is(.ad-step, .ad-bubble, .ad-booking) { opacity: 0; }
+html.js[data-motion="full"] .agent-demo:not([data-play]) .ad-link > span { transform: scaleY(0); }
+@media (min-width: 768px) {
+  html.js[data-motion="full"] .agent-demo:not([data-play]) .ad-link > span { transform: scaleX(0); }
+}
+html[data-motion="full"] .agent-demo[data-play] .ad-s1 { animation: ad-in 500ms var(--ease-out) both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-ring::after { animation: ad-ping 1s var(--ease-out) 300ms 2; }
+html[data-motion="full"] .agent-demo[data-play] .ad-l1 > span { animation: ad-draw-y 500ms var(--ease-in-out) 900ms both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-s2 { animation: ad-in 500ms var(--ease-out) 1300ms both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-out { animation: ad-in 400ms var(--ease-out) 1600ms both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-in { animation: ad-in 400ms var(--ease-out) 2300ms both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-l2 > span { animation: ad-draw-y 500ms var(--ease-in-out) 2800ms both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-s3 { animation: ad-in 500ms var(--ease-out) 3200ms both; }
+html[data-motion="full"] .agent-demo[data-play] .ad-booking { animation: ad-land 500ms var(--ease-editorial) 3700ms both; }
+@media (min-width: 768px) {
+  html[data-motion="full"] .agent-demo[data-play] :is(.ad-l1, .ad-l2) > span { animation-name: ad-draw-x; }
+}
+@keyframes ad-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ad-land { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes ad-draw-y { from { transform: scaleY(0); } }
+@keyframes ad-draw-x { from { transform: scaleX(0); } }
+@keyframes ad-ping {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6); }
+}
