@@ -7,6 +7,16 @@ export const homeUi = {
   scroll: "Scroll",
   illustrative: "Illustrative",
   pillsLabel: "Services and capabilities",
+  tools: {
+    // Orbit rings, inner to outer. Tools the CMS adds that aren't listed here join the last ring.
+    groups: [
+      { label: "Robotics & embedded", names: ["ROS 2", "Gazebo", "ESP32", "Arduino", "Raspberry Pi", "Embedded C/C++"] },
+      { label: "Vision & AI", names: ["OpenCV", "YOLO", "LangChain", "LangGraph", "CrewAI", "Hugging Face Transformers"] },
+      { label: "Automation", names: ["n8n", "Make.com", "FastAPI"] },
+      { label: "Apps & data", names: ["Python", "Next.js", "React", "TypeScript", "PostgreSQL", "Supabase"] },
+    ],
+    more: "More",
+  },
   consoleHint: "Illustrative run, not a live system. Steer the robot arm and click to grip, click any node to replay from it, or press play on a step.",
   consoleHintTouch: "Illustrative run, not a live system. Tap the stage to move the arm and grip, swipe it to switch service, or tap a step to replay it.",
   explore: (name: string) => `Explore ${name}`,

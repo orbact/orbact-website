@@ -6,10 +6,12 @@ import { FaqList } from "@/components/ui/faq-list";
 import { Marquee } from "@/components/ui/marquee";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SnapDots } from "@/components/ui/snap-dots";
+import { TOOL_LOGOS } from "@/lib/content/tool-logos";
 import type { Faq, HomePage } from "@/lib/content/types";
 import { cn } from "@/lib/utils";
 import { AskAssistant } from "./ask-assistant";
 import { homeUi } from "./strings";
+import { ToolOrbit, type ToolGroup } from "./tool-orbit";
 import "./home.css";
 
 // Decorative icons drifting in the band's empty right-hand corners (centre in %, drift period).
@@ -22,9 +24,10 @@ const BAND_ICONS = [
   { Icon: CircuitBoard, x: 64, y: 80, d: "6.8s" },
 ];
 
-/** Tools we work with, on the one drenched orange band: text names only, two rows in opposite directions. */
-/** Also About's "Who we serve" band (industries), hence `id`; an empty caption is left out. */
-export function Ecosystem({ copy, id = "ecosystem" }: { copy: HomePage["ecosystem"]; id?: string }) {
+/** About's "Who we serve" band (industries): names on the drenched orange band, two rows in opposite directions. */
+/** With `logos`, it is Tools we work with instead: the black orbit panel (ToolSection). An empty caption is left out. */
+export function Ecosystem({ copy, id = "ecosystem", logos = false }: { copy: HomePage["ecosystem"]; id?: string; logos?: boolean }) {
+  if (logos) return <ToolSection copy={copy} id={id} />;
   // The CMS caption opens with the heading again; show only what it adds.
   const caption = copy.caption.startsWith(copy.title) ? copy.caption.slice(copy.title.length).trim() : copy.caption;
   // The lower discs sit beside the caption; a band without one keeps only the upper cluster, clear of the rows.
@@ -41,10 +44,39 @@ export function Ecosystem({ copy, id = "ecosystem" }: { copy: HomePage["ecosyste
           <SectionHeader title={copy.title} align="start" />
           <div className="flex flex-col gap-4 md:gap-6">
             {copy.rows.map((row, i) => (
-              <Marquee key={row.join()} items={row} reverse={i % 2 === 1} duration={i % 2 ? 52 : 44} itemClassName="text-ink! xl:text-ink! hover:text-surface!" />
+              <Marquee
+                key={row.join()}
+                items={row}
+                reverse={i % 2 === 1}
+                duration={i % 2 ? 52 : 44}
+                itemClassName="text-ink! xl:text-ink! hover:text-surface!"
+              />
             ))}
           </div>
           {caption && <p className="text-small text-ink">{caption}</p>}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Tools we work with: the CMS rows' tools sorted into groups, orbiting the Orbact mark on a black panel. */
+function ToolSection({ copy, id }: { copy: HomePage["ecosystem"]; id: string }) {
+  const caption = copy.caption.startsWith(copy.title) ? copy.caption.slice(copy.title.length).trim() : copy.caption;
+  const all = copy.rows.flat();
+  const known = new Set<string>(homeUi.tools.groups.flatMap((g) => g.names));
+  const groups: ToolGroup[] = [
+    ...homeUi.tools.groups.map((g) => ({ label: g.label, names: g.names.filter((n: string) => all.includes(n)) as string[] })),
+    { label: homeUi.tools.more, names: all.filter((n) => !known.has(n)) },
+  ]
+    .filter((g) => g.names.length)
+    .map((g) => ({ label: g.label, tools: g.names.map((name) => ({ name, logo: TOOL_LOGOS[name] })) }));
+  return (
+    <section id={id} className="section-y px-3 md:px-4">
+      <div data-surface="ink" className="relative isolate overflow-hidden rounded-panel bg-ink text-surface">
+        <div className="container-site flex flex-col gap-8 py-12 md:gap-10 md:py-16">
+          <SectionHeader title={copy.title} intro={caption || undefined} tone="ink" />
+          <ToolOrbit groups={groups} />
         </div>
       </div>
     </section>
