@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { RING_PATH } from "@/components/site/logo";
 import type { ToolLogo } from "@/lib/content/tool-logos";
 import { cn } from "@/lib/utils";
+import { homeUi } from "./strings";
 
 export type ToolGroup = { label: string; tools: { name: string; logo?: ToolLogo }[] };
 
@@ -47,10 +48,13 @@ export function ToolOrbit({ groups }: { groups: ToolGroup[] }) {
     ...ring,
     tools: groups.flatMap((g, gi) => (Math.min(gi, RINGS.length - 1) === i ? g.tools.map((t) => ({ ...t, group: gi })) : [])),
   }));
+  // Phones: every tool in two drifting strips instead of the grouped list.
+  const all = groups.flatMap((g) => g.tools);
+  const strips = [all.slice(0, Math.ceil(all.length / 2)), all.slice(Math.ceil(all.length / 2))];
   const isOn = (name: string, group: number) => !active || active.name === name || (active.name === undefined && active.group === group);
 
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+    <div className="grid items-center gap-10 max-md:grid-cols-[minmax(0,1fr)] max-md:gap-7 lg:grid-cols-12 lg:gap-8">
       <div
         ref={ref}
         aria-hidden
@@ -103,7 +107,36 @@ export function ToolOrbit({ groups }: { groups: ToolGroup[] }) {
         ))}
       </div>
 
-      <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 xl:grid-cols-2">
+      <div className="tool-strip">
+        {strips.map((row, ri) => (
+          // Focusable: under reduced motion the row scrolls by touch and holds no controls.
+          <div
+            key={ri}
+            className="tool-strip-row"
+            data-reverse={ri % 2 === 1 || undefined}
+            tabIndex={0}
+            role="region"
+            aria-label={homeUi.tools.stripLabel(ri + 1)}
+          >
+            {[false, true].map((copy) => (
+              <ul key={String(copy)} className="tool-strip-track" aria-hidden={copy || undefined}>
+                {row.map((t) => (
+                  <li key={t.name}>
+                    {t.logo && (
+                      <svg viewBox="0 0 24 24" aria-hidden focusable="false" className="size-4 shrink-0" style={{ fill: markColour(t.logo.hex) }}>
+                        <path d={t.logo.path} />
+                      </svg>
+                    )}
+                    {t.name}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <ul className="grid gap-x-8 gap-y-5 max-md:hidden sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 xl:grid-cols-2">
         {groups.map((g, gi) => (
           <li key={g.label} className="flex flex-col gap-3">
             <h3
