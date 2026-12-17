@@ -8,7 +8,7 @@ export const homePage: HomePage = {
   hero: {
     pills: ["Robotics", "Agentic AI", "AI Automation", "Computer Vision", "ML/DL", "Engineering", "Circuit Design", "Embedded Systems"],
     title: "Intelligence. Engineered.",
-    lead: "Orbact builds robots, AI agents and automation workflows that turn complex processes into simple, connected systems, on screen and in the real world.",
+    lead: "Orbact builds robots, AI agents and automation workflows for small businesses, turning complex processes into simple, connected systems, on screen and in the real world.",
     primaryCta: startProject,
     secondaryCta: { label: "Explore services", href: "/services" },
   },
@@ -22,7 +22,7 @@ export const homePage: HomePage = {
     intro:
       "AI Automation keeps information moving between tools. Agentic AI adds reasoning and decision-making on top of that flow. Robotics carries those decisions into the physical world.",
     foundationNote:
-      "Underneath all three: custom AI engineering — APIs, apps, integrations and data systems.",
+      "Underneath all three: custom AI engineering: APIs, apps, integrations and data systems.",
   },
   process: {
     tag: "How we work",
