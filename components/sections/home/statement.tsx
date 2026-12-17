@@ -60,7 +60,7 @@ export function Statement({ copy, id }: { copy: HomePage["statement"]; id: strin
             </Fragment>
           ))}
         </h2>
-        <p className="text-lead max-w-[52ch] text-graphite">{copy.body}</p>
+        <p className="text-lead max-w-[52ch] text-graphite max-md:self-stretch max-md:text-left">{copy.body}</p>
       </div>
     </section>
   );

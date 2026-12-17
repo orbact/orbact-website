@@ -1,0 +1,43 @@
+/*
+ * Phone fit (<768px only). Every rule here sits inside the phone media query, so tablet and desktop render exactly as
+ * before (Saad, 2026-12-17: "on the web version, do not change anything"). No text is hidden or shortened here: the fixes
+ * are margins, type size, card heights and spacing around the same words. No new motion.
+ * Unlayered, and selectors start at :root, so these win over the layered utilities and the unlayered phone rules in
+ * shell.css and home.css that they adjust.
+ */
+@media (max-width: 767px) {
+  /* One side margin: page text sits 24px from the edge; inside the black, grey and orange panels (12px from the edge) the
+     text keeps its 32px inset. */
+  :root:root {
+    --gutter: 24px;
+    /* Intro paragraphs one step smaller than the desktop lead, so a paragraph is a few lines shorter. */
+    --text-lead: 1.0625rem;
+  }
+  :root :is(.slab, .rounded-panel) { --gutter: 20px; }
+
+  /* Services cards are as tall as their content instead of a fixed 330 to 390px; the row keeps them equal. */
+  :root .bento > * { height: auto; }
+
+  /* The console's Software / Hardware / Human labels were 9px. */
+  :root .console-group { width: auto; min-width: 4.25rem; padding-inline: 6px; font-size: 0.6875rem; }
+
+  /* "Explore" text links: a 44px tall tap area without moving the layout. */
+  :root .btn-ghost::before { content: ""; position: absolute; inset: -14px -8px; }
+}
+
+/* Long swipe rows: "3 of 24" with previous and next buttons in place of a dot per card. */
+@media (max-width: 767px) {
+  .snap-count { align-items: center; gap: 12px; }
+  .snap-step {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-1);
+  }
+  .snap-step:disabled { opacity: 0.4; }
+  .snap-pos { min-width: 4.5rem; font-size: var(--text-small); font-weight: 560; color: var(--color-ink); text-align: center; font-variant-numeric: tabular-nums; }
+}

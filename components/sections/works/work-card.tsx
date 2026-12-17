@@ -80,11 +80,11 @@ export function WorkCard({
             <ArrowUpRight className="size-4" strokeWidth={1.75} />
           </span>
         </div>
-        <dl className="grid gap-3 border-t border-line pt-4 sm:grid-cols-3 sm:gap-4 @4xl:grid-cols-1">
+        <dl className="grid gap-3 border-t border-line pt-4 sm:grid-cols-3 sm:gap-4 max-md:flex max-md:flex-wrap max-md:items-baseline max-md:gap-x-4 max-md:gap-y-1.5 max-md:pt-3 @4xl:grid-cols-1">
           {meta.map((m) => (
-            <div key={m.label} className="flex flex-col gap-1 max-sm:flex-row max-sm:justify-between max-sm:gap-4">
+            <div key={m.label} className="flex flex-col gap-1 max-md:flex-row max-md:items-baseline max-md:gap-1.5">
               <dt className="text-caption text-graphite">{m.label}</dt>
-              <dd className="text-small max-sm:text-right">{m.value}</dd>
+              <dd className="text-small">{m.value}</dd>
             </div>
           ))}
         </dl>

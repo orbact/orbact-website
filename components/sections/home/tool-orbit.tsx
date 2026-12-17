@@ -54,7 +54,7 @@ export function ToolOrbit({ groups }: { groups: ToolGroup[] }) {
       <div
         ref={ref}
         aria-hidden
-        className="orbit relative mx-auto aspect-square w-full max-w-[22rem] md:max-w-[26rem] lg:col-span-7 lg:col-start-6 lg:row-start-1"
+        className="orbit relative mx-auto aspect-square w-full max-w-[22rem] max-md:max-w-[17rem] md:max-w-[26rem] lg:col-span-7 lg:col-start-6 lg:row-start-1"
         data-active={active ? "" : undefined}
       >
         {rings.map((ring, i) => (

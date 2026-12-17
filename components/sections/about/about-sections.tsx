@@ -57,7 +57,7 @@ export function Vision({ vision }: { vision: string }) {
       <div aria-hidden className="absolute inset-0 -z-1 [mask-image:radial-gradient(38%_60%_at_10%_100%,black,transparent)]">
         <CircuitField settled />
       </div>
-      <div className="container-site grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:gap-6">
+      <div className="container-site grid gap-8 py-16 max-md:gap-5 max-md:py-12 md:py-24 lg:grid-cols-12 lg:gap-6">
         <h2 id="vision-title" className="face-h2 text-h2 lg:col-span-4">
           {t.vision}
         </h2>

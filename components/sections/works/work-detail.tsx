@@ -106,7 +106,7 @@ export function WorkMeta({ work, serviceLabels }: { work: Work; serviceLabels: R
     },
   ];
   return (
-    <dl className="container-site grid gap-8 py-12 sm:grid-cols-2 md:py-16 lg:grid-cols-4 lg:gap-6">
+    <dl className="container-site grid gap-8 py-12 max-md:grid-cols-2 max-md:gap-x-5 max-md:gap-y-6 max-md:py-8 sm:grid-cols-2 md:py-16 lg:grid-cols-4 lg:gap-6">
       {rows.map((r) => (
         <div key={r.label} className="flex flex-col gap-3 border-t border-line pt-4">
           <dt className="text-caption font-[560] text-graphite">{r.label}</dt>
