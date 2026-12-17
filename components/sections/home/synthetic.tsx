@@ -6,7 +6,11 @@ import { homeUi } from "./strings";
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
-type Box = { x: number; y: number; w: number; h: number; label: string };
+/** label: where the name pill sits; "below" when the box touches the top edge, "inside" when another box sits above. */
+type Box = { x: number; y: number; w: number; h: number; label: string; labelAt?: "above" | "below" | "inside" };
+
+/** Top of the 64-unit label pill for each placement. */
+const labelTop = (b: Box) => (b.labelAt === "below" ? b.y + b.h + 16 : b.labelAt === "inside" ? b.y + 14 : b.y - 80);
 
 /**
  * Detection boxes over a 2400×1500 photo. preserveAspectRatio "slice" mirrors object-fit: cover, so the boxes
@@ -31,9 +35,9 @@ export function SensorBoxes({ boxes, label, className }: { boxes: Box[]; label: 
               style={{ strokeWidth: 2 }}
             />
             {/* Scaled up on phones (CSS) from its own corner so it stays legible when the photo shrinks. */}
-            <g className="det-label" style={{ transformOrigin: `${b.x}px ${b.y}px` }}>
-              <rect x={b.x} y={b.y - 80} width={b.label.length * 26 + 52} height={64} rx={32} className="fill-ink" />
-              <text x={b.x + 26} y={b.y - 37} className="fill-paper font-mono" fontSize={34}>
+            <g className="det-label" style={{ transformOrigin: `${b.x + (b.labelAt === "inside" ? 12 : 0)}px ${labelTop(b)}px` }}>
+              <rect x={b.x + (b.labelAt === "inside" ? 12 : 0)} y={labelTop(b)} width={b.label.length * 26 + 52} height={64} rx={32} className="fill-ink" />
+              <text x={b.x + (b.labelAt === "inside" ? 38 : 26)} y={labelTop(b) + 43} className="fill-paper font-mono" fontSize={34}>
                 {b.label}
               </text>
             </g>

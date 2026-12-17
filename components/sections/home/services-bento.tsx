@@ -50,7 +50,8 @@ export function ServicesBento({ copy, services }: { copy: HomePage["services"]; 
                 <SensorBoxes
                   label={homeUi.sensor.label}
                   boxes={[
-                    { x: 770, y: 120, w: 560, h: 250, label: homeUi.sensor.boxes[0] },
+                    // Framed on the camera head itself (it reaches the photo's top edge, so its label sits below).
+                    { x: 760, y: 16, w: 570, h: 250, label: homeUi.sensor.boxes[0], labelAt: "below" },
                     { x: 1310, y: 560, w: 690, h: 300, label: homeUi.sensor.boxes[1] },
                   ]}
                 />

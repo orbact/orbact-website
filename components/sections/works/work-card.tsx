@@ -68,7 +68,7 @@ export function WorkCard({
       </div>
       <div className="flex flex-col gap-5 @4xl:col-span-5">
         <div className="flex items-start justify-between gap-6">
-          <h2 className="face-h3 text-h3 line-clamp-2">
+          <h2 className="face-h3 text-h3 line-clamp-2 min-h-[2lh] @4xl:min-h-0">
             <Link href={`/works/${work.slug}`} className="stretched-link rounded-[4px]">
               {work.title}
             </Link>
