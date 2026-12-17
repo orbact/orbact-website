@@ -144,7 +144,13 @@ export const en = {
     x: "X",
   },
   dock: { label: "Quick navigation", ask: "Ask Orbact" },
-  snap: { label: "Cards", goTo: (i: number, n: number) => `Show card ${i} of ${n}` },
+  snap: {
+    label: "Cards",
+    goTo: (i: number, n: number) => `Show card ${i} of ${n}`,
+    prev: "Previous card",
+    next: "Next card",
+    position: (i: number, n: number) => `${i} of ${n}`,
+  },
   more: { all: (n: number) => `Show all ${n}`, less: "Show fewer", sections: (n: number) => `Show all ${n} sections` },
   tabs: { label: "Show" },
 } as const;

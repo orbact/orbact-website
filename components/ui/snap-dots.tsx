@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ui } from "@/lib/i18n";
 import { useMotionLevel } from "@/lib/motion/hooks";
@@ -9,6 +10,9 @@ import { cn } from "@/lib/utils";
  * Phones only (`md:hidden`): position dots under a horizontal scroll-snap row (`target` is the row's id). They follow
  * the snapped card, jump to a card on tap, and give a light haptic tick on each change where the device supports it.
  */
+/** Above this many cards the row shows a counter instead of dots. */
+const COUNTER_FROM = 8;
+
 export function SnapDots({ target, count, className }: { target: string; count: number; className?: string }) {
   const [active, setActive] = useState(0);
   const reduced = useMotionLevel() === "reduced";
@@ -63,6 +67,23 @@ export function SnapDots({ target, count, className }: { target: string; count: 
   };
 
   if (count < 2) return null;
+  // A long row (the works page has 24 cards) gets a counter with previous and next buttons: 24 dots can't be read
+  // as a position or hit with a thumb.
+  if (count > COUNTER_FROM) {
+    return (
+      <div role="group" aria-label={ui.snap.label} className={cn("snap-dots snap-count md:hidden", className)}>
+        <button type="button" aria-label={ui.snap.prev} disabled={active === 0} onClick={() => go(active - 1)} className="snap-step">
+          <ChevronLeft aria-hidden className="size-4" strokeWidth={2} />
+        </button>
+        <span aria-live="polite" className="snap-pos">
+          {ui.snap.position(active + 1, count)}
+        </span>
+        <button type="button" aria-label={ui.snap.next} disabled={active >= count - 1} onClick={() => go(active + 1)} className="snap-step">
+          <ChevronRight aria-hidden className="size-4" strokeWidth={2} />
+        </button>
+      </div>
+    );
+  }
   return (
     <div role="group" aria-label={ui.snap.label} className={cn("snap-dots md:hidden", className)}>
       {Array.from({ length: count }, (_, i) => (

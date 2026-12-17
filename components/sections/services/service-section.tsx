@@ -72,16 +72,16 @@ export function ServiceSection({ service, index, video }: { service: Service; in
               <Parallax
                 speed={1.12}
                 className={cn(
-                  "relative z-10 mt-3 ml-auto w-[58%] sm:absolute sm:-right-4 sm:-bottom-10 sm:mt-0 sm:w-[40%]",
+                  "relative z-10 mt-3 ml-auto w-[58%] sm:absolute sm:-right-4 sm:-bottom-10 sm:mt-0 sm:w-[40%] max-md:static max-md:ml-0 max-md:w-full",
                   // Reversed layout: the copy column is on the right, so the overhang stays inside the column gap.
                   flip ? "lg:-right-3" : "lg:-right-8",
                 )}
               >
-                <div className="relative aspect-4/3 overflow-hidden rounded-card-sm bg-ink shadow-3">
+                <div className="relative aspect-4/3 overflow-hidden rounded-card-sm bg-ink shadow-3 max-md:aspect-video">
                   {media ? (
                     <VideoLoop video={media} className="size-full" />
                   ) : service.image ? (
-                    <SmartImage image={service.image} fill sizes="(min-width: 1024px) 20vw, 60vw" className="object-cover" />
+                    <SmartImage image={service.image} fill sizes="(min-width: 1024px) 20vw, (min-width: 768px) 60vw, 100vw" className="object-cover" />
                   ) : null}
                 </div>
               </Parallax>

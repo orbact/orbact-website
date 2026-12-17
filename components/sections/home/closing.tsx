@@ -112,7 +112,7 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
                   );
                 })()}
                 {/* Fixed offset, not mt-auto: titles line up across the three cards whatever the body length. */}
-                <h3 className="face-h3 mt-10 text-h3 max-md:mt-6">{m.title}</h3>
+                <h3 className="face-h3 mt-10 text-h3 max-md:mt-2">{m.title}</h3>
                 <p className={cn("text-small", lead ? "text-ink" : "text-graphite")}>{m.body}</p>
               </li>
             );
@@ -149,7 +149,7 @@ export function HomeCta({ copy, className }: { copy: HomePage["cta"]; className?
           </div>
           <h2 className="display-face text-display max-w-[14ch]">{copy.title}</h2>
           <p className="text-lead max-w-[40ch] text-fog">{copy.body}</p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 max-md:flex-col max-md:items-stretch max-md:[&_.btn]:w-full">
             <Button href={copy.primary.href} magnetic arrow className="bg-accent! text-ink!">
               {copy.primary.label}
             </Button>

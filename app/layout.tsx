@@ -25,6 +25,7 @@ import { siteJsonLd } from "@/lib/seo/json-ld";
 import { cn } from "@/lib/utils";
 import "./globals.css";
 import "@/components/site/shell.css";
+import "@/components/site/phone-fit.css";
 
 const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
 const martian = Martian_Mono({ subsets: ["latin"], variable: "--font-martian", display: "swap" });

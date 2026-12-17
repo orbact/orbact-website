@@ -34,7 +34,7 @@ export function ContactLayout({ page, site, form }: { page: ContactPage; site: S
             </svg>
             {t.frame}
           </p>
-          <div className="rounded-card bg-surface p-6 md:p-10">{form}</div>
+          <div className="rounded-card bg-surface p-6 max-md:p-4 md:p-10">{form}</div>
         </div>
 
         <div className="flex flex-col gap-12 lg:col-span-5">

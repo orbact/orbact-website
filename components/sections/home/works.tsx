@@ -44,15 +44,15 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
                     <ArrowRight aria-hidden className="work-arrow ml-2 inline size-5 align-[-0.1em] text-accent-ink" strokeWidth={1.75} />
                   </Link>
                 </h3>
-                <dl className="grid grid-cols-3 gap-4 border-t border-line pt-4 text-caption max-[479px]:grid-cols-1 max-[479px]:gap-2">
+                <dl className="grid grid-cols-3 gap-4 border-t border-line pt-4 text-caption max-md:flex max-md:flex-wrap max-md:gap-x-4 max-md:gap-y-1.5 max-md:pt-3">
                   {[
                     [t.service, w.services.map(name).join(", ")],
                     [t.industry, w.industry],
                     [t.deliverables, w.deliverables.slice(0, 2).join(", ")],
                   ].map(([k, v]) => (
-                    <div key={k} className="flex flex-col gap-1 max-[479px]:flex-row max-[479px]:justify-between max-[479px]:gap-4">
+                    <div key={k} className="flex flex-col gap-1 max-md:flex-row max-md:gap-1.5">
                       <dt className="text-graphite">{k}</dt>
-                      <dd className="font-[560] text-ink max-[479px]:text-right">{v}</dd>
+                      <dd className="font-[560] text-ink">{v}</dd>
                     </div>
                   ))}
                 </dl>
