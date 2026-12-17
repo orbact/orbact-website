@@ -6,6 +6,7 @@ import * as q from "../sanity/queries";
 import { sanityTags } from "../sanity/tags";
 import { sendNotice } from "../notify/email";
 import * as seed from "./seed";
+import { sortWorks } from "./order";
 import type {
   AboutPage,
   ContactPage,
@@ -114,7 +115,7 @@ export async function getWorksPage(): Promise<WorksPage> {
 }
 
 export async function getWorks(): Promise<Work[]> {
-  return collection("work", q.worksQuery, seed.works);
+  return sortWorks(await collection("work", q.worksQuery, seed.works));
 }
 
 /** Looked up in the same list as getWorks, so a work deleted in the CMS never resurfaces from the seed. */

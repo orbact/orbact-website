@@ -40,6 +40,14 @@ export const pagesUi = {
     filtersLabel: "Filter work",
     service: "Service",
     industry: "Industry",
+    // Filter groups for the Industry facet; one chip per group instead of one per industry.
+    industryGroups: {
+      "robotics-hardware": "Robotics and hardware",
+      "sales-service": "Sales and customer service",
+      "local-business": "Local businesses and clinics",
+      "business-software": "Business and software",
+      other: "Other",
+    },
     deliverables: "Deliverables",
     stack: "Stack",
     all: "All",
