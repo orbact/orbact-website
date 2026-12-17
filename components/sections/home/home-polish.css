@@ -1,0 +1,14 @@
+/*
+ * Home page rhythm. Every gap between home sections is one and a half section paddings, on web and phone, where the
+ * stacked paddings used to give two (about 200px at 1440 wide) next to one (about 100px). Scoped to siblings of the
+ * statement (#intro), so the services page's own Process section keeps its spacing. Left unlayered on purpose: it must
+ * follow the layered section utilities and home.css rules it adjusts.
+ */
+.hero { padding-bottom: clamp(32px, 4vw, 56px); }
+#intro { padding-bottom: calc(var(--section-y) * 0.5); }
+#intro ~ #services { padding-bottom: calc(var(--section-y) * 0.5); }
+#intro ~ #process { margin-top: calc(var(--section-y) * 1.5); }
+#intro ~ #work {
+  padding-top: calc(var(--section-y) * 1.5);
+  padding-bottom: calc(var(--section-y) * 0.5);
+}
