@@ -50,10 +50,10 @@ import uploads.
 | Code review assistant | `buildCodeReview.jpg` | Illustration |
 | Product review analyzer | `buildProductReviews.jpg` | Illustration |
 | Medical notes structuring assistant | `buildMedicalNotes.jpg` | Illustration |
-| Smart electric quad bike | `buildQuadBike.jpg` | Illustration |
-| ESP32 robot car | `buildRobotCar.jpg` | Illustration |
-| ESP32 camera drone | `buildDrone.jpg` | Illustration |
-| Smart home automation with Arduino | `buildSmartHome.jpg` | Illustration |
+| Smart electric quad bike | `buildQuadBike.jpg` | AI-generated render (labelled) |
+| ESP32 robot car | `buildRobotCar.jpg` | AI-generated render (labelled) |
+| ESP32 camera drone | `buildDrone.jpg` | AI-generated render (labelled) |
+| Smart home automation with Arduino | `buildSmartHome.jpg` | AI-generated render (labelled) |
 | AI intake agent | `buildIntakeAgent.jpg` | Illustration |
 | Renewal and quote follow-up agent | `buildRenewalQuote.jpg` | Illustration |
 | AI appointment scheduler | `buildAppointmentScheduler.jpg` | Illustration |
