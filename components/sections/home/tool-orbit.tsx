@@ -50,11 +50,11 @@ export function ToolOrbit({ groups }: { groups: ToolGroup[] }) {
   const isOn = (name: string, group: number) => !active || active.name === name || (active.name === undefined && active.group === group);
 
   return (
-    <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
       <div
         ref={ref}
         aria-hidden
-        className="orbit relative mx-auto aspect-square w-full max-w-[34rem] lg:col-span-7 lg:col-start-6 lg:row-start-1"
+        className="orbit relative mx-auto aspect-square w-full max-w-[22rem] md:max-w-[26rem] lg:col-span-7 lg:col-start-6 lg:row-start-1"
         data-active={active ? "" : undefined}
       >
         {rings.map((ring, i) => (
@@ -103,7 +103,7 @@ export function ToolOrbit({ groups }: { groups: ToolGroup[] }) {
         ))}
       </div>
 
-      <ul className="grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 xl:grid-cols-2">
+      <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:grid-cols-1 xl:grid-cols-2">
         {groups.map((g, gi) => (
           <li key={g.label} className="flex flex-col gap-3">
             <h3

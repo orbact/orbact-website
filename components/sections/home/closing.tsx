@@ -74,7 +74,7 @@ function ToolSection({ copy, id }: { copy: HomePage["ecosystem"]; id: string }) 
   return (
     <section id={id} className="section-y px-3 md:px-4">
       <div data-surface="ink" className="relative isolate overflow-hidden rounded-panel bg-ink text-surface">
-        <div className="container-site flex flex-col gap-12 py-20 md:gap-16 md:py-28">
+        <div className="container-site flex flex-col gap-8 py-12 md:gap-10 md:py-16">
           <SectionHeader title={copy.title} intro={caption || undefined} tone="ink" />
           <ToolOrbit groups={groups} />
         </div>
