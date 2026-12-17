@@ -49,7 +49,7 @@
 
 .ad-cal { position: relative; display: flex; flex-direction: column; width: 100%; }
 .ad-slot { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; height: 34px; border-top: 1px solid var(--color-line); }
-.ad-time { font-size: 0.75rem; color: var(--color-mute); font-variant-numeric: tabular-nums; }
+.ad-time { font-size: 0.75rem; color: var(--color-graphite); font-variant-numeric: tabular-nums; }
 .ad-booking {
   position: absolute;
   top: 37px; /* the second slot */
