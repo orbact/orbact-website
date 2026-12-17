@@ -16,6 +16,7 @@ export const homeUi = {
       { label: "Apps & data", names: ["Python", "Next.js", "React", "TypeScript", "PostgreSQL", "Supabase"] },
     ],
     more: "More",
+    stripLabel: (n: number) => `Tools, row ${n}`,
   },
   consoleHint: "Illustrative run, not a live system. Steer the robot arm and click to grip, click any node to replay from it, or press play on a step.",
   consoleHintTouch: "Illustrative run, not a live system. Tap the stage to move the arm and grip, swipe it to switch service, or tap a step to replay it.",
