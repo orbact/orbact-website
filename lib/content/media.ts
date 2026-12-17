@@ -115,26 +115,43 @@ export const images = {
     "Illustration, not a screenshot: a diagram of notes, one or a CSV, going to a local LLaMA model that structures symptoms, diagnoses, medications and follow-up, exported as CSV or JSON",
     "Illustration: Orbact",
   ),
-  buildQuadBike: photo(
-    "buildQuadBike",
-    "Illustration, not a photo: a top-down line drawing of an electric quad bike with a Raspberry Pi on board and a camera's field of view for computer vision",
-    "Illustration: Orbact",
-  ),
-  buildRobotCar: photo(
-    "buildRobotCar",
-    "Illustration, not a photo: a top-down line drawing of a four-wheel robot car with four gear motors, an ESP32-S3 controller and a breadboard for sensors and LEDs",
-    "Illustration: Orbact",
-  ),
-  buildDrone: photo(
-    "buildDrone",
-    "Illustration, not a photo: a top-down line drawing of a four-rotor drone built around an ESP32-C board, with a camera module and its field of view",
-    "Illustration: Orbact",
-  ),
-  buildSmartHome: photo(
-    "buildSmartHome",
-    "Illustration, not a photo: a line drawing of a house with an Arduino inside running the home automation",
-    "Illustration: Orbact",
-  ),
+  // Robotics builds: labelled renders supplied by the founder (1344×840, 16:10), see PROVENANCE.md.
+  buildQuadBike: {
+    ...photo(
+      "buildQuadBike",
+      "AI-generated render, not a photo: an electric quad bike in a workshop, labelled with its IPS touch screen, throttle, motor controller, BLDC motor, Raspberry Pi and front LED lights",
+      "AI-generated render: Orbact",
+    ),
+    width: 1344,
+    height: 840,
+  },
+  buildRobotCar: {
+    ...photo(
+      "buildRobotCar",
+      "AI-generated render, not a photo: a two-deck robot car on a workbench, labelled with its ESP32 development board, motor driver module, Li-ion battery pack, DC gear motors, ultrasonic distance sensor and line tracking sensors",
+      "AI-generated render: Orbact",
+    ),
+    width: 1344,
+    height: 840,
+  },
+  buildDrone: {
+    ...photo(
+      "buildDrone",
+      "AI-generated render, not a photo: a mini quadcopter on a cutting mat, labelled with its ESP32-C microcontroller, micro FPV camera, IMU sensor, 1S LiPo battery, propellers and propeller guards",
+      "AI-generated render: Orbact",
+    ),
+    width: 1344,
+    height: 840,
+  },
+  buildSmartHome: {
+    ...photo(
+      "buildSmartHome",
+      "AI-generated render, not a photo: a cut-away model house on a wooden base, labelled with an Arduino Uno, a relay module, automatic lights, a fan and heater for cooling and heating, a voice control module and an OLED display",
+      "AI-generated render: Orbact",
+    ),
+    width: 1344,
+    height: 840,
+  },
   // Orbact automation agents: flow-diagram covers drawn from each project's README.
   buildIntakeAgent: photo(
     "buildIntakeAgent",
