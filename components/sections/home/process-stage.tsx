@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { FlaskConical, Gauge, Hammer, PenTool, Rocket, Search, type LucideIcon } from "lucide-react";
 import type { ProcessPhase } from "@/lib/content/types";
 import {
   useGsapEffect,
@@ -8,9 +9,13 @@ import {
   useMediaQuery,
 } from "@/lib/motion/hooks";
 import { SnapDots } from "@/components/ui/snap-dots";
+import { cn } from "@/lib/utils";
 import { homeUi } from "./strings";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+// One small line icon per phase (Discover, Design, Build, Test, Deploy, Optimize), so the six cards are told apart at a glance.
+const PHASE_ICONS: LucideIcon[] = [Search, PenTool, Hammer, FlaskConical, Rocket, Gauge];
 
 // Ring geometry (viewBox units): the open ring split into one arc per phase, the gap at 10:30 like the logo.
 const C = 200;
@@ -107,12 +112,24 @@ export function ProcessStage({ phases, coda }: { phases: ProcessPhase[]; coda?: 
               data-active={i === active || undefined}
               className="proc-item rounded-card bg-ink-raised bg-(image:--grad-ink-sheen) p-5 shadow-ink-card md:p-6"
             >
-              <p className="font-mono text-mono-num leading-none tracking-[-0.02em] tabular">
-                <span aria-hidden>{pad(p.index)}</span>
-                <span className="sr-only">
-                  {homeUi.process.phaseOf(p.index, n)}
-                </span>
-              </p>
+              <div className="flex items-start justify-between gap-4">
+                <p className="font-mono text-mono-num leading-none tracking-[-0.02em] tabular">
+                  <span aria-hidden>{pad(p.index)}</span>
+                  <span className="sr-only">
+                    {homeUi.process.phaseOf(p.index, n)}
+                  </span>
+                </p>
+                {(() => {
+                  const Icon = PHASE_ICONS[i];
+                  return Icon ? (
+                    <Icon
+                      aria-hidden
+                      className={cn("size-6 shrink-0 transition-colors duration-(--dur-ui) md:size-7", pin && i === active ? "text-accent" : "text-fog")}
+                      strokeWidth={1.25}
+                    />
+                  ) : null;
+                })()}
+              </div>
               <h3 className="face-h3 mt-4 text-h3 md:mt-5">{p.title}</h3>
               <p className="mt-3 max-w-[52ch] text-small text-fog">{p.body}</p>
               <ul className="mt-4 flex flex-wrap gap-2">
