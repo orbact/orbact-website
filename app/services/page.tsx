@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AgentDemo } from "@/components/sections/services/agent-demo";
 import { ConnectSection } from "@/components/sections/services/connect-section";
 import { pageMetadata } from "@/components/sections/services/metadata";
 import { Ecosystem, HomeCta } from "@/components/sections/home/closing";
@@ -41,6 +42,7 @@ export default async function ServicesPage() {
         ))}
       </div>
 
+      <AgentDemo />
       <ConnectSection connect={page.connect} services={ordered} />
       <Process copy={home.process} phases={phases} />
       <Ecosystem copy={home.ecosystem} logos />

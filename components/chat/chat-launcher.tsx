@@ -57,15 +57,25 @@ export function ChatLauncher({ available = true }: { available?: boolean }) {
           if (!open) trackEvent("Chat opened");
           setOpen((o) => !o);
         }}
-        // Named by its visible text (WCAG 2.5.3, Label in Name); aria-expanded carries open/closed.
+        // A round icon button that widens to show its label on hover or keyboard focus, so it covers less of the page.
+        // The accessible name matches that label (WCAG 2.5.3, Label in Name); aria-expanded carries open/closed.
+        aria-label={ui.chat.launcher}
         aria-expanded={open}
         aria-controls={loaded ? "orbact-chat" : undefined}
         className={cn(
-          "fixed right-4 bottom-4 z-95 flex h-12 items-center gap-2 rounded-pill bg-accent px-4 text-small font-[560] text-ink shadow-btn-ink transition-[scale] duration-(--dur-press) active:scale-[0.96] max-md:hidden md:right-6 md:bottom-6",
+          "group fixed right-4 bottom-4 z-95 flex h-12 min-w-12 items-center justify-center rounded-pill bg-accent px-3.5 text-small font-[560] text-ink shadow-btn-ink ring-2 ring-paper transition-[scale] duration-(--dur-press) active:scale-[0.96] max-md:hidden md:right-6 md:bottom-6",
         )}
       >
-        {open ? <X className="size-5" aria-hidden /> : <MessageSquareText className="size-5" aria-hidden />}
-        <span className="max-md:sr-only">{ui.chat.launcher}</span>
+        {open ? <X className="size-5 shrink-0" aria-hidden /> : <MessageSquareText className="size-5 shrink-0" aria-hidden />}
+        <span
+          aria-hidden
+          className={cn(
+            "grid grid-cols-[0fr] overflow-hidden whitespace-nowrap opacity-0 transition-[grid-template-columns,opacity,margin] duration-(--dur-ui) ease-(--ease-out) group-hover:ml-2 group-hover:grid-cols-[1fr] group-hover:opacity-100 group-focus-visible:ml-2 group-focus-visible:grid-cols-[1fr] group-focus-visible:opacity-100",
+            open && "ml-2 grid-cols-[1fr] opacity-100",
+          )}
+        >
+          <span className="min-w-0">{ui.chat.launcher}</span>
+        </span>
       </button>
     </>
   );

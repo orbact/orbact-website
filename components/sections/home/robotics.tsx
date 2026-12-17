@@ -53,7 +53,8 @@ export function Robotics({ copy }: { copy: HomePage["robotics"] }) {
                 <SensorBoxes
                   label={t.stageLabel}
                   boxes={[
-                    { x: 1400, y: 880, w: 440, h: 430, label: t.stageBoxes[0] },
+                    // Covers the whole gripper down to the finger tips; label inside, so it no longer lands in the wrist box above.
+                    { x: 1400, y: 880, w: 440, h: 570, label: t.stageBoxes[0], labelAt: "inside" },
                     { x: 1480, y: 560, w: 220, h: 320, label: t.stageBoxes[1] },
                   ]}
                 />

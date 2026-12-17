@@ -262,41 +262,38 @@ html[data-motion="full"] .hero-console { animation: card-rise 900ms var(--ease-e
 @keyframes pill-drift { to { translate: 0 -6px; } }
 @keyframes card-rise { from { opacity: 0; translate: 0 24px; scale: 0.985; } }
 
-/* Agent run: rows tick in once per view (restarted on re-entry or hover) and hold on "Awaiting approval". */
-html[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0.35; }
+/* Agent run: rows tick in once, the first time the card is on screen, and hold on "Awaiting approval".
+   Rows are only hidden when scripts run, so without JS the run reads in full. */
+html.js[data-motion="full"] .agent-log:not([data-play]) :is(.log-row, .log-wait) { opacity: 0; }
 html[data-motion="full"] .agent-log[data-play] :is(.log-row, .log-wait) {
   animation: log-in 520ms var(--ease-out) both;
   animation-delay: calc(200ms + var(--i) * 650ms);
 }
-html[data-motion="full"] .agent-log[data-play] .wait-dot::after { animation: ping 1.6s var(--ease-out) 3s infinite; }
-@keyframes log-in { from { opacity: 0.35; transform: translateY(6px); } }
+html[data-motion="full"] .agent-log[data-play] .wait-dot::after { animation: ping 1.6s var(--ease-out) 4.4s 3; }
+@keyframes log-in { from { opacity: 0; transform: translateY(6px); } }
 @keyframes ping {
   0% { opacity: 0.8; transform: scale(0.6); }
   100% { opacity: 0; transform: scale(1.6); }
 }
 
-/* Workflow pulse: one 3.2s cycle; the Review node lights up when the pulse reaches it. */
-html[data-motion="full"] .flow[data-play] .flow-pulse { animation: flow-pulse 3.2s linear infinite; }
-html[data-motion="full"] .flow[data-play] .flow-review-glow { animation: flow-review 3.2s linear infinite; }
+/* Workflow dot: nothing moves until the AI Automation card is hovered or focused; then one dot runs
+   Orders → Inventory → Review once and stops there, and the Review node lights up. No idle loop. */
 html[data-motion="full"] .flow .flow-pulse { opacity: 0; }
 html[data-motion="reduced"] .flow-review-glow { opacity: 1; }
-@keyframes flow-pulse {
+@media (hover: hover) and (pointer: fine) {
+  html[data-motion="full"] .tile-automation:hover .flow-pulse { animation: flow-to-review 1.4s var(--ease-in-out) forwards; }
+  html[data-motion="full"] .tile-automation:hover .flow-review-glow { animation: flow-review-on 300ms var(--ease-out) 1.3s forwards; }
+}
+html[data-motion="full"] .tile-automation:focus-within .flow-pulse { animation: flow-to-review 1.4s var(--ease-in-out) forwards; }
+html[data-motion="full"] .tile-automation:focus-within .flow-review-glow { animation: flow-review-on 300ms var(--ease-out) 1.3s forwards; }
+@keyframes flow-to-review {
   0% { transform: translate(136px, 34px); opacity: 0; }
-  4% { opacity: 1; }
-  28% { transform: translate(264px, 34px); opacity: 1; }
-  29% { transform: translate(324px, 52px); opacity: 1; }
-  47% { transform: translate(324px, 98px); opacity: 1; }
-  48% { opacity: 0; transform: translate(324px, 98px); }
-  58% { transform: translate(264px, 116px); opacity: 0; }
-  60% { opacity: 1; }
-  86% { transform: translate(136px, 116px); opacity: 1; }
-  90%, 100% { transform: translate(136px, 116px); opacity: 0; }
+  8% { opacity: 1; }
+  60% { transform: translate(264px, 34px); opacity: 1; }
+  62% { transform: translate(324px, 52px); opacity: 1; }
+  100% { transform: translate(324px, 98px); opacity: 1; }
 }
-@keyframes flow-review {
-  0%, 44% { opacity: 0; }
-  50%, 62% { opacity: 1; }
-  74%, 100% { opacity: 0; }
-}
+@keyframes flow-review-on { to { opacity: 1; } }
 
 /* Detection boxes draw once when first in view. */
 html[data-motion="full"] .sensor:not([data-play]) .det-box { stroke-dashoffset: 1; }

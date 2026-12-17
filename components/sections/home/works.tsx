@@ -34,7 +34,8 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
                   </ClipReveal>
                   {w.status !== "client" && <Badge status={w.status} className="absolute top-3 left-3" />}
                 </div>
-                <h3 className="face-h3 text-h3 line-clamp-2">
+                {/* Always two lines tall, and the details follow straight after: the divider lines up across the cards. */}
+                <h3 className="face-h3 text-h3 line-clamp-2 min-h-[2lh]">
                   <Link
                     href={`/works/${w.slug}`}
                     className="rounded-[4px] after:absolute after:inset-0 after:rounded-card-sm after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent-ink"
@@ -43,7 +44,7 @@ export function Works({ copy, works, services }: { copy: HomePage["works"]; work
                     <ArrowRight aria-hidden className="work-arrow ml-2 inline size-5 align-[-0.1em] text-accent-ink" strokeWidth={1.75} />
                   </Link>
                 </h3>
-                <dl className="mt-auto grid grid-cols-3 gap-4 border-t border-line pt-4 text-caption max-[479px]:grid-cols-1 max-[479px]:gap-2">
+                <dl className="grid grid-cols-3 gap-4 border-t border-line pt-4 text-caption max-[479px]:grid-cols-1 max-[479px]:gap-2">
                   {[
                     [t.service, w.services.map(name).join(", ")],
                     [t.industry, w.industry],

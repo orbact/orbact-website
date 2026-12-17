@@ -5,6 +5,7 @@ import type { HomePage } from "@/lib/content/types";
 import { DeckShuffle } from "./deck-shuffle";
 import { Img } from "./img";
 import { homeUi } from "./strings";
+import "./home-polish.css";
 
 // The reference's card deck: code, then hardware the rest of the page does not show (bench work, the lab).
 const PHOTOS = [images.serviceEngineering, images.aboutLab];

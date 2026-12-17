@@ -111,7 +111,8 @@ export function Models({ copy }: { copy: HomePage["models"] }) {
                     </span>
                   );
                 })()}
-                <h3 className="face-h3 mt-auto text-h3">{m.title}</h3>
+                {/* Fixed offset, not mt-auto: titles line up across the three cards whatever the body length. */}
+                <h3 className="face-h3 mt-10 text-h3 max-md:mt-6">{m.title}</h3>
                 <p className={cn("text-small", lead ? "text-ink" : "text-graphite")}>{m.body}</p>
               </li>
             );
