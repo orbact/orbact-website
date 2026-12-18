@@ -3,20 +3,25 @@
 import { useEffect, useLayoutEffect } from "react";
 import "lenis/dist/lenis.css";
 import { gsapReady } from "@/lib/motion/gsap";
-import { useHeavyMotion, useMediaQuery } from "@/lib/motion/hooks";
+import { useHeavyMotion, useMediaQuery, useMotionLevel } from "@/lib/motion/hooks";
 import { applyMotionAttrs } from "@/lib/motion/level";
 import { getLenis, scrollToTarget, setLenis } from "@/lib/motion/scroll";
 
-/** Smooth scroll (Lenis) on full motion + fine pointer; native scroll everywhere else. Renders nothing. */
+/**
+ * Lenis under full motion (off under reduced motion). The wheel is smoothed only on the heavy tier with a fine pointer;
+ * touch scrolling always stays native, so on phones Lenis only eases in-page jumps (anchors, back to top). Renders nothing.
+ */
 export function MotionProvider() {
+  const full = useMotionLevel() === "full";
   const heavy = useHeavyMotion();
   const finePointer = useMediaQuery("(pointer: fine)");
+  const smoothWheel = heavy && finePointer;
 
   // Dev Strict Mode resets <html> attributes on remount; re-apply them before paint (no-op in production).
   useLayoutEffect(() => applyMotionAttrs(), []);
 
   useEffect(() => {
-    if (!heavy || !finePointer) return;
+    if (!full) return;
     let dead = false;
     let raf = 0;
     let offTicker: (() => void) | undefined;
@@ -24,7 +29,15 @@ export function MotionProvider() {
 
     import("lenis").then(({ default: Lenis }) => {
       if (dead) return;
-      const lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
+      // Eased, duration-based wheel scroll (the portfolio's settings): each wheel step glides to its target over
+      // ~1s on a soft cubic-style curve, instead of the per-frame lerp, which felt quicker and more abrupt.
+      const lenis = new Lenis({
+        smoothWheel,
+        syncTouch: false,
+        duration: 1.05,
+        easing: (t) => 1 - Math.pow(1 - t, 3.2),
+        wheelMultiplier: 1,
+      });
       instance = lenis;
       setLenis(lenis);
       const loop = (t: number) => {
@@ -54,7 +67,7 @@ export function MotionProvider() {
       instance?.destroy();
       setLenis(null);
     };
-  }, [heavy, finePointer]);
+  }, [full, smoothWheel]);
 
   // Same-page anchors go through Lenis (with the nav offset) and move focus to focusable targets.
   useEffect(() => {
