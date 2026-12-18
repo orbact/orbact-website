@@ -232,14 +232,18 @@
 /* Reveal variants (Reveal handles fade-up in globals.css). Hidden only with JS + full motion. */
 html[data-motion="full"].js [data-clip] {
   clip-path: inset(0 0 100% 0);
-  transition: clip-path var(--dur-reveal) var(--ease-editorial);
+  transition: clip-path var(--dur-clip) var(--ease-shutter);
+  transition-delay: calc(var(--reveal-b, 0) * 110ms);
 }
 html[data-motion="full"].js [data-clip] > * {
   transform: scale(1.06);
-  transition: transform var(--dur-reveal) var(--ease-editorial);
+  transition: transform calc(var(--dur-clip) + 200ms) var(--ease-editorial);
+  transition-delay: calc(var(--reveal-b, 0) * 110ms + 100ms);
 }
 html[data-motion="full"].js [data-clip][data-revealed] { clip-path: inset(0); }
 html[data-motion="full"].js [data-clip][data-revealed] > * { transform: none; }
+/* After the entrance, media hover zooms keep their usual quick transition. */
+html[data-motion="full"].js [data-clip][data-settled] > * { transition: transform 700ms var(--ease-editorial); transition-delay: 0s; }
 
 @keyframes marquee { to { transform: translateX(-100%); } }
 @keyframes scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
